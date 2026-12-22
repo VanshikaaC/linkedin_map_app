@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job Map</title>
+  <style>
+    body { margin: 0 auto; max-width: 40rem; padding: 2rem 1rem; font-family: system-ui, sans-serif; line-height: 1.5; color: #1f2933; background: #fff; }
+    h1 { margin-bottom: 0.25rem; }
+    ul { list-style: none; padding: 0; }
+    li { border: 1px solid #d9e2ec; border-radius: 8px; padding: 0.75rem 1rem; margin-bottom: 0.75rem; }
+  </style>
+</head>
+<body>
+  <h1>Job Map</h1>
+  <p>Find jobs by location. The map is coming soon.</p>
+  <p id="status">Loading jobs…</p>
+  <ul id="jobs"></ul>
+
+  <script>
+    const statusText = document.getElementById("status");
+    const list = document.getElementById("jobs");
+
+    fetch("./jobs.json")
+      .then((response) => {
+        if (!response.ok) throw new Error(response.status);
+        return response.json();
+      })
+      .then((jobs) => {
+        statusText.textContent = jobs.length ? "" : "No jobs listed yet.";
+        for (const job of jobs) {
+          const item = document.createElement("li");
+          item.textContent = [job.title, job.company, job.location].filter(Boolean).join(" · ");
+          list.appendChild(item);
+        }
+      })
+      .catch(() => {
+        statusText.textContent = "Could not load jobs.";
+      });
+  </script>
+</body>
+</html>
