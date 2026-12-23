@@ -15,6 +15,7 @@ input, select, button { font: inherit; color: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
 .muted { color: var(--muted); }
+.icon { flex: none; width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Top bar and filter pills */
 .topbar { display: flex; flex: none; align-items: center; gap: 0.75rem; height: 3.75rem; padding: 0 1rem; background: #fff; border-bottom: 1px solid var(--line); }
@@ -92,7 +93,6 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: clamp(22rem
 .bookmark { flex: none; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; padding: 0; color: var(--muted); background: none; border: 0; border-radius: 50%; }
 #jobs .bookmark { position: absolute; top: 0.75rem; right: 0.75rem; }
 .bookmark:hover { background: #e9e5df; }
-.bookmark svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; }
 .bookmark[aria-pressed="true"] { color: var(--blue); }
 .bookmark[aria-pressed="true"] svg { fill: currentColor; }
 
@@ -110,13 +110,15 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: clamp(22rem
 .layer:last-child { border-bottom: 1px solid var(--line); }
 .layer h3 { margin: 0; font-size: inherit; font-weight: inherit; }
 .layer-toggle { display: flex; align-items: center; gap: 0.9rem; width: 100%; padding: 1rem 1.25rem; text-align: left; background: none; border: 0; }
-.layer-toggle:hover { background: #f7f6f4; }
+.layer-toggle:not(:disabled):hover { background: #f7f6f4; }
+.layer-toggle:disabled { cursor: default; color: var(--muted); }
+.layer-toggle:disabled .chevron { visibility: hidden; }
+.group-title { margin: 0; padding: 1.25rem 1.25rem 0.5rem; font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); }
 .layer-toggle > span:nth-child(2) { flex: 1; min-width: 0; }
 .layer-toggle strong { display: block; font-size: 16px; }
 .layer-toggle .chevron { width: 0.55rem; height: 0.55rem; margin-right: 0.25rem; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); }
 .layer-toggle[aria-expanded="true"] .chevron { transform: rotate(225deg); }
-.dot { flex: none; display: inline-block; width: 0.75rem; height: 0.75rem; border-radius: 50%; }
-.layer-body { padding: 0 1.25rem 1.25rem 2.9rem; }
+.layer-body { padding: 0 1.25rem 1.25rem 3.4rem; }
 .layer-body p { margin: 0 0 0.75rem; }
 .layer-body h4 { margin: 1.1rem 0 0.25rem; font-size: 14px; }
 .layer-body table { width: 100%; border-collapse: collapse; }
@@ -127,8 +129,10 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: clamp(22rem
 .layer-body td label { display: flex; gap: 0.5rem; cursor: pointer; }
 .layer-body input { accent-color: var(--blue); }
 .layer-body .note { margin: 0.6rem 0 0; font-size: 12px; color: var(--muted); }
-.spot { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; width: 100%; padding: 0.5rem 0; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--line); }
+.spot { display: flex; align-items: center; gap: 0.75rem; width: 100%; padding: 0.5rem; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--line); }
 .spot:hover { color: var(--blue); }
+.spot[aria-pressed="true"] { color: var(--blue); background: var(--blue-soft); }
+.spot span:nth-child(2) { flex: 1; min-width: 0; }
 .spot span:last-child { flex: none; font-size: 12px; color: var(--muted); text-align: right; }
 .spot small { display: block; font-size: 12px; color: var(--muted); }
 
@@ -140,12 +144,30 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: clamp(22rem
 #banner { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; padding: 0.6rem 0.75rem; background: var(--blue-soft); border-bottom: 1px solid var(--line); }
 #banner input { padding: 0.25rem 0.5rem; border: 1px solid var(--muted); border-radius: 4px; }
 .pin { border: 3px solid #fff; border-radius: 50%; background: var(--blue); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45); }
-.pin.selected { background: #000; }
-.pin.place { background: #c92a2a; border-radius: 4px; }
+.pin.place { display: grid; place-items: center; color: #fff; background: #1d2226; border-width: 2px; border-radius: 8px; }
 .pin.place.other { background: #6b6b6b; }
+.pin.place .icon { width: 65%; height: 65%; stroke-width: 2.2; }
+
+/* The chosen workplace: the only drop-shaped pin */
+.work-pin { position: absolute; left: 1px; top: 1px; display: grid; place-items: center; width: 38px; height: 38px; color: #fff; background: var(--blue); border: 3px solid #fff; border-radius: 50% 50% 50% 0; box-shadow: -2px 2px 6px rgba(0, 0, 0, 0.4); transform: rotate(-45deg); }
+.work-pin .icon { transform: rotate(45deg); stroke-width: 2.2; }
+
+/* Nearby places: white, so they never look like jobs */
+.spot-pin { display: grid; place-items: center; color: #1d2226; background: #fff; border: 1.5px solid #5e6b78; border-radius: 50%; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25); }
+.spot-pin .icon { width: 18px; height: 18px; }
+.spot-pin:hover { color: var(--blue); border-color: var(--blue); }
+.spot-pin.focused { color: #fff; background: var(--blue); border-color: #fff; }
+.spot-cluster { display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; height: 100%; color: #1d2226; background: #fff; border: 1.5px solid #5e6b78; border-radius: 999px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25); }
+.spot-cluster .icon { width: 14px; height: 14px; }
+.spot-cluster b { font-size: 13px; }
+.spot-cluster:hover { color: var(--blue); border-color: var(--blue); }
+
+/* Other jobs step back while one is open, but can still be picked */
+.has-job #map .cluster, .has-job #map .pin:not(.place) { opacity: 0.4 !important; z-index: 0 !important; /* beats what Leaflet sets inline */ }
+.has-job #map .cluster:hover, .has-job #map .pin:not(.place):hover { opacity: 1 !important; }
 .cluster { display: grid; place-items: center; font-weight: 700; color: #fff; background: var(--blue); border: 3px solid #fff; border-radius: 50%; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45); }
-.leaflet-tooltip.job-label { padding: 0.25rem 0.6rem; font-weight: 600; color: #fff; background: #000; border: 0; }
-.leaflet-tooltip.job-label::before { border-top-color: #000; }
+.leaflet-tooltip.job-label { padding: 0.25rem 0.6rem; font-weight: 600; color: #fff; background: #1d2226; border: 0; }
+.leaflet-tooltip.job-label::before { border-top-color: #1d2226; }
 
 #toast { position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%); z-index: 2000; display: flex; gap: 1rem; align-items: center; max-width: calc(100% - 2rem); padding: 0.6rem 1rem; color: #fff; background: #1d2226; border-radius: 8px; }
 #toast .link { color: #70b5f9; }
@@ -162,10 +184,12 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: clamp(22rem
   main { display: block; padding: 0.5rem; }
   #panel, #map-panel { height: 100%; }
   body[data-view="list"]:not(.has-job) #map-panel, body[data-view="map"]:not(.has-job) #panel { display: none; }
-  .has-job main { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 42% minmax(0, 1fr); gap: 0.5rem; }
+  .has-job main { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 48% minmax(0, 1fr); gap: 0.5rem; }
   .has-job #map-panel { order: -1; }
   .has-job .filters, .has-job .view-toggle { display: none; }
   .has-job .titlebar { padding-bottom: 0.5rem; }
+  #map .leaflet-control-attribution { font-size: 10px; }
+  .leaflet-tooltip.job-label { display: none; } /* the title is just below the map */
   .view-toggle { display: flex; gap: 0.5rem; justify-content: center; padding: 0.5rem; background: #fff; border-top: 1px solid var(--line); }
   .view-toggle button { min-width: 7rem; padding: 0.4rem 1rem; font-weight: 600; color: var(--blue); background: #fff; border: 1px solid var(--blue); border-radius: 999px; }
   .view-toggle button[aria-pressed="true"] { color: #fff; background: var(--blue); }

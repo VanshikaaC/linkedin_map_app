@@ -67,7 +67,7 @@
         },
         {
           "category": "transport",
-          "type": "Station",
+          "type": "Railway station",
           "name": "Demo Station",
           "lat": 19.11119,
           "lng": 72.86928
@@ -101,7 +101,7 @@
           "lng": 72.8701
         },
         {
-          "category": "food",
+          "category": "services",
           "type": "Pharmacy",
           "name": "Demo Pharmacy",
           "lat": 19.11153,
@@ -113,6 +113,34 @@
           "name": "Test Badminton Court",
           "lat": 19.1212,
           "lng": 72.87454
+        },
+        {
+          "category": "food",
+          "type": "Supermarket",
+          "name": "Demo Supermarket",
+          "lat": 19.11653,
+          "lng": 72.86797
+        },
+        {
+          "category": "transport",
+          "type": "Metro station",
+          "name": "Sample Metro",
+          "lat": 19.11851,
+          "lng": 72.8778
+        },
+        {
+          "category": "services",
+          "type": "Clinic",
+          "name": "Sample Clinic",
+          "lat": 19.11957,
+          "lng": 72.87255
+        },
+        {
+          "category": "services",
+          "type": "ATM",
+          "name": "Test Bank ATM",
+          "lat": 19.11231,
+          "lng": 72.87192
         }
       ]
     },
@@ -178,7 +206,7 @@
           "lng": 72.9031
         },
         {
-          "category": "food",
+          "category": "services",
           "type": "Pharmacy",
           "name": "Demo Pharmacy",
           "lat": 19.11336,
@@ -190,6 +218,34 @@
           "name": "Test Badminton Court",
           "lat": 19.12036,
           "lng": 72.91198
+        },
+        {
+          "category": "food",
+          "type": "Supermarket",
+          "name": "Demo Supermarket",
+          "lat": 19.11667,
+          "lng": 72.91106
+        },
+        {
+          "category": "transport",
+          "type": "Metro station",
+          "name": "Sample Metro",
+          "lat": 19.11566,
+          "lng": 72.90004
+        },
+        {
+          "category": "services",
+          "type": "Clinic",
+          "name": "Sample Clinic",
+          "lat": 19.12194,
+          "lng": 72.90568
+        },
+        {
+          "category": "services",
+          "type": "ATM",
+          "name": "Test Bank ATM",
+          "lat": 19.1196,
+          "lng": 72.90527
         }
       ]
     },
@@ -228,7 +284,7 @@
         },
         {
           "category": "transport",
-          "type": "Station",
+          "type": "Railway station",
           "name": "Demo Station",
           "lat": 19.16199,
           "lng": 72.84918
@@ -255,7 +311,7 @@
           "lng": 72.85145
         },
         {
-          "category": "food",
+          "category": "services",
           "type": "Pharmacy",
           "name": "Demo Pharmacy",
           "lat": 19.16468,
@@ -267,6 +323,34 @@
           "name": "Test Badminton Court",
           "lat": 19.16393,
           "lng": 72.85914
+        },
+        {
+          "category": "food",
+          "type": "Supermarket",
+          "name": "Demo Supermarket",
+          "lat": 19.16814,
+          "lng": 72.85769
+        },
+        {
+          "category": "transport",
+          "type": "Metro station",
+          "name": "Sample Metro",
+          "lat": 19.172,
+          "lng": 72.85528
+        },
+        {
+          "category": "services",
+          "type": "Clinic",
+          "name": "Sample Clinic",
+          "lat": 19.16429,
+          "lng": 72.85522
+        },
+        {
+          "category": "services",
+          "type": "ATM",
+          "name": "Test Bank ATM",
+          "lat": 19.16655,
+          "lng": 72.85512
         }
       ]
     },
@@ -298,7 +382,7 @@
         },
         {
           "category": "transport",
-          "type": "Station",
+          "type": "Railway station",
           "name": "Demo Station",
           "lat": 19.07051,
           "lng": 72.87272
@@ -332,7 +416,7 @@
           "lng": 72.87112
         },
         {
-          "category": "food",
+          "category": "services",
           "type": "Pharmacy",
           "name": "Demo Pharmacy",
           "lat": 19.06869,
@@ -344,6 +428,34 @@
           "name": "Test Badminton Court",
           "lat": 19.06175,
           "lng": 72.8712
+        },
+        {
+          "category": "food",
+          "type": "Supermarket",
+          "name": "Demo Supermarket",
+          "lat": 19.06696,
+          "lng": 72.87498
+        },
+        {
+          "category": "transport",
+          "type": "Metro station",
+          "name": "Sample Metro",
+          "lat": 19.06308,
+          "lng": 72.86507
+        },
+        {
+          "category": "services",
+          "type": "Clinic",
+          "name": "Sample Clinic",
+          "lat": 19.0649,
+          "lng": 72.8727
+        },
+        {
+          "category": "services",
+          "type": "ATM",
+          "name": "Test Bank ATM",
+          "lat": 19.06724,
+          "lng": 72.8719
         }
       ]
     },
@@ -409,7 +521,7 @@
           "lng": 72.83428
         },
         {
-          "category": "food",
+          "category": "services",
           "type": "Pharmacy",
           "name": "Demo Pharmacy",
           "lat": 19.00075,
@@ -421,6 +533,34 @@
           "name": "Test Badminton Court",
           "lat": 18.99065,
           "lng": 72.82791
+        },
+        {
+          "category": "food",
+          "type": "Supermarket",
+          "name": "Demo Supermarket",
+          "lat": 18.99431,
+          "lng": 72.82426
+        },
+        {
+          "category": "transport",
+          "type": "Metro station",
+          "name": "Sample Metro",
+          "lat": 18.99969,
+          "lng": 72.83345
+        },
+        {
+          "category": "services",
+          "type": "Clinic",
+          "name": "Sample Clinic",
+          "lat": 18.99903,
+          "lng": 72.83055
+        },
+        {
+          "category": "services",
+          "type": "ATM",
+          "name": "Test Bank ATM",
+          "lat": 18.99771,
+          "lng": 72.83199
         }
       ]
     },
@@ -459,7 +599,7 @@
         },
         {
           "category": "transport",
-          "type": "Station",
+          "type": "Railway station",
           "name": "Demo Station",
           "lat": 18.93881,
           "lng": 72.83862
@@ -486,7 +626,7 @@
           "lng": 72.83908
         },
         {
-          "category": "food",
+          "category": "services",
           "type": "Pharmacy",
           "name": "Demo Pharmacy",
           "lat": 18.93774,
@@ -498,6 +638,34 @@
           "name": "Test Badminton Court",
           "lat": 18.93281,
           "lng": 72.82971
+        },
+        {
+          "category": "food",
+          "type": "Supermarket",
+          "name": "Demo Supermarket",
+          "lat": 18.9359,
+          "lng": 72.83063
+        },
+        {
+          "category": "transport",
+          "type": "Metro station",
+          "name": "Sample Metro",
+          "lat": 18.92888,
+          "lng": 72.83489
+        },
+        {
+          "category": "services",
+          "type": "Clinic",
+          "name": "Sample Clinic",
+          "lat": 18.93844,
+          "lng": 72.83432
+        },
+        {
+          "category": "services",
+          "type": "ATM",
+          "name": "Test Bank ATM",
+          "lat": 18.93383,
+          "lng": 72.83187
         }
       ]
     },
@@ -529,7 +697,7 @@
         },
         {
           "category": "transport",
-          "type": "Station",
+          "type": "Railway station",
           "name": "Demo Station",
           "lat": 19.21399,
           "lng": 72.97468
@@ -563,7 +731,7 @@
           "lng": 72.97861
         },
         {
-          "category": "food",
+          "category": "services",
           "type": "Pharmacy",
           "name": "Demo Pharmacy",
           "lat": 19.21909,
@@ -575,6 +743,34 @@
           "name": "Test Badminton Court",
           "lat": 19.22111,
           "lng": 72.97273
+        },
+        {
+          "category": "food",
+          "type": "Supermarket",
+          "name": "Demo Supermarket",
+          "lat": 19.21713,
+          "lng": 72.97314
+        },
+        {
+          "category": "transport",
+          "type": "Metro station",
+          "name": "Sample Metro",
+          "lat": 19.22398,
+          "lng": 72.97983
+        },
+        {
+          "category": "services",
+          "type": "Clinic",
+          "name": "Sample Clinic",
+          "lat": 19.22129,
+          "lng": 72.98138
+        },
+        {
+          "category": "services",
+          "type": "ATM",
+          "name": "Test Bank ATM",
+          "lat": 19.21979,
+          "lng": 72.97658
         }
       ]
     },
@@ -640,7 +836,7 @@
           "lng": 72.99693
         },
         {
-          "category": "food",
+          "category": "services",
           "type": "Pharmacy",
           "name": "Demo Pharmacy",
           "lat": 19.07447,
@@ -652,6 +848,34 @@
           "name": "Test Badminton Court",
           "lat": 19.08304,
           "lng": 72.99713
+        },
+        {
+          "category": "food",
+          "type": "Supermarket",
+          "name": "Demo Supermarket",
+          "lat": 19.07851,
+          "lng": 73.00389
+        },
+        {
+          "category": "transport",
+          "type": "Metro station",
+          "name": "Sample Metro",
+          "lat": 19.07699,
+          "lng": 72.99215
+        },
+        {
+          "category": "services",
+          "type": "Clinic",
+          "name": "Sample Clinic",
+          "lat": 19.07797,
+          "lng": 73.0019
+        },
+        {
+          "category": "services",
+          "type": "ATM",
+          "name": "Test Bank ATM",
+          "lat": 19.07935,
+          "lng": 72.99802
         }
       ]
     },
@@ -690,7 +914,7 @@
         },
         {
           "category": "transport",
-          "type": "Station",
+          "type": "Railway station",
           "name": "Demo Station",
           "lat": 19.01369,
           "lng": 73.03558
@@ -717,7 +941,7 @@
           "lng": 73.03567
         },
         {
-          "category": "food",
+          "category": "services",
           "type": "Pharmacy",
           "name": "Demo Pharmacy",
           "lat": 19.01322,
@@ -729,6 +953,34 @@
           "name": "Test Badminton Court",
           "lat": 19.02342,
           "lng": 73.04272
+        },
+        {
+          "category": "food",
+          "type": "Supermarket",
+          "name": "Demo Supermarket",
+          "lat": 19.01828,
+          "lng": 73.04468
+        },
+        {
+          "category": "transport",
+          "type": "Metro station",
+          "name": "Sample Metro",
+          "lat": 19.02302,
+          "lng": 73.03872
+        },
+        {
+          "category": "services",
+          "type": "Clinic",
+          "name": "Sample Clinic",
+          "lat": 19.01571,
+          "lng": 73.04169
+        },
+        {
+          "category": "services",
+          "type": "ATM",
+          "name": "Test Bank ATM",
+          "lat": 19.01814,
+          "lng": 73.04177
         }
       ]
     },
@@ -760,7 +1012,7 @@
         },
         {
           "category": "transport",
-          "type": "Station",
+          "type": "Railway station",
           "name": "Demo Station",
           "lat": 19.24461,
           "lng": 73.13393
@@ -794,7 +1046,7 @@
           "lng": 73.12766
         },
         {
-          "category": "food",
+          "category": "services",
           "type": "Pharmacy",
           "name": "Demo Pharmacy",
           "lat": 19.23636,
@@ -806,6 +1058,34 @@
           "name": "Test Badminton Court",
           "lat": 19.24148,
           "lng": 73.13758
+        },
+        {
+          "category": "food",
+          "type": "Supermarket",
+          "name": "Demo Supermarket",
+          "lat": 19.23981,
+          "lng": 73.12453
+        },
+        {
+          "category": "transport",
+          "type": "Metro station",
+          "name": "Sample Metro",
+          "lat": 19.24559,
+          "lng": 73.13001
+        },
+        {
+          "category": "services",
+          "type": "Clinic",
+          "name": "Sample Clinic",
+          "lat": 19.23966,
+          "lng": 73.13436
+        },
+        {
+          "category": "services",
+          "type": "ATM",
+          "name": "Test Bank ATM",
+          "lat": 19.24196,
+          "lng": 73.13302
         }
       ]
     },
@@ -871,7 +1151,7 @@
           "lng": 72.81119
         },
         {
-          "category": "food",
+          "category": "services",
           "type": "Pharmacy",
           "name": "Demo Pharmacy",
           "lat": 19.45561,
@@ -883,6 +1163,34 @@
           "name": "Test Badminton Court",
           "lat": 19.45291,
           "lng": 72.81561
+        },
+        {
+          "category": "food",
+          "type": "Supermarket",
+          "name": "Demo Supermarket",
+          "lat": 19.45945,
+          "lng": 72.81434
+        },
+        {
+          "category": "transport",
+          "type": "Metro station",
+          "name": "Sample Metro",
+          "lat": 19.45658,
+          "lng": 72.81728
+        },
+        {
+          "category": "services",
+          "type": "Clinic",
+          "name": "Sample Clinic",
+          "lat": 19.45195,
+          "lng": 72.81191
+        },
+        {
+          "category": "services",
+          "type": "ATM",
+          "name": "Test Bank ATM",
+          "lat": 19.45471,
+          "lng": 72.80827
         }
       ]
     },
@@ -921,7 +1229,7 @@
         },
         {
           "category": "transport",
-          "type": "Station",
+          "type": "Railway station",
           "name": "Demo Station",
           "lat": 18.91501,
           "lng": 73.32672
@@ -948,7 +1256,7 @@
           "lng": 73.32636
         },
         {
-          "category": "food",
+          "category": "services",
           "type": "Pharmacy",
           "name": "Demo Pharmacy",
           "lat": 18.91324,
@@ -960,6 +1268,34 @@
           "name": "Test Badminton Court",
           "lat": 18.90543,
           "lng": 73.32389
+        },
+        {
+          "category": "food",
+          "type": "Supermarket",
+          "name": "Demo Supermarket",
+          "lat": 18.90995,
+          "lng": 73.31831
+        },
+        {
+          "category": "transport",
+          "type": "Metro station",
+          "name": "Sample Metro",
+          "lat": 18.91009,
+          "lng": 73.32947
+        },
+        {
+          "category": "services",
+          "type": "Clinic",
+          "name": "Sample Clinic",
+          "lat": 18.90739,
+          "lng": 73.32613
+        },
+        {
+          "category": "services",
+          "type": "ATM",
+          "name": "Test Bank ATM",
+          "lat": 18.91091,
+          "lng": 73.32118
         }
       ]
     },
@@ -991,7 +1327,7 @@
         },
         {
           "category": "transport",
-          "type": "Station",
+          "type": "Railway station",
           "name": "Demo Station",
           "lat": 19.13209,
           "lng": 72.82618
@@ -1025,7 +1361,7 @@
           "lng": 72.83208
         },
         {
-          "category": "food",
+          "category": "services",
           "type": "Pharmacy",
           "name": "Demo Pharmacy",
           "lat": 19.14039,
@@ -1037,6 +1373,34 @@
           "name": "Test Badminton Court",
           "lat": 19.13215,
           "lng": 72.82569
+        },
+        {
+          "category": "food",
+          "type": "Supermarket",
+          "name": "Demo Supermarket",
+          "lat": 19.13675,
+          "lng": 72.82426
+        },
+        {
+          "category": "transport",
+          "type": "Metro station",
+          "name": "Sample Metro",
+          "lat": 19.14043,
+          "lng": 72.83451
+        },
+        {
+          "category": "services",
+          "type": "Clinic",
+          "name": "Sample Clinic",
+          "lat": 19.13504,
+          "lng": 72.82665
+        },
+        {
+          "category": "services",
+          "type": "ATM",
+          "name": "Test Bank ATM",
+          "lat": 19.13814,
+          "lng": 72.828
         }
       ]
     },
@@ -1102,7 +1466,7 @@
           "lng": 72.8503
         },
         {
-          "category": "food",
+          "category": "services",
           "type": "Pharmacy",
           "name": "Demo Pharmacy",
           "lat": 19.18929,
@@ -1114,6 +1478,34 @@
           "name": "Test Badminton Court",
           "lat": 19.18619,
           "lng": 72.84209
+        },
+        {
+          "category": "food",
+          "type": "Supermarket",
+          "name": "Demo Supermarket",
+          "lat": 19.1813,
+          "lng": 72.84675
+        },
+        {
+          "category": "transport",
+          "type": "Metro station",
+          "name": "Sample Metro",
+          "lat": 19.18618,
+          "lng": 72.8552
+        },
+        {
+          "category": "services",
+          "type": "Clinic",
+          "name": "Sample Clinic",
+          "lat": 19.18354,
+          "lng": 72.8465
+        },
+        {
+          "category": "services",
+          "type": "ATM",
+          "name": "Test Bank ATM",
+          "lat": 19.18891,
+          "lng": 72.84779
         }
       ]
     },
@@ -1152,7 +1544,7 @@
         },
         {
           "category": "transport",
-          "type": "Station",
+          "type": "Railway station",
           "name": "Demo Station",
           "lat": 19.10319,
           "lng": 72.82288
@@ -1179,7 +1571,7 @@
           "lng": 72.82602
         },
         {
-          "category": "food",
+          "category": "services",
           "type": "Pharmacy",
           "name": "Demo Pharmacy",
           "lat": 19.10709,
@@ -1191,6 +1583,34 @@
           "name": "Test Badminton Court",
           "lat": 19.11195,
           "lng": 72.82159
+        },
+        {
+          "category": "food",
+          "type": "Supermarket",
+          "name": "Demo Supermarket",
+          "lat": 19.11311,
+          "lng": 72.8263
+        },
+        {
+          "category": "transport",
+          "type": "Metro station",
+          "name": "Sample Metro",
+          "lat": 19.10614,
+          "lng": 72.82092
+        },
+        {
+          "category": "services",
+          "type": "Clinic",
+          "name": "Sample Clinic",
+          "lat": 19.10491,
+          "lng": 72.82904
+        },
+        {
+          "category": "services",
+          "type": "ATM",
+          "name": "Test Bank ATM",
+          "lat": 19.10824,
+          "lng": 72.82922
         }
       ]
     },
@@ -1222,7 +1642,7 @@
         },
         {
           "category": "transport",
-          "type": "Station",
+          "type": "Railway station",
           "name": "Demo Station",
           "lat": 19.08581,
           "lng": 72.84502
@@ -1256,7 +1676,7 @@
           "lng": 72.83881
         },
         {
-          "category": "food",
+          "category": "services",
           "type": "Pharmacy",
           "name": "Demo Pharmacy",
           "lat": 19.07757,
@@ -1268,6 +1688,34 @@
           "name": "Test Badminton Court",
           "lat": 19.08813,
           "lng": 72.84184
+        },
+        {
+          "category": "food",
+          "type": "Supermarket",
+          "name": "Demo Supermarket",
+          "lat": 19.08166,
+          "lng": 72.84631
+        },
+        {
+          "category": "transport",
+          "type": "Metro station",
+          "name": "Sample Metro",
+          "lat": 19.0761,
+          "lng": 72.84028
+        },
+        {
+          "category": "services",
+          "type": "Clinic",
+          "name": "Sample Clinic",
+          "lat": 19.08543,
+          "lng": 72.84145
+        },
+        {
+          "category": "services",
+          "type": "ATM",
+          "name": "Test Bank ATM",
+          "lat": 19.08316,
+          "lng": 72.84441
         }
       ]
     },
@@ -1333,7 +1781,7 @@
           "lng": 72.88066
         },
         {
-          "category": "food",
+          "category": "services",
           "type": "Pharmacy",
           "name": "Demo Pharmacy",
           "lat": 19.06735,
@@ -1345,6 +1793,34 @@
           "name": "Test Badminton Court",
           "lat": 19.07575,
           "lng": 72.88834
+        },
+        {
+          "category": "food",
+          "type": "Supermarket",
+          "name": "Demo Supermarket",
+          "lat": 19.07725,
+          "lng": 72.88546
+        },
+        {
+          "category": "transport",
+          "type": "Metro station",
+          "name": "Sample Metro",
+          "lat": 19.07149,
+          "lng": 72.89055
+        },
+        {
+          "category": "services",
+          "type": "Clinic",
+          "name": "Sample Clinic",
+          "lat": 19.07024,
+          "lng": 72.8808
+        },
+        {
+          "category": "services",
+          "type": "ATM",
+          "name": "Test Bank ATM",
+          "lat": 19.07073,
+          "lng": 72.88518
         }
       ]
     },
@@ -1383,7 +1859,7 @@
         },
         {
           "category": "transport",
-          "type": "Station",
+          "type": "Railway station",
           "name": "Demo Station",
           "lat": 19.02211,
           "lng": 72.85122
@@ -1410,7 +1886,7 @@
           "lng": 72.84543
         },
         {
-          "category": "food",
+          "category": "services",
           "type": "Pharmacy",
           "name": "Demo Pharmacy",
           "lat": 19.01464,
@@ -1422,6 +1898,34 @@
           "name": "Test Badminton Court",
           "lat": 19.01726,
           "lng": 72.85321
+        },
+        {
+          "category": "food",
+          "type": "Supermarket",
+          "name": "Demo Supermarket",
+          "lat": 19.01281,
+          "lng": 72.84835
+        },
+        {
+          "category": "transport",
+          "type": "Metro station",
+          "name": "Sample Metro",
+          "lat": 19.01875,
+          "lng": 72.84143
+        },
+        {
+          "category": "services",
+          "type": "Clinic",
+          "name": "Sample Clinic",
+          "lat": 19.01828,
+          "lng": 72.84461
+        },
+        {
+          "category": "services",
+          "type": "ATM",
+          "name": "Test Bank ATM",
+          "lat": 19.01991,
+          "lng": 72.84695
         }
       ]
     },
@@ -1453,7 +1957,7 @@
         },
         {
           "category": "transport",
-          "type": "Station",
+          "type": "Railway station",
           "name": "Demo Station",
           "lat": 18.99429,
           "lng": 72.81398
@@ -1487,7 +1991,7 @@
           "lng": 72.81843
         },
         {
-          "category": "food",
+          "category": "services",
           "type": "Pharmacy",
           "name": "Demo Pharmacy",
           "lat": 18.99946,
@@ -1499,6 +2003,34 @@
           "name": "Test Badminton Court",
           "lat": 18.99423,
           "lng": 72.82088
+        },
+        {
+          "category": "food",
+          "type": "Supermarket",
+          "name": "Demo Supermarket",
+          "lat": 18.99796,
+          "lng": 72.82295
+        },
+        {
+          "category": "transport",
+          "type": "Metro station",
+          "name": "Sample Metro",
+          "lat": 19.00253,
+          "lng": 72.82272
+        },
+        {
+          "category": "services",
+          "type": "Clinic",
+          "name": "Sample Clinic",
+          "lat": 18.99529,
+          "lng": 72.81697
+        },
+        {
+          "category": "services",
+          "type": "ATM",
+          "name": "Test Bank ATM",
+          "lat": 18.99704,
+          "lng": 72.81529
         }
       ]
     },
@@ -1564,7 +2096,7 @@
           "lng": 72.9028
         },
         {
-          "category": "food",
+          "category": "services",
           "type": "Pharmacy",
           "name": "Demo Pharmacy",
           "lat": 19.0558,
@@ -1576,6 +2108,34 @@
           "name": "Test Badminton Court",
           "lat": 19.04649,
           "lng": 72.89943
+        },
+        {
+          "category": "food",
+          "type": "Supermarket",
+          "name": "Demo Supermarket",
+          "lat": 19.04862,
+          "lng": 72.89599
+        },
+        {
+          "category": "transport",
+          "type": "Metro station",
+          "name": "Sample Metro",
+          "lat": 19.05175,
+          "lng": 72.906
+        },
+        {
+          "category": "services",
+          "type": "Clinic",
+          "name": "Sample Clinic",
+          "lat": 19.04881,
+          "lng": 72.89919
+        },
+        {
+          "category": "services",
+          "type": "ATM",
+          "name": "Test Bank ATM",
+          "lat": 19.05497,
+          "lng": 72.89998
         }
       ]
     },
@@ -1614,7 +2174,7 @@
         },
         {
           "category": "transport",
-          "type": "Station",
+          "type": "Railway station",
           "name": "Demo Station",
           "lat": 19.15469,
           "lng": 72.99518
@@ -1641,7 +2201,7 @@
           "lng": 73.00148
         },
         {
-          "category": "food",
+          "category": "services",
           "type": "Pharmacy",
           "name": "Demo Pharmacy",
           "lat": 19.1633,
@@ -1653,6 +2213,34 @@
           "name": "Test Badminton Court",
           "lat": 19.15566,
           "lng": 72.99315
+        },
+        {
+          "category": "food",
+          "type": "Supermarket",
+          "name": "Demo Supermarket",
+          "lat": 19.16293,
+          "lng": 72.99648
+        },
+        {
+          "category": "transport",
+          "type": "Metro station",
+          "name": "Sample Metro",
+          "lat": 19.1615,
+          "lng": 73.00379
+        },
+        {
+          "category": "services",
+          "type": "Clinic",
+          "name": "Sample Clinic",
+          "lat": 19.1552,
+          "lng": 72.99946
+        },
+        {
+          "category": "services",
+          "type": "ATM",
+          "name": "Test Bank ATM",
+          "lat": 19.15836,
+          "lng": 72.9954
         }
       ]
     },
@@ -1684,7 +2272,7 @@
         },
         {
           "category": "transport",
-          "type": "Station",
+          "type": "Railway station",
           "name": "Demo Station",
           "lat": 19.12981,
           "lng": 73.00843
@@ -1718,7 +2306,7 @@
           "lng": 73.00648
         },
         {
-          "category": "food",
+          "category": "services",
           "type": "Pharmacy",
           "name": "Demo Pharmacy",
           "lat": 19.12761,
@@ -1730,6 +2318,34 @@
           "name": "Test Badminton Court",
           "lat": 19.12706,
           "lng": 72.99836
+        },
+        {
+          "category": "food",
+          "type": "Supermarket",
+          "name": "Demo Supermarket",
+          "lat": 19.12421,
+          "lng": 73.00977
+        },
+        {
+          "category": "transport",
+          "type": "Metro station",
+          "name": "Sample Metro",
+          "lat": 19.11995,
+          "lng": 73.00331
+        },
+        {
+          "category": "services",
+          "type": "Clinic",
+          "name": "Sample Clinic",
+          "lat": 19.12967,
+          "lng": 73.00508
+        },
+        {
+          "category": "services",
+          "type": "ATM",
+          "name": "Test Bank ATM",
+          "lat": 19.12497,
+          "lng": 73.00697
         }
       ]
     },
@@ -1795,7 +2411,7 @@
           "lng": 72.94117
         },
         {
-          "category": "food",
+          "category": "services",
           "type": "Pharmacy",
           "name": "Demo Pharmacy",
           "lat": 19.17075,
@@ -1807,6 +2423,34 @@
           "name": "Test Badminton Court",
           "lat": 19.17855,
           "lng": 72.93901
+        },
+        {
+          "category": "food",
+          "type": "Supermarket",
+          "name": "Demo Supermarket",
+          "lat": 19.17742,
+          "lng": 72.94377
+        },
+        {
+          "category": "transport",
+          "type": "Metro station",
+          "name": "Sample Metro",
+          "lat": 19.17093,
+          "lng": 72.93634
+        },
+        {
+          "category": "services",
+          "type": "Clinic",
+          "name": "Sample Clinic",
+          "lat": 19.1758,
+          "lng": 72.94577
+        },
+        {
+          "category": "services",
+          "type": "ATM",
+          "name": "Test Bank ATM",
+          "lat": 19.17048,
+          "lng": 72.94314
         }
       ]
     },
@@ -1845,7 +2489,7 @@
         },
         {
           "category": "transport",
-          "type": "Station",
+          "type": "Railway station",
           "name": "Demo Station",
           "lat": 19.23501,
           "lng": 72.86012
@@ -1872,7 +2516,7 @@
           "lng": 72.85292
         },
         {
-          "category": "food",
+          "category": "services",
           "type": "Pharmacy",
           "name": "Demo Pharmacy",
           "lat": 19.22561,
@@ -1884,6 +2528,34 @@
           "name": "Test Badminton Court",
           "lat": 19.23543,
           "lng": 72.85833
+        },
+        {
+          "category": "food",
+          "type": "Supermarket",
+          "name": "Demo Supermarket",
+          "lat": 19.23097,
+          "lng": 72.86225
+        },
+        {
+          "category": "transport",
+          "type": "Metro station",
+          "name": "Sample Metro",
+          "lat": 19.22506,
+          "lng": 72.85365
+        },
+        {
+          "category": "services",
+          "type": "Clinic",
+          "name": "Sample Clinic",
+          "lat": 19.2329,
+          "lng": 72.85411
+        },
+        {
+          "category": "services",
+          "type": "ATM",
+          "name": "Test Bank ATM",
+          "lat": 19.23057,
+          "lng": 72.85407
         }
       ]
     },
@@ -1915,7 +2587,7 @@
         },
         {
           "category": "transport",
-          "type": "Station",
+          "type": "Railway station",
           "name": "Demo Station",
           "lat": 19.27699,
           "lng": 73.04488
@@ -1949,7 +2621,7 @@
           "lng": 73.04429
         },
         {
-          "category": "food",
+          "category": "services",
           "type": "Pharmacy",
           "name": "Demo Pharmacy",
           "lat": 19.27798,
@@ -1961,6 +2633,34 @@
           "name": "Test Badminton Court",
           "lat": 19.28354,
           "lng": 73.0534
+        },
+        {
+          "category": "food",
+          "type": "Supermarket",
+          "name": "Demo Supermarket",
+          "lat": 19.28674,
+          "lng": 73.04932
+        },
+        {
+          "category": "transport",
+          "type": "Metro station",
+          "name": "Sample Metro",
+          "lat": 19.2804,
+          "lng": 73.0537
+        },
+        {
+          "category": "services",
+          "type": "Clinic",
+          "name": "Sample Clinic",
+          "lat": 19.28008,
+          "lng": 73.04475
+        },
+        {
+          "category": "services",
+          "type": "ATM",
+          "name": "Test Bank ATM",
+          "lat": 19.2839,
+          "lng": 73.0473
         }
       ]
     },
@@ -2026,7 +2726,7 @@
           "lng": 73.11673
         },
         {
-          "category": "food",
+          "category": "services",
           "type": "Pharmacy",
           "name": "Demo Pharmacy",
           "lat": 18.98816,
@@ -2038,6 +2738,34 @@
           "name": "Test Badminton Court",
           "lat": 18.98729,
           "lng": 73.12303
+        },
+        {
+          "category": "food",
+          "type": "Supermarket",
+          "name": "Demo Supermarket",
+          "lat": 18.98538,
+          "lng": 73.1157
+        },
+        {
+          "category": "transport",
+          "type": "Metro station",
+          "name": "Sample Metro",
+          "lat": 18.99144,
+          "lng": 73.12285
+        },
+        {
+          "category": "services",
+          "type": "Clinic",
+          "name": "Sample Clinic",
+          "lat": 18.98558,
+          "lng": 73.118
+        },
+        {
+          "category": "services",
+          "type": "ATM",
+          "name": "Test Bank ATM",
+          "lat": 18.99054,
+          "lng": 73.12049
         }
       ]
     },
