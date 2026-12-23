@@ -17,12 +17,29 @@ button { cursor: pointer; }
 .muted { color: var(--muted); }
 
 /* Top bar and filter pills */
-.topbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; padding: 0.6rem 1rem; background: #fff; }
-.topbar h1 { margin: 0; font-size: 1.15rem; }
-.topbar p { margin: 0 0 0 auto; font-size: 12px; color: var(--muted); }
-#search { width: 22rem; max-width: 100%; padding: 0.45rem 0.75rem; background: #edf3f8; border: 1px solid transparent; border-radius: 4px; }
-#search:focus { background: #fff; border-color: var(--text); }
-.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.topbar { display: flex; flex: none; align-items: center; gap: 0.75rem; height: 3.75rem; padding: 0 1rem; background: #fff; border-bottom: 1px solid var(--line); }
+.topbar svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.topbar .mark { flex: none; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; color: #fff; background: var(--blue); border-radius: 4px; }
+.mark svg { width: 1.6rem; height: 1.6rem; }
+.topbar .mark svg { fill: currentColor; stroke: none; fill-rule: evenodd; }
+.searchbox { flex: 1; min-width: 0; max-width: 38rem; display: flex; align-items: center; gap: 0.6rem; height: 2.6rem; padding: 0 1rem; border: 1px solid #c7c7c7; border-radius: 999px; }
+.searchbox:focus-within { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); }
+.searchbox svg { flex: none; width: 1.15rem; height: 1.15rem; stroke-width: 2.2; }
+#search { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-size: 1rem; }
+.navicons { display: flex; align-items: stretch; align-self: stretch; margin-left: auto; color: #404040; }
+.navicon { position: relative; display: grid; place-items: center; width: clamp(2.25rem, 5vw, 5rem); border-bottom: 2px solid transparent; }
+.navicon svg { width: 1.6rem; height: 1.6rem; }
+.navicon.current { color: #000; border-bottom-color: #000; }
+.topbar svg.solid { fill: currentColor; stroke: none; }
+.topbar svg.avatar { width: 1.9rem; height: 1.9rem; stroke: none; fill: #fff; }
+.avatar circle:first-child { fill: #b4b2ae; }
+.badge { position: absolute; top: 0.55rem; left: calc(50% + 0.2rem); display: grid; place-items: center; min-width: 1.15rem; height: 1.15rem; font-size: 11px; font-weight: 700; font-style: normal; color: #fff; background: #cb112d; border-radius: 999px; }
+.badge.dot-only::after { content: ""; width: 0.4rem; height: 0.4rem; background: #fff; border-radius: 50%; }
+.navrule { width: 1px; background: var(--line); }
+.titlebar { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; padding: 0.5rem 1rem 0; background: #fff; }
+.titlebar h1 { margin: 0; font-size: 1.15rem; }
+.titlebar p { margin: 0; font-size: 12px; color: var(--muted); }
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; background: #fff; border-bottom: 1px solid var(--line); }
 .pill { display: inline-flex; flex: none; align-items: center; gap: 0.35rem; height: 2rem; padding: 0 0.75rem; font-weight: 600; color: var(--muted); border: 1px solid rgba(0, 0, 0, 0.5); border-radius: 999px; white-space: nowrap; }
 .pill:hover { background: #f0f0f0; }
 .pill select { max-width: 11rem; border: 0; background: transparent; font-weight: 600; cursor: pointer; }
@@ -118,8 +135,8 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: 22rem minma
 
 /* Phones and narrow windows: one column, switch between list and map */
 @media (max-width: 900px) {
-  .topbar p { margin: 0; }
-  #search { width: 100%; }
+  .navicon { width: 2.25rem; }
+  .navrule, .navrule ~ .navicon { display: none; }
   .filters { flex-wrap: nowrap; overflow-x: auto; }
   main { display: block; padding: 0.5rem; }
   #list-panel, #map-panel { height: 100%; }
@@ -131,4 +148,9 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: 22rem minma
   .view-toggle button[aria-pressed="true"] { color: #fff; background: var(--blue); }
   .only-narrow { display: inline-block; }
   #toast { bottom: 4.5rem; }
+}
+
+/* Phones: keep just the mark and search */
+@media (max-width: 600px) {
+  .navicons { display: none; }
 }

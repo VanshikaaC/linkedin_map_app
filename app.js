@@ -121,7 +121,7 @@ function start(data) {
 
   // ---------- Filtering ----------
   function visibleJobs() {
-    const words = $("search").value.trim().toLowerCase();
+    const words = $("search").value.toLowerCase().split(/\s+/).filter(Boolean);
     const workplace = $("workplace").value;
     const type = $("type").value;
     const days = $("posted").value;
@@ -129,7 +129,7 @@ function start(data) {
     const radius = Number($("radius").value) * 1000;
 
     const list = data.jobs.filter((job) =>
-      (!words || `${job.title} ${job.company}`.toLowerCase().includes(words)) &&
+      words.every((word) => `${job.title} ${job.company} ${job.area} ${job.workplace} ${job.type}`.toLowerCase().includes(word)) &&
       (!workplace || job.workplace === workplace) &&
       (!type || job.type === type) &&
       (days === "" || job.postedDaysAgo <= Number(days)) &&

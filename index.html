@@ -10,10 +10,32 @@
 </head>
 <body data-view="list">
   <header class="topbar">
-    <h1>Jobs · Map view</h1>
-    <input type="search" id="search" placeholder="Search by job title or company" aria-label="Search by job title or company">
-    <p><strong>Unofficial concept.</strong> All jobs, companies and fares are made up.</p>
+    <!-- A neutral mark, not LinkedIn's logo -->
+    <span class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+    </span>
+    <label class="searchbox">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg>
+      <input type="search" id="search" placeholder="Describe the job you want" aria-label="Search jobs by title, company, area or type">
+    </label>
+    <!-- Decorative: these show where the page sits in the site and don't go anywhere -->
+    <div class="navicons" aria-hidden="true">
+      <span class="navicon"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 9.5V21h5v-6h4v6h5V9.5"/></svg><i class="badge dot-only"></i></span>
+      <span class="navicon"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.5"/><circle cx="17" cy="9.5" r="2.5"/><path d="M2 20v-1.5C2 16 4.500 14 8 14s6 2 6 4.500V20zM15 14.500c4-1 7 1 7 4V20h-5"/></svg></span>
+      <span class="navicon current"><svg viewBox="0 0 24 24" class="solid"><path d="M9 3h6a2 2 0 0 1 2 2v2h4v5H3V7h4V5a2 2 0 0 1 2-2zm0 4h6V5H9zM3 13.500h18V20H3z"/></svg></span>
+      <span class="navicon"><svg viewBox="0 0 24 24"><path d="M12 4c5 0 9 3 9 7.500S17 19 12 19c-1 0-2 0-3-.500L4 20l1.500-4C4 14.800 3 13.300 3 11.500 3 7 7 4 12 4z"/><path d="M8 11.500h.01M12 11.500h.01M16 11.500h.01"/></svg></span>
+      <span class="navicon"><svg viewBox="0 0 24 24"><path d="M4 18h16l-2-3v-5a6 6 0 0 0-12 0v5zM9.500 21h5"/></svg><i class="badge">2</i></span>
+      <span class="navicon"><svg viewBox="0 0 24 24" class="avatar"><circle cx="12" cy="12" r="12"/><circle cx="12" cy="9.500" r="4"/><path d="M4.500 20c1.500-4 4-5 7.500-5s6 1 7.500 5a12 12 0 0 1-15 0z"/></svg></span>
+      <span class="navrule"></span>
+      <span class="navicon"><svg viewBox="0 0 24 24" class="solid"><path d="M4 4h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 10h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 16h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4z"/></svg></span>
+      <span class="navicon"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM7 9l5 3-5 3zM15 9h3M15 12h3M15 15h3"/></svg></span>
+    </div>
   </header>
+
+  <div class="titlebar">
+    <h1>Jobs · Map view</h1>
+    <p><strong>Unofficial concept.</strong> All jobs, companies and fares are made up.</p>
+  </div>
 
   <form id="filters" class="filters" aria-label="Filters">
     <label class="pill on">From <select id="from"></select></label>
