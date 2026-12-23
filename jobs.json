@@ -44,7 +44,10 @@
       "title": "UX Designer",
       "company": "Example Studio (sample)",
       "area": "Andheri East",
-      "workMode": "Hybrid",
+      "workplace": "Hybrid",
+      "type": "Full-time",
+      "postedDaysAgo": 0,
+      "description": "A made-up full-time listing for a UX Designer. You would work with a small team, plan your own tasks and review progress every week.",
       "lat": 19.1155,
       "lng": 72.8727,
       "facilities": [
@@ -97,7 +100,10 @@
       "title": "Product Designer",
       "company": "Demo Labs (sample)",
       "area": "Powai",
-      "workMode": "On-site",
+      "workplace": "On-site",
+      "type": "Full-time",
+      "postedDaysAgo": 2,
+      "description": "A made-up full-time listing for a Product Designer. You would work with a small team, plan your own tasks and review progress every week.",
       "lat": 19.1176,
       "lng": 72.906,
       "facilities": [
@@ -150,7 +156,10 @@
       "title": "Frontend Developer",
       "company": "Placeholder Co (sample)",
       "area": "Goregaon",
-      "workMode": "Hybrid",
+      "workplace": "Hybrid",
+      "type": "Full-time",
+      "postedDaysAgo": 5,
+      "description": "A made-up full-time listing for a Frontend Developer. You would work with a small team, plan your own tasks and review progress every week.",
       "lat": 19.1663,
       "lng": 72.8526,
       "facilities": [
@@ -203,7 +212,10 @@
       "title": "Data Analyst",
       "company": "Sample Metrics (sample)",
       "area": "Bandra Kurla Complex",
-      "workMode": "On-site",
+      "workplace": "On-site",
+      "type": "Full-time",
+      "postedDaysAgo": 1,
+      "description": "A made-up full-time listing for a Data Analyst. You would work with a small team, plan your own tasks and review progress every week.",
       "lat": 19.0662,
       "lng": 72.8693,
       "facilities": [
@@ -256,7 +268,10 @@
       "title": "UI Designer",
       "company": "Mock Media (sample)",
       "area": "Lower Parel",
-      "workMode": "Hybrid",
+      "workplace": "Hybrid",
+      "type": "Full-time",
+      "postedDaysAgo": 9,
+      "description": "A made-up full-time listing for a UI Designer. You would work with a small team, plan your own tasks and review progress every week.",
       "lat": 18.9953,
       "lng": 72.8302,
       "facilities": [
@@ -309,7 +324,10 @@
       "title": "Content Designer",
       "company": "Test Press (sample)",
       "area": "Fort",
-      "workMode": "On-site",
+      "workplace": "On-site",
+      "type": "Full-time",
+      "postedDaysAgo": 14,
+      "description": "A made-up full-time listing for a Content Designer. You would work with a small team, plan your own tasks and review progress every week.",
       "lat": 18.9345,
       "lng": 72.8352,
       "facilities": [
@@ -362,7 +380,10 @@
       "title": "UX Researcher",
       "company": "Fiction Works (sample)",
       "area": "Thane West",
-      "workMode": "Hybrid",
+      "workplace": "Hybrid",
+      "type": "Full-time",
+      "postedDaysAgo": 3,
+      "description": "A made-up full-time listing for a UX Researcher. You would work with a small team, plan your own tasks and review progress every week.",
       "lat": 19.2183,
       "lng": 72.9781,
       "facilities": [
@@ -415,7 +436,10 @@
       "title": "Interaction Designer",
       "company": "Dummy Digital (sample)",
       "area": "Vashi",
-      "workMode": "On-site",
+      "workplace": "On-site",
+      "type": "Full-time",
+      "postedDaysAgo": 20,
+      "description": "A made-up full-time listing for a Interaction Designer. You would work with a small team, plan your own tasks and review progress every week.",
       "lat": 19.0771,
       "lng": 72.9987,
       "facilities": [
@@ -468,7 +492,10 @@
       "title": "Visual Designer",
       "company": "Specimen Creative (sample)",
       "area": "Belapur",
-      "workMode": "On-site",
+      "workplace": "On-site",
+      "type": "Full-time",
+      "postedDaysAgo": 27,
+      "description": "A made-up full-time listing for a Visual Designer. You would work with a small team, plan your own tasks and review progress every week.",
       "lat": 19.018,
       "lng": 73.039,
       "facilities": [
@@ -521,7 +548,10 @@
       "title": "Design Intern",
       "company": "Trial Foundry (sample)",
       "area": "Kalyan",
-      "workMode": "On-site",
+      "workplace": "On-site",
+      "type": "Internship",
+      "postedDaysAgo": 6,
+      "description": "A made-up internship listing for design intern work. You would support a small team, learn the basics and present what you made at the end.",
       "lat": 19.2403,
       "lng": 73.1305,
       "facilities": [
@@ -574,7 +604,10 @@
       "title": "Product Manager",
       "company": "Imaginary Apps (sample)",
       "area": "Virar",
-      "workMode": "Hybrid",
+      "workplace": "Hybrid",
+      "type": "Full-time",
+      "postedDaysAgo": 40,
+      "description": "A made-up full-time listing for a Product Manager. You would work with a small team, plan your own tasks and review progress every week.",
       "lat": 19.4559,
       "lng": 72.8114,
       "facilities": [
@@ -627,7 +660,10 @@
       "title": "Service Designer",
       "company": "Pretend Partners (sample)",
       "area": "Karjat",
-      "workMode": "On-site",
+      "workplace": "On-site",
+      "type": "Full-time",
+      "postedDaysAgo": 33,
+      "description": "A made-up full-time listing for a Service Designer. You would work with a small team, plan your own tasks and review progress every week.",
       "lat": 18.9107,
       "lng": 73.3233,
       "facilities": [
@@ -674,6 +710,830 @@
           "lng": 73.31941
         }
       ]
+    },
+    {
+      "id": 13,
+      "title": "UX Design Intern",
+      "company": "Sandbox Studio (sample)",
+      "area": "Andheri West",
+      "workplace": "Hybrid",
+      "type": "Internship",
+      "postedDaysAgo": 1,
+      "description": "A made-up internship listing for ux design intern work. You would support a small team, learn the basics and present what you made at the end.",
+      "lat": 19.1364,
+      "lng": 72.8296,
+      "facilities": [
+        {
+          "category": "food",
+          "type": "Café",
+          "name": "Sample Chai Corner",
+          "lat": 19.13802,
+          "lng": 72.83074
+        },
+        {
+          "category": "food",
+          "type": "Restaurant",
+          "name": "Demo Thali House",
+          "lat": 19.13353,
+          "lng": 72.83207
+        },
+        {
+          "category": "transport",
+          "type": "Station",
+          "name": "Demo Station",
+          "lat": 19.13209,
+          "lng": 72.82618
+        },
+        {
+          "category": "transport",
+          "type": "Auto stand",
+          "name": "Test Auto Stand",
+          "lat": 19.13694,
+          "lng": 72.83179
+        },
+        {
+          "category": "recreation",
+          "type": "Cinema",
+          "name": "Test Talkies",
+          "lat": 19.13137,
+          "lng": 72.8335
+        },
+        {
+          "category": "recreation",
+          "type": "Park",
+          "name": "Sample Garden",
+          "lat": 19.14017,
+          "lng": 72.82675
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "title": "UI Developer",
+      "company": "Lorem Labs (sample)",
+      "area": "Malad",
+      "workplace": "On-site",
+      "type": "Full-time",
+      "postedDaysAgo": 4,
+      "description": "A made-up full-time listing for a UI Developer. You would work with a small team, plan your own tasks and review progress every week.",
+      "lat": 19.1864,
+      "lng": 72.8484,
+      "facilities": [
+        {
+          "category": "food",
+          "type": "Restaurant",
+          "name": "Demo Thali House",
+          "lat": 19.18927,
+          "lng": 72.84593
+        },
+        {
+          "category": "food",
+          "type": "Snack stall",
+          "name": "Test Vada Pav Stand",
+          "lat": 19.18559,
+          "lng": 72.8504
+        },
+        {
+          "category": "transport",
+          "type": "Auto stand",
+          "name": "Test Auto Stand",
+          "lat": 19.18586,
+          "lng": 72.84621
+        },
+        {
+          "category": "transport",
+          "type": "Bus stop",
+          "name": "Sample Bus Stop",
+          "lat": 19.18514,
+          "lng": 72.84926
+        },
+        {
+          "category": "recreation",
+          "type": "Park",
+          "name": "Sample Garden",
+          "lat": 19.18263,
+          "lng": 72.85125
+        },
+        {
+          "category": "recreation",
+          "type": "Gym",
+          "name": "Demo Fitness",
+          "lat": 19.18865,
+          "lng": 72.84973
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "title": "Motion Designer",
+      "company": "Mockup House (sample)",
+      "area": "Juhu",
+      "workplace": "On-site",
+      "type": "Full-time",
+      "postedDaysAgo": 0,
+      "description": "A made-up full-time listing for a Motion Designer. You would work with a small team, plan your own tasks and review progress every week.",
+      "lat": 19.1075,
+      "lng": 72.8263,
+      "facilities": [
+        {
+          "category": "food",
+          "type": "Snack stall",
+          "name": "Test Vada Pav Stand",
+          "lat": 19.10831,
+          "lng": 72.8243
+        },
+        {
+          "category": "food",
+          "type": "Café",
+          "name": "Sample Chai Corner",
+          "lat": 19.10912,
+          "lng": 72.82744
+        },
+        {
+          "category": "transport",
+          "type": "Bus stop",
+          "name": "Sample Bus Stop",
+          "lat": 19.10876,
+          "lng": 72.82544
+        },
+        {
+          "category": "transport",
+          "type": "Station",
+          "name": "Demo Station",
+          "lat": 19.10319,
+          "lng": 72.82288
+        },
+        {
+          "category": "recreation",
+          "type": "Gym",
+          "name": "Demo Fitness",
+          "lat": 19.10525,
+          "lng": 72.82497
+        },
+        {
+          "category": "recreation",
+          "type": "Cinema",
+          "name": "Test Talkies",
+          "lat": 19.10247,
+          "lng": 72.8302
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "title": "Marketing Intern",
+      "company": "Example Collective (sample)",
+      "area": "Santacruz",
+      "workplace": "On-site",
+      "type": "Internship",
+      "postedDaysAgo": 11,
+      "description": "A made-up internship listing for marketing intern work. You would support a small team, learn the basics and present what you made at the end.",
+      "lat": 19.0815,
+      "lng": 72.8416,
+      "facilities": [
+        {
+          "category": "food",
+          "type": "Café",
+          "name": "Sample Chai Corner",
+          "lat": 19.07988,
+          "lng": 72.84046
+        },
+        {
+          "category": "food",
+          "type": "Restaurant",
+          "name": "Demo Thali House",
+          "lat": 19.08437,
+          "lng": 72.83913
+        },
+        {
+          "category": "transport",
+          "type": "Station",
+          "name": "Demo Station",
+          "lat": 19.08581,
+          "lng": 72.84502
+        },
+        {
+          "category": "transport",
+          "type": "Auto stand",
+          "name": "Test Auto Stand",
+          "lat": 19.08096,
+          "lng": 72.83941
+        },
+        {
+          "category": "recreation",
+          "type": "Cinema",
+          "name": "Test Talkies",
+          "lat": 19.08653,
+          "lng": 72.8377
+        },
+        {
+          "category": "recreation",
+          "type": "Park",
+          "name": "Sample Garden",
+          "lat": 19.07773,
+          "lng": 72.84445
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "title": "Business Analyst",
+      "company": "Dummy Ledger (sample)",
+      "area": "Kurla",
+      "workplace": "Hybrid",
+      "type": "Full-time",
+      "postedDaysAgo": 8,
+      "description": "A made-up full-time listing for a Business Analyst. You would work with a small team, plan your own tasks and review progress every week.",
+      "lat": 19.0726,
+      "lng": 72.8845,
+      "facilities": [
+        {
+          "category": "food",
+          "type": "Restaurant",
+          "name": "Demo Thali House",
+          "lat": 19.06973,
+          "lng": 72.88697
+        },
+        {
+          "category": "food",
+          "type": "Snack stall",
+          "name": "Test Vada Pav Stand",
+          "lat": 19.07341,
+          "lng": 72.8825
+        },
+        {
+          "category": "transport",
+          "type": "Auto stand",
+          "name": "Test Auto Stand",
+          "lat": 19.07314,
+          "lng": 72.88669
+        },
+        {
+          "category": "transport",
+          "type": "Bus stop",
+          "name": "Sample Bus Stop",
+          "lat": 19.07386,
+          "lng": 72.88364
+        },
+        {
+          "category": "recreation",
+          "type": "Park",
+          "name": "Sample Garden",
+          "lat": 19.07637,
+          "lng": 72.88165
+        },
+        {
+          "category": "recreation",
+          "type": "Gym",
+          "name": "Demo Fitness",
+          "lat": 19.07035,
+          "lng": 72.88317
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "title": "Design Researcher",
+      "company": "Test Lab (sample)",
+      "area": "Dadar",
+      "workplace": "Hybrid",
+      "type": "Full-time",
+      "postedDaysAgo": 2,
+      "description": "A made-up full-time listing for a Design Researcher. You would work with a small team, plan your own tasks and review progress every week.",
+      "lat": 19.0178,
+      "lng": 72.8478,
+      "facilities": [
+        {
+          "category": "food",
+          "type": "Snack stall",
+          "name": "Test Vada Pav Stand",
+          "lat": 19.01699,
+          "lng": 72.84979
+        },
+        {
+          "category": "food",
+          "type": "Café",
+          "name": "Sample Chai Corner",
+          "lat": 19.01618,
+          "lng": 72.84666
+        },
+        {
+          "category": "transport",
+          "type": "Bus stop",
+          "name": "Sample Bus Stop",
+          "lat": 19.01654,
+          "lng": 72.84865
+        },
+        {
+          "category": "transport",
+          "type": "Station",
+          "name": "Demo Station",
+          "lat": 19.02211,
+          "lng": 72.85122
+        },
+        {
+          "category": "recreation",
+          "type": "Gym",
+          "name": "Demo Fitness",
+          "lat": 19.02005,
+          "lng": 72.84913
+        },
+        {
+          "category": "recreation",
+          "type": "Cinema",
+          "name": "Test Talkies",
+          "lat": 19.02283,
+          "lng": 72.84391
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "title": "Graphic Design Intern",
+      "company": "Specimen Print (sample)",
+      "area": "Worli",
+      "workplace": "On-site",
+      "type": "Internship",
+      "postedDaysAgo": 16,
+      "description": "A made-up internship listing for graphic design intern work. You would support a small team, learn the basics and present what you made at the end.",
+      "lat": 18.9986,
+      "lng": 72.8174,
+      "facilities": [
+        {
+          "category": "food",
+          "type": "Café",
+          "name": "Sample Chai Corner",
+          "lat": 19.00022,
+          "lng": 72.81854
+        },
+        {
+          "category": "food",
+          "type": "Restaurant",
+          "name": "Demo Thali House",
+          "lat": 18.99573,
+          "lng": 72.81987
+        },
+        {
+          "category": "transport",
+          "type": "Station",
+          "name": "Demo Station",
+          "lat": 18.99429,
+          "lng": 72.81398
+        },
+        {
+          "category": "transport",
+          "type": "Auto stand",
+          "name": "Test Auto Stand",
+          "lat": 18.99914,
+          "lng": 72.81959
+        },
+        {
+          "category": "recreation",
+          "type": "Cinema",
+          "name": "Test Talkies",
+          "lat": 18.99357,
+          "lng": 72.8213
+        },
+        {
+          "category": "recreation",
+          "type": "Park",
+          "name": "Sample Garden",
+          "lat": 19.00237,
+          "lng": 72.81455
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "title": "Backend Developer",
+      "company": "Placeholder Systems (sample)",
+      "area": "Chembur",
+      "workplace": "On-site",
+      "type": "Full-time",
+      "postedDaysAgo": 23,
+      "description": "A made-up full-time listing for a Backend Developer. You would work with a small team, plan your own tasks and review progress every week.",
+      "lat": 19.0522,
+      "lng": 72.9005,
+      "facilities": [
+        {
+          "category": "food",
+          "type": "Restaurant",
+          "name": "Demo Thali House",
+          "lat": 19.05507,
+          "lng": 72.89803
+        },
+        {
+          "category": "food",
+          "type": "Snack stall",
+          "name": "Test Vada Pav Stand",
+          "lat": 19.05139,
+          "lng": 72.9025
+        },
+        {
+          "category": "transport",
+          "type": "Auto stand",
+          "name": "Test Auto Stand",
+          "lat": 19.05166,
+          "lng": 72.89831
+        },
+        {
+          "category": "transport",
+          "type": "Bus stop",
+          "name": "Sample Bus Stop",
+          "lat": 19.05094,
+          "lng": 72.90136
+        },
+        {
+          "category": "recreation",
+          "type": "Park",
+          "name": "Sample Garden",
+          "lat": 19.04843,
+          "lng": 72.90335
+        },
+        {
+          "category": "recreation",
+          "type": "Gym",
+          "name": "Demo Fitness",
+          "lat": 19.05445,
+          "lng": 72.90183
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "title": "QA Engineer",
+      "company": "Trial Works (sample)",
+      "area": "Airoli",
+      "workplace": "Hybrid",
+      "type": "Full-time",
+      "postedDaysAgo": 5,
+      "description": "A made-up full-time listing for a QA Engineer. You would work with a small team, plan your own tasks and review progress every week.",
+      "lat": 19.159,
+      "lng": 72.9986,
+      "facilities": [
+        {
+          "category": "food",
+          "type": "Snack stall",
+          "name": "Test Vada Pav Stand",
+          "lat": 19.15981,
+          "lng": 72.9966
+        },
+        {
+          "category": "food",
+          "type": "Café",
+          "name": "Sample Chai Corner",
+          "lat": 19.16062,
+          "lng": 72.99974
+        },
+        {
+          "category": "transport",
+          "type": "Bus stop",
+          "name": "Sample Bus Stop",
+          "lat": 19.16026,
+          "lng": 72.99774
+        },
+        {
+          "category": "transport",
+          "type": "Station",
+          "name": "Demo Station",
+          "lat": 19.15469,
+          "lng": 72.99518
+        },
+        {
+          "category": "recreation",
+          "type": "Gym",
+          "name": "Demo Fitness",
+          "lat": 19.15675,
+          "lng": 72.99727
+        },
+        {
+          "category": "recreation",
+          "type": "Cinema",
+          "name": "Test Talkies",
+          "lat": 19.15397,
+          "lng": 73.0025
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "title": "Data Science Intern",
+      "company": "Sample Insights (sample)",
+      "area": "Ghansoli",
+      "workplace": "On-site",
+      "type": "Internship",
+      "postedDaysAgo": 35,
+      "description": "A made-up internship listing for data science intern work. You would support a small team, learn the basics and present what you made at the end.",
+      "lat": 19.1255,
+      "lng": 73.005,
+      "facilities": [
+        {
+          "category": "food",
+          "type": "Café",
+          "name": "Sample Chai Corner",
+          "lat": 19.12388,
+          "lng": 73.00386
+        },
+        {
+          "category": "food",
+          "type": "Restaurant",
+          "name": "Demo Thali House",
+          "lat": 19.12837,
+          "lng": 73.00253
+        },
+        {
+          "category": "transport",
+          "type": "Station",
+          "name": "Demo Station",
+          "lat": 19.12981,
+          "lng": 73.00843
+        },
+        {
+          "category": "transport",
+          "type": "Auto stand",
+          "name": "Test Auto Stand",
+          "lat": 19.12496,
+          "lng": 73.00281
+        },
+        {
+          "category": "recreation",
+          "type": "Cinema",
+          "name": "Test Talkies",
+          "lat": 19.13053,
+          "lng": 73.0011
+        },
+        {
+          "category": "recreation",
+          "type": "Park",
+          "name": "Sample Garden",
+          "lat": 19.12173,
+          "lng": 73.00785
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "title": "Project Coordinator",
+      "company": "Demo Build (sample)",
+      "area": "Mulund",
+      "workplace": "On-site",
+      "type": "Full-time",
+      "postedDaysAgo": 12,
+      "description": "A made-up full-time listing for a Project Coordinator. You would work with a small team, plan your own tasks and review progress every week.",
+      "lat": 19.1726,
+      "lng": 72.9425,
+      "facilities": [
+        {
+          "category": "food",
+          "type": "Restaurant",
+          "name": "Demo Thali House",
+          "lat": 19.16973,
+          "lng": 72.94498
+        },
+        {
+          "category": "food",
+          "type": "Snack stall",
+          "name": "Test Vada Pav Stand",
+          "lat": 19.17341,
+          "lng": 72.9405
+        },
+        {
+          "category": "transport",
+          "type": "Auto stand",
+          "name": "Test Auto Stand",
+          "lat": 19.17314,
+          "lng": 72.94469
+        },
+        {
+          "category": "transport",
+          "type": "Bus stop",
+          "name": "Sample Bus Stop",
+          "lat": 19.17386,
+          "lng": 72.94164
+        },
+        {
+          "category": "recreation",
+          "type": "Park",
+          "name": "Sample Garden",
+          "lat": 19.17637,
+          "lng": 72.93964
+        },
+        {
+          "category": "recreation",
+          "type": "Gym",
+          "name": "Demo Fitness",
+          "lat": 19.17035,
+          "lng": 72.94117
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "title": "Content Writer",
+      "company": "Fiction House (sample)",
+      "area": "Borivali",
+      "workplace": "Hybrid",
+      "type": "Full-time",
+      "postedDaysAgo": 7,
+      "description": "A made-up full-time listing for a Content Writer. You would work with a small team, plan your own tasks and review progress every week.",
+      "lat": 19.2307,
+      "lng": 72.8567,
+      "facilities": [
+        {
+          "category": "food",
+          "type": "Snack stall",
+          "name": "Test Vada Pav Stand",
+          "lat": 19.22989,
+          "lng": 72.85869
+        },
+        {
+          "category": "food",
+          "type": "Café",
+          "name": "Sample Chai Corner",
+          "lat": 19.22908,
+          "lng": 72.85556
+        },
+        {
+          "category": "transport",
+          "type": "Bus stop",
+          "name": "Sample Bus Stop",
+          "lat": 19.22944,
+          "lng": 72.85755
+        },
+        {
+          "category": "transport",
+          "type": "Station",
+          "name": "Demo Station",
+          "lat": 19.23501,
+          "lng": 72.86012
+        },
+        {
+          "category": "recreation",
+          "type": "Gym",
+          "name": "Demo Fitness",
+          "lat": 19.23295,
+          "lng": 72.85803
+        },
+        {
+          "category": "recreation",
+          "type": "Cinema",
+          "name": "Test Talkies",
+          "lat": 19.23573,
+          "lng": 72.85281
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "title": "Operations Associate",
+      "company": "Imaginary Logistics (sample)",
+      "area": "Bhiwandi",
+      "workplace": "On-site",
+      "type": "Full-time",
+      "postedDaysAgo": 29,
+      "description": "A made-up full-time listing for a Operations Associate. You would work with a small team, plan your own tasks and review progress every week.",
+      "lat": 19.2813,
+      "lng": 73.0483,
+      "facilities": [
+        {
+          "category": "food",
+          "type": "Café",
+          "name": "Sample Chai Corner",
+          "lat": 19.28292,
+          "lng": 73.04944
+        },
+        {
+          "category": "food",
+          "type": "Restaurant",
+          "name": "Demo Thali House",
+          "lat": 19.27843,
+          "lng": 73.05077
+        },
+        {
+          "category": "transport",
+          "type": "Station",
+          "name": "Demo Station",
+          "lat": 19.27699,
+          "lng": 73.04488
+        },
+        {
+          "category": "transport",
+          "type": "Auto stand",
+          "name": "Test Auto Stand",
+          "lat": 19.28184,
+          "lng": 73.05049
+        },
+        {
+          "category": "recreation",
+          "type": "Cinema",
+          "name": "Test Talkies",
+          "lat": 19.27627,
+          "lng": 73.0522
+        },
+        {
+          "category": "recreation",
+          "type": "Park",
+          "name": "Sample Garden",
+          "lat": 19.28507,
+          "lng": 73.04545
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "title": "Industrial Design Intern",
+      "company": "Pretend Objects (sample)",
+      "area": "Panvel",
+      "workplace": "On-site",
+      "type": "Internship",
+      "postedDaysAgo": 45,
+      "description": "A made-up internship listing for industrial design intern work. You would support a small team, learn the basics and present what you made at the end.",
+      "lat": 18.9894,
+      "lng": 73.1175,
+      "facilities": [
+        {
+          "category": "food",
+          "type": "Restaurant",
+          "name": "Demo Thali House",
+          "lat": 18.99227,
+          "lng": 73.11503
+        },
+        {
+          "category": "food",
+          "type": "Snack stall",
+          "name": "Test Vada Pav Stand",
+          "lat": 18.98859,
+          "lng": 73.1195
+        },
+        {
+          "category": "transport",
+          "type": "Auto stand",
+          "name": "Test Auto Stand",
+          "lat": 18.98886,
+          "lng": 73.11531
+        },
+        {
+          "category": "transport",
+          "type": "Bus stop",
+          "name": "Sample Bus Stop",
+          "lat": 18.98814,
+          "lng": 73.11836
+        },
+        {
+          "category": "recreation",
+          "type": "Park",
+          "name": "Sample Garden",
+          "lat": 18.98563,
+          "lng": 73.12035
+        },
+        {
+          "category": "recreation",
+          "type": "Gym",
+          "name": "Demo Fitness",
+          "lat": 18.99165,
+          "lng": 73.11883
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "title": "Design Systems Designer",
+      "company": "Mock Cloud (sample)",
+      "area": "Remote",
+      "workplace": "Remote",
+      "type": "Full-time",
+      "postedDaysAgo": 0,
+      "description": "A made-up full-time listing for a Design Systems Designer. You would work with a small team, plan your own tasks and review progress every week."
+    },
+    {
+      "id": 28,
+      "title": "React Developer",
+      "company": "Lorem Remote (sample)",
+      "area": "Remote",
+      "workplace": "Remote",
+      "type": "Full-time",
+      "postedDaysAgo": 3,
+      "description": "A made-up full-time listing for a React Developer. You would work with a small team, plan your own tasks and review progress every week."
+    },
+    {
+      "id": 29,
+      "title": "UX Writing Intern",
+      "company": "Sample Words (sample)",
+      "area": "Remote",
+      "workplace": "Remote",
+      "type": "Internship",
+      "postedDaysAgo": 18,
+      "description": "A made-up internship listing for ux writing intern work. You would support a small team, learn the basics and present what you made at the end."
+    },
+    {
+      "id": 30,
+      "title": "Customer Research Associate",
+      "company": "Demo Panel (sample)",
+      "area": "Remote",
+      "workplace": "Remote",
+      "type": "Full-time",
+      "postedDaysAgo": 1,
+      "description": "A made-up full-time listing for a Customer Research Associate. You would work with a small team, plan your own tasks and review progress every week."
     }
   ]
 }
