@@ -1,1 +1,679 @@
-[]
+{
+  "note": "SAMPLE DATA. Every job, company, facility and fare rate here is made up. Area names are real.",
+  "home": {
+    "label": "Sample home, Andheri West",
+    "lat": 19.1197,
+    "lng": 72.8464
+  },
+  "workingDays": 22,
+  "modes": [
+    {
+      "id": "train",
+      "label": "Local train",
+      "base": 5,
+      "perKm": 0.6
+    },
+    {
+      "id": "metro",
+      "label": "Metro",
+      "base": 10,
+      "perKm": 2.5
+    },
+    {
+      "id": "bus",
+      "label": "Bus",
+      "base": 6,
+      "perKm": 1.5
+    },
+    {
+      "id": "auto",
+      "label": "Auto",
+      "base": 25,
+      "perKm": 17
+    },
+    {
+      "id": "cab",
+      "label": "Cab",
+      "base": 60,
+      "perKm": 22
+    }
+  ],
+  "jobs": [
+    {
+      "id": 1,
+      "title": "UX Designer",
+      "company": "Example Studio (sample)",
+      "area": "Andheri East",
+      "workMode": "Hybrid",
+      "lat": 19.1155,
+      "lng": 72.8727,
+      "facilities": [
+        {
+          "category": "food",
+          "type": "Café",
+          "name": "Sample Chai Corner",
+          "lat": 19.11712,
+          "lng": 72.87384
+        },
+        {
+          "category": "food",
+          "type": "Restaurant",
+          "name": "Demo Thali House",
+          "lat": 19.11263,
+          "lng": 72.87517
+        },
+        {
+          "category": "transport",
+          "type": "Station",
+          "name": "Demo Station",
+          "lat": 19.11119,
+          "lng": 72.86928
+        },
+        {
+          "category": "transport",
+          "type": "Auto stand",
+          "name": "Test Auto Stand",
+          "lat": 19.11604,
+          "lng": 72.87489
+        },
+        {
+          "category": "recreation",
+          "type": "Cinema",
+          "name": "Test Talkies",
+          "lat": 19.11047,
+          "lng": 72.8766
+        },
+        {
+          "category": "recreation",
+          "type": "Park",
+          "name": "Sample Garden",
+          "lat": 19.11927,
+          "lng": 72.86985
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Product Designer",
+      "company": "Demo Labs (sample)",
+      "area": "Powai",
+      "workMode": "On-site",
+      "lat": 19.1176,
+      "lng": 72.906,
+      "facilities": [
+        {
+          "category": "food",
+          "type": "Restaurant",
+          "name": "Demo Thali House",
+          "lat": 19.12047,
+          "lng": 72.90353
+        },
+        {
+          "category": "food",
+          "type": "Snack stall",
+          "name": "Test Vada Pav Stand",
+          "lat": 19.11679,
+          "lng": 72.908
+        },
+        {
+          "category": "transport",
+          "type": "Auto stand",
+          "name": "Test Auto Stand",
+          "lat": 19.11706,
+          "lng": 72.90381
+        },
+        {
+          "category": "transport",
+          "type": "Bus stop",
+          "name": "Sample Bus Stop",
+          "lat": 19.11634,
+          "lng": 72.90686
+        },
+        {
+          "category": "recreation",
+          "type": "Park",
+          "name": "Sample Garden",
+          "lat": 19.11383,
+          "lng": 72.90885
+        },
+        {
+          "category": "recreation",
+          "type": "Gym",
+          "name": "Demo Fitness",
+          "lat": 19.11985,
+          "lng": 72.90733
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Frontend Developer",
+      "company": "Placeholder Co (sample)",
+      "area": "Goregaon",
+      "workMode": "Hybrid",
+      "lat": 19.1663,
+      "lng": 72.8526,
+      "facilities": [
+        {
+          "category": "food",
+          "type": "Snack stall",
+          "name": "Test Vada Pav Stand",
+          "lat": 19.16711,
+          "lng": 72.8506
+        },
+        {
+          "category": "food",
+          "type": "Café",
+          "name": "Sample Chai Corner",
+          "lat": 19.16792,
+          "lng": 72.85374
+        },
+        {
+          "category": "transport",
+          "type": "Bus stop",
+          "name": "Sample Bus Stop",
+          "lat": 19.16756,
+          "lng": 72.85174
+        },
+        {
+          "category": "transport",
+          "type": "Station",
+          "name": "Demo Station",
+          "lat": 19.16199,
+          "lng": 72.84918
+        },
+        {
+          "category": "recreation",
+          "type": "Gym",
+          "name": "Demo Fitness",
+          "lat": 19.16405,
+          "lng": 72.85127
+        },
+        {
+          "category": "recreation",
+          "type": "Cinema",
+          "name": "Test Talkies",
+          "lat": 19.16127,
+          "lng": 72.8565
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Data Analyst",
+      "company": "Sample Metrics (sample)",
+      "area": "Bandra Kurla Complex",
+      "workMode": "On-site",
+      "lat": 19.0662,
+      "lng": 72.8693,
+      "facilities": [
+        {
+          "category": "food",
+          "type": "Café",
+          "name": "Sample Chai Corner",
+          "lat": 19.06458,
+          "lng": 72.86816
+        },
+        {
+          "category": "food",
+          "type": "Restaurant",
+          "name": "Demo Thali House",
+          "lat": 19.06907,
+          "lng": 72.86683
+        },
+        {
+          "category": "transport",
+          "type": "Station",
+          "name": "Demo Station",
+          "lat": 19.07051,
+          "lng": 72.87272
+        },
+        {
+          "category": "transport",
+          "type": "Auto stand",
+          "name": "Test Auto Stand",
+          "lat": 19.06566,
+          "lng": 72.86711
+        },
+        {
+          "category": "recreation",
+          "type": "Cinema",
+          "name": "Test Talkies",
+          "lat": 19.07123,
+          "lng": 72.8654
+        },
+        {
+          "category": "recreation",
+          "type": "Park",
+          "name": "Sample Garden",
+          "lat": 19.06243,
+          "lng": 72.87215
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "UI Designer",
+      "company": "Mock Media (sample)",
+      "area": "Lower Parel",
+      "workMode": "Hybrid",
+      "lat": 18.9953,
+      "lng": 72.8302,
+      "facilities": [
+        {
+          "category": "food",
+          "type": "Restaurant",
+          "name": "Demo Thali House",
+          "lat": 18.99243,
+          "lng": 72.83267
+        },
+        {
+          "category": "food",
+          "type": "Snack stall",
+          "name": "Test Vada Pav Stand",
+          "lat": 18.99611,
+          "lng": 72.8282
+        },
+        {
+          "category": "transport",
+          "type": "Auto stand",
+          "name": "Test Auto Stand",
+          "lat": 18.99584,
+          "lng": 72.83239
+        },
+        {
+          "category": "transport",
+          "type": "Bus stop",
+          "name": "Sample Bus Stop",
+          "lat": 18.99656,
+          "lng": 72.82934
+        },
+        {
+          "category": "recreation",
+          "type": "Park",
+          "name": "Sample Garden",
+          "lat": 18.99907,
+          "lng": 72.82735
+        },
+        {
+          "category": "recreation",
+          "type": "Gym",
+          "name": "Demo Fitness",
+          "lat": 18.99305,
+          "lng": 72.82887
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Content Designer",
+      "company": "Test Press (sample)",
+      "area": "Fort",
+      "workMode": "On-site",
+      "lat": 18.9345,
+      "lng": 72.8352,
+      "facilities": [
+        {
+          "category": "food",
+          "type": "Snack stall",
+          "name": "Test Vada Pav Stand",
+          "lat": 18.93369,
+          "lng": 72.83719
+        },
+        {
+          "category": "food",
+          "type": "Café",
+          "name": "Sample Chai Corner",
+          "lat": 18.93288,
+          "lng": 72.83406
+        },
+        {
+          "category": "transport",
+          "type": "Bus stop",
+          "name": "Sample Bus Stop",
+          "lat": 18.93324,
+          "lng": 72.83605
+        },
+        {
+          "category": "transport",
+          "type": "Station",
+          "name": "Demo Station",
+          "lat": 18.93881,
+          "lng": 72.83862
+        },
+        {
+          "category": "recreation",
+          "type": "Gym",
+          "name": "Demo Fitness",
+          "lat": 18.93675,
+          "lng": 72.83653
+        },
+        {
+          "category": "recreation",
+          "type": "Cinema",
+          "name": "Test Talkies",
+          "lat": 18.93953,
+          "lng": 72.83131
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "UX Researcher",
+      "company": "Fiction Works (sample)",
+      "area": "Thane West",
+      "workMode": "Hybrid",
+      "lat": 19.2183,
+      "lng": 72.9781,
+      "facilities": [
+        {
+          "category": "food",
+          "type": "Café",
+          "name": "Sample Chai Corner",
+          "lat": 19.21992,
+          "lng": 72.97924
+        },
+        {
+          "category": "food",
+          "type": "Restaurant",
+          "name": "Demo Thali House",
+          "lat": 19.21543,
+          "lng": 72.98057
+        },
+        {
+          "category": "transport",
+          "type": "Station",
+          "name": "Demo Station",
+          "lat": 19.21399,
+          "lng": 72.97468
+        },
+        {
+          "category": "transport",
+          "type": "Auto stand",
+          "name": "Test Auto Stand",
+          "lat": 19.21884,
+          "lng": 72.98029
+        },
+        {
+          "category": "recreation",
+          "type": "Cinema",
+          "name": "Test Talkies",
+          "lat": 19.21327,
+          "lng": 72.982
+        },
+        {
+          "category": "recreation",
+          "type": "Park",
+          "name": "Sample Garden",
+          "lat": 19.22207,
+          "lng": 72.97525
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Interaction Designer",
+      "company": "Dummy Digital (sample)",
+      "area": "Vashi",
+      "workMode": "On-site",
+      "lat": 19.0771,
+      "lng": 72.9987,
+      "facilities": [
+        {
+          "category": "food",
+          "type": "Restaurant",
+          "name": "Demo Thali House",
+          "lat": 19.07997,
+          "lng": 72.99623
+        },
+        {
+          "category": "food",
+          "type": "Snack stall",
+          "name": "Test Vada Pav Stand",
+          "lat": 19.07629,
+          "lng": 73.0007
+        },
+        {
+          "category": "transport",
+          "type": "Auto stand",
+          "name": "Test Auto Stand",
+          "lat": 19.07656,
+          "lng": 72.99651
+        },
+        {
+          "category": "transport",
+          "type": "Bus stop",
+          "name": "Sample Bus Stop",
+          "lat": 19.07584,
+          "lng": 72.99956
+        },
+        {
+          "category": "recreation",
+          "type": "Park",
+          "name": "Sample Garden",
+          "lat": 19.07333,
+          "lng": 73.00155
+        },
+        {
+          "category": "recreation",
+          "type": "Gym",
+          "name": "Demo Fitness",
+          "lat": 19.07935,
+          "lng": 73.00003
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Visual Designer",
+      "company": "Specimen Creative (sample)",
+      "area": "Belapur",
+      "workMode": "On-site",
+      "lat": 19.018,
+      "lng": 73.039,
+      "facilities": [
+        {
+          "category": "food",
+          "type": "Snack stall",
+          "name": "Test Vada Pav Stand",
+          "lat": 19.01881,
+          "lng": 73.037
+        },
+        {
+          "category": "food",
+          "type": "Café",
+          "name": "Sample Chai Corner",
+          "lat": 19.01962,
+          "lng": 73.04014
+        },
+        {
+          "category": "transport",
+          "type": "Bus stop",
+          "name": "Sample Bus Stop",
+          "lat": 19.01926,
+          "lng": 73.03814
+        },
+        {
+          "category": "transport",
+          "type": "Station",
+          "name": "Demo Station",
+          "lat": 19.01369,
+          "lng": 73.03558
+        },
+        {
+          "category": "recreation",
+          "type": "Gym",
+          "name": "Demo Fitness",
+          "lat": 19.01575,
+          "lng": 73.03767
+        },
+        {
+          "category": "recreation",
+          "type": "Cinema",
+          "name": "Test Talkies",
+          "lat": 19.01297,
+          "lng": 73.0429
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Design Intern",
+      "company": "Trial Foundry (sample)",
+      "area": "Kalyan",
+      "workMode": "On-site",
+      "lat": 19.2403,
+      "lng": 73.1305,
+      "facilities": [
+        {
+          "category": "food",
+          "type": "Café",
+          "name": "Sample Chai Corner",
+          "lat": 19.23868,
+          "lng": 73.12936
+        },
+        {
+          "category": "food",
+          "type": "Restaurant",
+          "name": "Demo Thali House",
+          "lat": 19.24317,
+          "lng": 73.12803
+        },
+        {
+          "category": "transport",
+          "type": "Station",
+          "name": "Demo Station",
+          "lat": 19.24461,
+          "lng": 73.13393
+        },
+        {
+          "category": "transport",
+          "type": "Auto stand",
+          "name": "Test Auto Stand",
+          "lat": 19.23976,
+          "lng": 73.12831
+        },
+        {
+          "category": "recreation",
+          "type": "Cinema",
+          "name": "Test Talkies",
+          "lat": 19.24533,
+          "lng": 73.1266
+        },
+        {
+          "category": "recreation",
+          "type": "Park",
+          "name": "Sample Garden",
+          "lat": 19.23653,
+          "lng": 73.13335
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Product Manager",
+      "company": "Imaginary Apps (sample)",
+      "area": "Virar",
+      "workMode": "Hybrid",
+      "lat": 19.4559,
+      "lng": 72.8114,
+      "facilities": [
+        {
+          "category": "food",
+          "type": "Restaurant",
+          "name": "Demo Thali House",
+          "lat": 19.45303,
+          "lng": 72.81388
+        },
+        {
+          "category": "food",
+          "type": "Snack stall",
+          "name": "Test Vada Pav Stand",
+          "lat": 19.45671,
+          "lng": 72.8094
+        },
+        {
+          "category": "transport",
+          "type": "Auto stand",
+          "name": "Test Auto Stand",
+          "lat": 19.45644,
+          "lng": 72.81359
+        },
+        {
+          "category": "transport",
+          "type": "Bus stop",
+          "name": "Sample Bus Stop",
+          "lat": 19.45716,
+          "lng": 72.81054
+        },
+        {
+          "category": "recreation",
+          "type": "Park",
+          "name": "Sample Garden",
+          "lat": 19.45967,
+          "lng": 72.80854
+        },
+        {
+          "category": "recreation",
+          "type": "Gym",
+          "name": "Demo Fitness",
+          "lat": 19.45365,
+          "lng": 72.81007
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "title": "Service Designer",
+      "company": "Pretend Partners (sample)",
+      "area": "Karjat",
+      "workMode": "On-site",
+      "lat": 18.9107,
+      "lng": 73.3233,
+      "facilities": [
+        {
+          "category": "food",
+          "type": "Snack stall",
+          "name": "Test Vada Pav Stand",
+          "lat": 18.90989,
+          "lng": 73.32529
+        },
+        {
+          "category": "food",
+          "type": "Café",
+          "name": "Sample Chai Corner",
+          "lat": 18.90908,
+          "lng": 73.32216
+        },
+        {
+          "category": "transport",
+          "type": "Bus stop",
+          "name": "Sample Bus Stop",
+          "lat": 18.90944,
+          "lng": 73.32415
+        },
+        {
+          "category": "transport",
+          "type": "Station",
+          "name": "Demo Station",
+          "lat": 18.91501,
+          "lng": 73.32672
+        },
+        {
+          "category": "recreation",
+          "type": "Gym",
+          "name": "Demo Fitness",
+          "lat": 18.91295,
+          "lng": 73.32463
+        },
+        {
+          "category": "recreation",
+          "type": "Cinema",
+          "name": "Test Talkies",
+          "lat": 18.91573,
+          "lng": 73.31941
+        }
+      ]
+    }
+  ]
+}

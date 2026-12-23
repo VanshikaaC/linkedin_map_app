@@ -3,40 +3,40 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Job Map</title>
-  <style>
-    body { margin: 0 auto; max-width: 40rem; padding: 2rem 1rem; font-family: system-ui, sans-serif; line-height: 1.5; color: #1f2933; background: #fff; }
-    h1 { margin-bottom: 0.25rem; }
-    ul { list-style: none; padding: 0; }
-    li { border: 1px solid #d9e2ec; border-radius: 8px; padding: 0.75rem 1rem; margin-bottom: 0.75rem; }
-  </style>
+  <title>Job Map (unofficial concept)</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <h1>Job Map</h1>
-  <p>Find jobs by location. The map is coming soon.</p>
-  <p id="status">Loading jobs…</p>
-  <ul id="jobs"></ul>
+  <header>
+    <h1>Job Map</h1>
+    <p><strong>Unofficial concept.</strong> Jobs, companies, facilities and fares are made-up sample data.</p>
+  </header>
 
-  <script>
-    const statusText = document.getElementById("status");
-    const list = document.getElementById("jobs");
+  <form id="controls">
+    <label>Radius <input type="range" id="radius" min="5" max="60" step="5" value="40"> <output id="radius-value">40 km</output></label>
+    <label>Travel by <select id="mode"></select></label>
+    <fieldset>
+      <legend>Show nearby</legend>
+      <label><input type="checkbox" name="category" value="food" checked> <span class="dot food"></span> Food</label>
+      <label><input type="checkbox" name="category" value="transport" checked> <span class="dot transport"></span> Transport</label>
+      <label><input type="checkbox" name="category" value="recreation" checked> <span class="dot recreation"></span> Recreation</label>
+    </fieldset>
+    <button type="button" id="reset-home">Reset home</button>
+  </form>
 
-    fetch("./jobs.json")
-      .then((response) => {
-        if (!response.ok) throw new Error(response.status);
-        return response.json();
-      })
-      .then((jobs) => {
-        statusText.textContent = jobs.length ? "" : "No jobs listed yet.";
-        for (const job of jobs) {
-          const item = document.createElement("li");
-          item.textContent = [job.title, job.company, job.location].filter(Boolean).join(" · ");
-          list.appendChild(item);
-        }
-      })
-      .catch(() => {
-        statusText.textContent = "Could not load jobs.";
-      });
-  </script>
+  <main>
+    <section id="list-panel" aria-label="Jobs">
+      <p id="status" role="status">Loading jobs…</p>
+      <ul id="jobs"></ul>
+    </section>
+
+    <div id="map" aria-label="Map of jobs. Click the map to move your home."></div>
+
+    <aside id="details" aria-label="Job details" hidden></aside>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="./app.js"></script>
 </body>
 </html>
