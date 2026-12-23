@@ -92,6 +92,27 @@
           "name": "Sample Garden",
           "lat": 19.11927,
           "lng": 72.86985
+        },
+        {
+          "category": "food",
+          "type": "Grocery store",
+          "name": "Sample Grocers",
+          "lat": 19.11446,
+          "lng": 72.8701
+        },
+        {
+          "category": "food",
+          "type": "Pharmacy",
+          "name": "Demo Pharmacy",
+          "lat": 19.11153,
+          "lng": 72.87448
+        },
+        {
+          "category": "recreation",
+          "type": "Sports court",
+          "name": "Test Badminton Court",
+          "lat": 19.1212,
+          "lng": 72.87454
         }
       ]
     },
@@ -148,6 +169,27 @@
           "name": "Demo Fitness",
           "lat": 19.11985,
           "lng": 72.90733
+        },
+        {
+          "category": "food",
+          "type": "Grocery store",
+          "name": "Sample Grocers",
+          "lat": 19.11882,
+          "lng": 72.9031
+        },
+        {
+          "category": "food",
+          "type": "Pharmacy",
+          "name": "Demo Pharmacy",
+          "lat": 19.11336,
+          "lng": 72.904
+        },
+        {
+          "category": "recreation",
+          "type": "Sports court",
+          "name": "Test Badminton Court",
+          "lat": 19.12036,
+          "lng": 72.91198
         }
       ]
     },
@@ -204,6 +246,27 @@
           "name": "Test Talkies",
           "lat": 19.16127,
           "lng": 72.8565
+        },
+        {
+          "category": "food",
+          "type": "Grocery store",
+          "name": "Sample Grocers",
+          "lat": 19.16945,
+          "lng": 72.85145
+        },
+        {
+          "category": "food",
+          "type": "Pharmacy",
+          "name": "Demo Pharmacy",
+          "lat": 19.16468,
+          "lng": 72.84762
+        },
+        {
+          "category": "recreation",
+          "type": "Sports court",
+          "name": "Test Badminton Court",
+          "lat": 19.16393,
+          "lng": 72.85914
         }
       ]
     },
@@ -260,6 +323,27 @@
           "name": "Sample Garden",
           "lat": 19.06243,
           "lng": 72.87215
+        },
+        {
+          "category": "food",
+          "type": "Grocery store",
+          "name": "Sample Grocers",
+          "lat": 19.06944,
+          "lng": 72.87112
+        },
+        {
+          "category": "food",
+          "type": "Pharmacy",
+          "name": "Demo Pharmacy",
+          "lat": 19.06869,
+          "lng": 72.86434
+        },
+        {
+          "category": "recreation",
+          "type": "Sports court",
+          "name": "Test Badminton Court",
+          "lat": 19.06175,
+          "lng": 72.8712
         }
       ]
     },
@@ -316,6 +400,27 @@
           "name": "Demo Fitness",
           "lat": 18.99305,
           "lng": 72.82887
+        },
+        {
+          "category": "food",
+          "type": "Grocery store",
+          "name": "Sample Grocers",
+          "lat": 18.99633,
+          "lng": 72.83428
+        },
+        {
+          "category": "food",
+          "type": "Pharmacy",
+          "name": "Demo Pharmacy",
+          "lat": 19.00075,
+          "lng": 72.82866
+        },
+        {
+          "category": "recreation",
+          "type": "Sports court",
+          "name": "Test Badminton Court",
+          "lat": 18.99065,
+          "lng": 72.82791
         }
       ]
     },
@@ -372,6 +477,27 @@
           "name": "Test Talkies",
           "lat": 18.93953,
           "lng": 72.83131
+        },
+        {
+          "category": "food",
+          "type": "Grocery store",
+          "name": "Sample Grocers",
+          "lat": 18.93221,
+          "lng": 72.83908
+        },
+        {
+          "category": "food",
+          "type": "Pharmacy",
+          "name": "Demo Pharmacy",
+          "lat": 18.93774,
+          "lng": 72.83734
+        },
+        {
+          "category": "recreation",
+          "type": "Sports court",
+          "name": "Test Badminton Court",
+          "lat": 18.93281,
+          "lng": 72.82971
         }
       ]
     },
@@ -428,6 +554,27 @@
           "name": "Sample Garden",
           "lat": 19.22207,
           "lng": 72.97525
+        },
+        {
+          "category": "food",
+          "type": "Grocery store",
+          "name": "Sample Grocers",
+          "lat": 19.21584,
+          "lng": 72.97861
+        },
+        {
+          "category": "food",
+          "type": "Pharmacy",
+          "name": "Demo Pharmacy",
+          "lat": 19.21909,
+          "lng": 72.98241
+        },
+        {
+          "category": "recreation",
+          "type": "Sports court",
+          "name": "Test Badminton Court",
+          "lat": 19.22111,
+          "lng": 72.97273
         }
       ]
     },
@@ -484,6 +631,27 @@
           "name": "Demo Fitness",
           "lat": 19.07935,
           "lng": 73.00003
+        },
+        {
+          "category": "food",
+          "type": "Grocery store",
+          "name": "Sample Grocers",
+          "lat": 19.0748,
+          "lng": 72.99693
+        },
+        {
+          "category": "food",
+          "type": "Pharmacy",
+          "name": "Demo Pharmacy",
+          "lat": 19.07447,
+          "lng": 73.00254
+        },
+        {
+          "category": "recreation",
+          "type": "Sports court",
+          "name": "Test Badminton Court",
+          "lat": 19.08304,
+          "lng": 72.99713
         }
       ]
     },
@@ -540,6 +708,27 @@
           "name": "Test Talkies",
           "lat": 19.01297,
           "lng": 73.0429
+        },
+        {
+          "category": "food",
+          "type": "Grocery store",
+          "name": "Sample Grocers",
+          "lat": 19.01761,
+          "lng": 73.03567
+        },
+        {
+          "category": "food",
+          "type": "Pharmacy",
+          "name": "Demo Pharmacy",
+          "lat": 19.01322,
+          "lng": 73.03962
+        },
+        {
+          "category": "recreation",
+          "type": "Sports court",
+          "name": "Test Badminton Court",
+          "lat": 19.02342,
+          "lng": 73.04272
         }
       ]
     },
@@ -596,6 +785,27 @@
           "name": "Sample Garden",
           "lat": 19.23653,
           "lng": 73.13335
+        },
+        {
+          "category": "food",
+          "type": "Grocery store",
+          "name": "Sample Grocers",
+          "lat": 19.24255,
+          "lng": 73.12766
+        },
+        {
+          "category": "food",
+          "type": "Pharmacy",
+          "name": "Demo Pharmacy",
+          "lat": 19.23636,
+          "lng": 73.127
+        },
+        {
+          "category": "recreation",
+          "type": "Sports court",
+          "name": "Test Badminton Court",
+          "lat": 19.24148,
+          "lng": 73.13758
         }
       ]
     },
@@ -652,6 +862,27 @@
           "name": "Demo Fitness",
           "lat": 19.45365,
           "lng": 72.81007
+        },
+        {
+          "category": "food",
+          "type": "Grocery store",
+          "name": "Sample Grocers",
+          "lat": 19.45973,
+          "lng": 72.81119
+        },
+        {
+          "category": "food",
+          "type": "Pharmacy",
+          "name": "Demo Pharmacy",
+          "lat": 19.45561,
+          "lng": 72.8056
+        },
+        {
+          "category": "recreation",
+          "type": "Sports court",
+          "name": "Test Badminton Court",
+          "lat": 19.45291,
+          "lng": 72.81561
         }
       ]
     },
@@ -708,6 +939,27 @@
           "name": "Test Talkies",
           "lat": 18.91573,
           "lng": 73.31941
+        },
+        {
+          "category": "food",
+          "type": "Grocery store",
+          "name": "Sample Grocers",
+          "lat": 18.9137,
+          "lng": 73.32636
+        },
+        {
+          "category": "food",
+          "type": "Pharmacy",
+          "name": "Demo Pharmacy",
+          "lat": 18.91324,
+          "lng": 73.32052
+        },
+        {
+          "category": "recreation",
+          "type": "Sports court",
+          "name": "Test Badminton Court",
+          "lat": 18.90543,
+          "lng": 73.32389
         }
       ]
     },
@@ -764,6 +1016,27 @@
           "name": "Sample Garden",
           "lat": 19.14017,
           "lng": 72.82675
+        },
+        {
+          "category": "food",
+          "type": "Grocery store",
+          "name": "Sample Grocers",
+          "lat": 19.13636,
+          "lng": 72.83208
+        },
+        {
+          "category": "food",
+          "type": "Pharmacy",
+          "name": "Demo Pharmacy",
+          "lat": 19.14039,
+          "lng": 72.82967
+        },
+        {
+          "category": "recreation",
+          "type": "Sports court",
+          "name": "Test Badminton Court",
+          "lat": 19.13215,
+          "lng": 72.82569
         }
       ]
     },
@@ -820,6 +1093,27 @@
           "name": "Demo Fitness",
           "lat": 19.18865,
           "lng": 72.84973
+        },
+        {
+          "category": "food",
+          "type": "Grocery store",
+          "name": "Sample Grocers",
+          "lat": 19.18441,
+          "lng": 72.8503
+        },
+        {
+          "category": "food",
+          "type": "Pharmacy",
+          "name": "Demo Pharmacy",
+          "lat": 19.18929,
+          "lng": 72.8518
+        },
+        {
+          "category": "recreation",
+          "type": "Sports court",
+          "name": "Test Badminton Court",
+          "lat": 19.18619,
+          "lng": 72.84209
         }
       ]
     },
@@ -876,6 +1170,27 @@
           "name": "Test Talkies",
           "lat": 19.10247,
           "lng": 72.8302
+        },
+        {
+          "category": "food",
+          "type": "Grocery store",
+          "name": "Sample Grocers",
+          "lat": 19.1045,
+          "lng": 72.82602
+        },
+        {
+          "category": "food",
+          "type": "Pharmacy",
+          "name": "Demo Pharmacy",
+          "lat": 19.10709,
+          "lng": 72.83121
+        },
+        {
+          "category": "recreation",
+          "type": "Sports court",
+          "name": "Test Badminton Court",
+          "lat": 19.11195,
+          "lng": 72.82159
         }
       ]
     },
@@ -932,6 +1247,27 @@
           "name": "Sample Garden",
           "lat": 19.07773,
           "lng": 72.84445
+        },
+        {
+          "category": "food",
+          "type": "Grocery store",
+          "name": "Sample Grocers",
+          "lat": 19.07944,
+          "lng": 72.83881
+        },
+        {
+          "category": "food",
+          "type": "Pharmacy",
+          "name": "Demo Pharmacy",
+          "lat": 19.07757,
+          "lng": 72.84485
+        },
+        {
+          "category": "recreation",
+          "type": "Sports court",
+          "name": "Test Badminton Court",
+          "lat": 19.08813,
+          "lng": 72.84184
         }
       ]
     },
@@ -988,6 +1324,27 @@
           "name": "Demo Fitness",
           "lat": 19.07035,
           "lng": 72.88317
+        },
+        {
+          "category": "food",
+          "type": "Grocery store",
+          "name": "Sample Grocers",
+          "lat": 19.07317,
+          "lng": 72.88066
+        },
+        {
+          "category": "food",
+          "type": "Pharmacy",
+          "name": "Demo Pharmacy",
+          "lat": 19.06735,
+          "lng": 72.88362
+        },
+        {
+          "category": "recreation",
+          "type": "Sports court",
+          "name": "Test Badminton Court",
+          "lat": 19.07575,
+          "lng": 72.88834
         }
       ]
     },
@@ -1044,6 +1401,27 @@
           "name": "Test Talkies",
           "lat": 19.02283,
           "lng": 72.84391
+        },
+        {
+          "category": "food",
+          "type": "Grocery store",
+          "name": "Sample Grocers",
+          "lat": 19.02112,
+          "lng": 72.84543
+        },
+        {
+          "category": "food",
+          "type": "Pharmacy",
+          "name": "Demo Pharmacy",
+          "lat": 19.01464,
+          "lng": 72.84285
+        },
+        {
+          "category": "recreation",
+          "type": "Sports court",
+          "name": "Test Badminton Court",
+          "lat": 19.01726,
+          "lng": 72.85321
         }
       ]
     },
@@ -1100,6 +1478,27 @@
           "name": "Sample Garden",
           "lat": 19.00237,
           "lng": 72.81455
+        },
+        {
+          "category": "food",
+          "type": "Grocery store",
+          "name": "Sample Grocers",
+          "lat": 19.00283,
+          "lng": 72.81843
+        },
+        {
+          "category": "food",
+          "type": "Pharmacy",
+          "name": "Demo Pharmacy",
+          "lat": 18.99946,
+          "lng": 72.81346
+        },
+        {
+          "category": "recreation",
+          "type": "Sports court",
+          "name": "Test Badminton Court",
+          "lat": 18.99423,
+          "lng": 72.82088
         }
       ]
     },
@@ -1156,6 +1555,27 @@
           "name": "Demo Fitness",
           "lat": 19.05445,
           "lng": 72.90183
+        },
+        {
+          "category": "food",
+          "type": "Grocery store",
+          "name": "Sample Grocers",
+          "lat": 19.05346,
+          "lng": 72.9028
+        },
+        {
+          "category": "food",
+          "type": "Pharmacy",
+          "name": "Demo Pharmacy",
+          "lat": 19.0558,
+          "lng": 72.8983
+        },
+        {
+          "category": "recreation",
+          "type": "Sports court",
+          "name": "Test Badminton Court",
+          "lat": 19.04649,
+          "lng": 72.89943
         }
       ]
     },
@@ -1212,6 +1632,27 @@
           "name": "Test Talkies",
           "lat": 19.15397,
           "lng": 73.0025
+        },
+        {
+          "category": "food",
+          "type": "Grocery store",
+          "name": "Sample Grocers",
+          "lat": 19.15817,
+          "lng": 73.00148
+        },
+        {
+          "category": "food",
+          "type": "Pharmacy",
+          "name": "Demo Pharmacy",
+          "lat": 19.1633,
+          "lng": 72.99999
+        },
+        {
+          "category": "recreation",
+          "type": "Sports court",
+          "name": "Test Badminton Court",
+          "lat": 19.15566,
+          "lng": 72.99315
         }
       ]
     },
@@ -1268,6 +1709,27 @@
           "name": "Sample Garden",
           "lat": 19.12173,
           "lng": 73.00785
+        },
+        {
+          "category": "food",
+          "type": "Grocery store",
+          "name": "Sample Grocers",
+          "lat": 19.12264,
+          "lng": 73.00648
+        },
+        {
+          "category": "food",
+          "type": "Pharmacy",
+          "name": "Demo Pharmacy",
+          "lat": 19.12761,
+          "lng": 73.00959
+        },
+        {
+          "category": "recreation",
+          "type": "Sports court",
+          "name": "Test Badminton Court",
+          "lat": 19.12706,
+          "lng": 72.99836
         }
       ]
     },
@@ -1324,6 +1786,27 @@
           "name": "Demo Fitness",
           "lat": 19.17035,
           "lng": 72.94117
+        },
+        {
+          "category": "food",
+          "type": "Grocery store",
+          "name": "Sample Grocers",
+          "lat": 19.16932,
+          "lng": 72.94117
+        },
+        {
+          "category": "food",
+          "type": "Pharmacy",
+          "name": "Demo Pharmacy",
+          "lat": 19.17075,
+          "lng": 72.9476
+        },
+        {
+          "category": "recreation",
+          "type": "Sports court",
+          "name": "Test Badminton Court",
+          "lat": 19.17855,
+          "lng": 72.93901
         }
       ]
     },
@@ -1380,6 +1863,27 @@
           "name": "Test Talkies",
           "lat": 19.23573,
           "lng": 72.85281
+        },
+        {
+          "category": "food",
+          "type": "Grocery store",
+          "name": "Sample Grocers",
+          "lat": 19.22926,
+          "lng": 72.85292
+        },
+        {
+          "category": "food",
+          "type": "Pharmacy",
+          "name": "Demo Pharmacy",
+          "lat": 19.22561,
+          "lng": 72.85888
+        },
+        {
+          "category": "recreation",
+          "type": "Sports court",
+          "name": "Test Badminton Court",
+          "lat": 19.23543,
+          "lng": 72.85833
         }
       ]
     },
@@ -1436,6 +1940,27 @@
           "name": "Sample Garden",
           "lat": 19.28507,
           "lng": 73.04545
+        },
+        {
+          "category": "food",
+          "type": "Grocery store",
+          "name": "Sample Grocers",
+          "lat": 19.28307,
+          "lng": 73.04429
+        },
+        {
+          "category": "food",
+          "type": "Pharmacy",
+          "name": "Demo Pharmacy",
+          "lat": 19.27798,
+          "lng": 73.04666
+        },
+        {
+          "category": "recreation",
+          "type": "Sports court",
+          "name": "Test Badminton Court",
+          "lat": 19.28354,
+          "lng": 73.0534
         }
       ]
     },
@@ -1492,6 +2017,27 @@
           "name": "Demo Fitness",
           "lat": 18.99165,
           "lng": 73.11883
+        },
+        {
+          "category": "food",
+          "type": "Grocery store",
+          "name": "Sample Grocers",
+          "lat": 18.99164,
+          "lng": 73.11673
+        },
+        {
+          "category": "food",
+          "type": "Pharmacy",
+          "name": "Demo Pharmacy",
+          "lat": 18.98816,
+          "lng": 73.11348
+        },
+        {
+          "category": "recreation",
+          "type": "Sports court",
+          "name": "Test Badminton Court",
+          "lat": 18.98729,
+          "lng": 73.12303
         }
       ]
     },

@@ -1,8 +1,16 @@
 // Roads and rail lines are longer than a straight line, so pad the distance.
 const DETOUR = 1.3;
+const WALK_METRES_PER_MINUTE = 80;
+
+// The rows a job can be explored by. Each one shows its own kind of place on the map.
+const LAYERS = [
+  { id: "transport", title: "Commute", color: "#6f42c1" },
+  { id: "food", title: "Food and essentials", color: "#d9480f" },
+  { id: "recreation", title: "Recreation", color: "#2b8a3e" },
+];
 
 const $ = (id) => document.getElementById(id);
-const narrow = window.matchMedia("(max-width: 900px)");
+const narrow = window.matchMedia("(max-width: 760px)");
 
 // Creates an element with text (never HTML), and optional children.
 function el(tag, text, ...children) {
@@ -74,6 +82,8 @@ function start(data) {
   const saved = new Set(Array.isArray(storedSaved) ? storedSaved : []);
 
   let selectedId = null;
+  let openLayer = null; // id of the open row in LAYERS, or null for the overview
+  let listScroll = 0;
   let renamingId = null;
   let placing = null; // { id: place being moved, or null for a new place; point }
   let needsFit = false;
@@ -81,17 +91,40 @@ function start(data) {
   const map = L.map("map").setView([data.home.lat, data.home.lng], 11);
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
+    className: "pale", // styled light grey in style.css
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
   }).addTo(map);
 
-  const radiusCircle = L.circle(map.getCenter(), { radius: 40000, color: "#0a66c2", weight: 1, fillOpacity: 0.04, interactive: false });
-  const route = L.polyline([], { color: "#000", weight: 3, dashArray: "6 8", interactive: false }).addTo(map);
+  const radiusCircle = L.circle(map.getCenter(), { radius: 40000, color: "#0a66c2", weight: 1, fillOpacity: 0.02, interactive: false });
+  const route = L.polyline([], { color: "#0a66c2", weight: 3, dashArray: "6 8", interactive: false }).addTo(map);
   const placeLayer = L.layerGroup().addTo(map);
   const preview = L.layerGroup().addTo(map);
   const facilityLayer = L.layerGroup();
+  let spotMarkers = new Map(); // nearby place -> its marker
   // Nearby places sit within 1 km, so only draw them once zoomed in enough to tell them apart.
   const toggleFacilities = () => (map.getZoom() >= 14 ? facilityLayer.addTo(map) : facilityLayer.remove());
   map.on("zoomend", toggleFacilities);
+
+  // Leaflet ignores or mixes up moves that overlap. Wait for a short pause and for any
+  // zoom to finish, then run only the latest move.
+  let zooming = false;
+  let nextMove = null;
+  let moveTimer;
+  function moveMap(move) {
+    nextMove = move;
+    clearTimeout(moveTimer);
+    moveTimer = setTimeout(() => {
+      if (zooming || !nextMove) return;
+      const run = nextMove;
+      nextMove = null;
+      run();
+    }, 80);
+  }
+  map.on("zoomanim", () => (zooming = true));
+  map.on("zoomend", () => {
+    zooming = false;
+    if (nextMove) moveMap(nextMove);
+  });
 
   const pin = (className, size) => L.divIcon({ className: "pin " + className, iconSize: [size, size] });
   const clusters = L.markerClusterGroup({
@@ -116,7 +149,6 @@ function start(data) {
   const oneWay = (job, mode) => Math.round(mode.base + mode.perKm * (metres(active(), job) / 1000) * DETOUR);
   const monthly = (job, mode) => oneWay(job, mode) * 2 * data.workingDays;
   const chosenMode = () => data.modes.find((mode) => mode.id === $("mode").value);
-  const categories = () => [...document.querySelectorAll('input[name="category"]:checked')].map((box) => box.value);
   const isRemote = (job) => job.workplace === "Remote";
 
   // ---------- Filtering ----------
@@ -148,8 +180,11 @@ function start(data) {
     // Lists are rebuilt below, so remember which control had keyboard focus.
     const focusKey = document.activeElement?.dataset.key;
     const visible = visibleJobs();
-    if (!visible.some((job) => job.id === selectedId)) selectedId = null;
+    if (!visible.some((job) => job.id === selectedId)) selectedId = openLayer = null;
     const selected = data.jobs.find((job) => job.id === selectedId);
+    document.body.classList.toggle("has-job", Boolean(selected));
+    $("list-view").hidden = Boolean(selected);
+    $("details").hidden = !selected;
 
     renderFilters();
     renderPlaces();
@@ -162,9 +197,7 @@ function start(data) {
 
   function renderFilters() {
     const from = active();
-    $("from").replaceChildren(...(places.length ? places.map((p) => new Option(p.name, p.id)) : [new Option("No saved places", "")]));
-    $("from").value = from ? from.id : "";
-    $("from").disabled = !from;
+    $("from-name").textContent = from ? from.name : "not set";
     $("radius").disabled = !from;
     $("radius-value").textContent = $("radius").value + " km";
     for (const id of ["workplace", "type", "posted"]) $(id).parentElement.classList.toggle("on", $(id).value !== "");
@@ -242,29 +275,31 @@ function start(data) {
         let cost = "";
         if (!isRemote(job)) {
           distances = places.map((p) => `${p.name} ${km(metres(p, job))}`).join(" · ");
-          if (from) cost = `About ${rupees(monthly(job, mode))}/month from ${from.name} by ${mode.label.toLowerCase()}`;
+          if (from) cost = `About ${rupees(monthly(job, mode))}/month by ${mode.label.toLowerCase()}`;
         }
         const text = el("span", "",
           el("strong", job.title),
           withClass(el("span", job.company), "line"),
           withClass(el("span", `${job.area} (${job.workplace}) · ${job.type}`), "line muted"),
-          withClass(el("span", distances), "line"),
+          withClass(el("span", distances), "line commute"),
           withClass(el("span", cost), "line"),
           withClass(el("span", posted(job.postedDaysAgo)), "line small")
         );
         const card = button("", "job", () => select(job.id));
         card.append(withClass(el("span", job.company[0]), "logo"), text);
         card.dataset.key = "job-" + job.id;
-        card.setAttribute("aria-current", job.id === selectedId);
-
-        const mark = button("", "bookmark", () => toggleSaved(job));
-        mark.append(bookmarkIcon());
-        mark.dataset.key = "save-" + job.id;
-        mark.setAttribute("aria-pressed", saved.has(job.id));
-        mark.setAttribute("aria-label", `Save ${job.title} at ${job.company}`);
-        return el("li", "", card, mark);
+        return el("li", "", card, bookmark(job, "save-" + job.id));
       })
     );
+  }
+
+  function bookmark(job, key) {
+    const mark = button("", "bookmark", () => toggleSaved(job));
+    mark.append(bookmarkIcon());
+    mark.dataset.key = key;
+    mark.setAttribute("aria-pressed", saved.has(job.id));
+    mark.setAttribute("aria-label", `Save ${job.title} at ${job.company}`);
+    return mark;
   }
 
   function renderMap(visible, selected) {
@@ -292,20 +327,27 @@ function start(data) {
       const marker = jobMarkers.get(job.id);
       if (!marker) continue;
       const isSelected = job === selected;
-      marker.setIcon(pin(isSelected ? "selected" : "", isSelected ? 22 : 18));
-      if (isSelected) marker.addTo(map);
-      else clusters.addLayer(marker);
+      marker.setIcon(pin(isSelected ? "selected" : "", isSelected ? 24 : 18));
+      marker.setZIndexOffset(isSelected ? 2000 : 0);
+      marker.unbindTooltip();
+      if (isSelected) {
+        marker.bindTooltip(el("span", job.title), { permanent: true, direction: "top", offset: [0, -12], className: "job-label" });
+        marker.addTo(map);
+      } else clusters.addLayer(marker);
     }
 
     facilityLayer.clearLayers();
+    spotMarkers = new Map();
     const located = selected && !isRemote(selected);
     route.setLatLngs(located && from ? [[from.lat, from.lng], [selected.lat, selected.lng]] : []);
     if (located) {
-      for (const place of selected.facilities.filter((p) => categories().includes(p.category))) {
-        const color = getComputedStyle(document.querySelector(".dot." + place.category)).backgroundColor;
-        L.circleMarker([place.lat, place.lng], { radius: 7, color: "#fff", weight: 2, fillColor: color, fillOpacity: 1 })
-          .bindTooltip(el("span", `${place.name} (${place.type})`))
-          .addTo(facilityLayer);
+      for (const layer of LAYERS.filter((l) => !openLayer || l.id === openLayer)) {
+        for (const place of selected.facilities.filter((p) => p.category === layer.id)) {
+          const marker = L.circleMarker([place.lat, place.lng], { radius: 8, color: "#fff", weight: 2, fillColor: layer.color, fillOpacity: 1 })
+            .bindTooltip(el("span", `${place.name} (${place.type})`), { direction: "top", offset: [0, -6] })
+            .addTo(facilityLayer);
+          spotMarkers.set(place, marker);
+        }
       }
     }
     toggleFacilities();
@@ -313,86 +355,111 @@ function start(data) {
 
   function renderDetails(job) {
     const panel = $("details");
-    panel.classList.toggle("empty", !job);
     if (!job) {
-      panel.replaceChildren(withClass(el("p", "Select a job to see its details, commute and nearby places."), "muted"));
+      panel.replaceChildren();
       return;
     }
 
-    const close = button("← Back to jobs", "link", () => { selectedId = null; render(); fit(); });
-    const save = button(saved.has(job.id) ? "Saved" : "Save", "primary", () => toggleSaved(job));
-    save.dataset.key = "details-save";
-    save.setAttribute("aria-pressed", saved.has(job.id));
-    const actions = withClass(el("div", "", save), "actions");
+    const title = el("h2", job.title);
+    title.tabIndex = -1;
+    const head = withClass(el("div", "",
+      button("← All jobs", "link", backToList),
+      withClass(el("div", "",
+        withClass(el("span", job.company[0]), "logo"),
+        el("div", "", title, el("p", job.company)),
+        bookmark(job, "details-save")
+      ), "job-title")
+    ), "job-head");
 
-    const parts = [
-      close,
-      el("h2", job.title),
-      el("p", `${job.company} · ${job.area} · ${job.workplace} · ${job.type}`),
-      withClass(el("p", posted(job.postedDaysAgo)), "muted"),
-      actions,
-      el("h3", "About the job"),
-      el("p", job.description),
-    ];
+    const about = withClass(el("div", "",
+      withClass(el("p", `${isRemote(job) ? "" : job.area + " · "}${job.workplace} · ${job.type} · ${posted(job.postedDaysAgo)}`), "muted"),
+      el("p", job.description)
+    ), "job-about");
 
-    if (isRemote(job)) {
-      parts.push(el("h3", "Location"), el("p", "This job is remote, so there is no map pin, distance or commute cost."));
-      panel.replaceChildren(...parts);
-      return;
-    }
-
-    actions.append(
-      button("Show on map", "secondary only-narrow", () => { showView("map"); closeSheet(); }),
-      button("See nearby places on map", "secondary", () => {
-        showView("map");
-        if (narrow.matches) closeSheet();
-        map.setView([job.lat, job.lng], 15);
-      })
-    );
-
-    const from = active();
-    if (from) {
-      const mode = chosenMode();
-      const rows = data.modes.map((option) => {
-        const row = el("tr", "", el("td", option.label), el("td", rupees(oneWay(job, option))), el("td", rupees(monthly(job, option))));
-        if (option.id === mode.id) row.className = "chosen";
-        return row;
-      });
-      parts.push(
-        el("h3", "Distance from " + from.name),
-        el("p", km(metres(from, job)) + " in a straight line"),
-        el("p", `about ${km(metres(from, job) * DETOUR)} by road or rail (estimate)`),
-        el("h3", `Commute by ${mode.label.toLowerCase()}`),
-        el("p", "", withClass(el("span", rupees(monthly(job, mode))), "big"), " a month"),
-        el("table", "", el("tr", "", el("th", "Mode"), el("th", "One way"), el("th", "Monthly")), ...rows),
-        withClass(el("p", `Estimates from sample rates. Monthly means a return trip on ${data.workingDays} days. A mode may not run on every route.`), "muted")
-      );
-    } else {
-      parts.push(el("h3", "Commute"), el("p", "Add a saved place to see distance and commute cost."));
-    }
-
-    const shown = categories();
-    for (const category of shown) {
-      const items = job.facilities
-        .filter((place) => place.category === category)
-        .map((place) => ({ ...place, distance: metres(job, place) }))
-        .sort((a, b) => a.distance - b.distance)
-        .map((place) => el("li", "", withClass(el("span"), "dot " + category), ` ${place.name} · ${place.type} · ${Math.round(place.distance)} m`));
-      parts.push(el("h3", "Nearby " + category), el("ul", "", ...items));
-    }
-    if (!shown.length) parts.push(el("p", "Turn on Food, Transport or Recreation to see nearby places."));
-    panel.replaceChildren(...parts);
+    if (isRemote(job)) about.append(el("p", "This job is remote, so there is no map pin, distance or commute cost."));
+    panel.replaceChildren(head, about, ...(isRemote(job) ? [] : LAYERS.map((layer) => layerRow(job, layer))));
   }
 
-  // On a phone the details cover the screen. This hides them but keeps the job selected on the map.
-  function closeSheet() {
-    $("details").classList.add("empty");
-    fit();
+  // A row that answers in one line, and opens to show the detail.
+  function layerRow(job, layer) {
+    const spots = job.facilities
+      .filter((place) => place.category === layer.id)
+      .map((place) => ({ place, distance: metres(job, place) }))
+      .sort((a, b) => a.distance - b.distance);
+    const isCommute = layer.id === "transport";
+    const from = active();
+
+    let summary = `${spots.length} places nearby, closest ${Math.round(spots[0].distance)} m`;
+    if (isCommute) {
+      summary = from
+        ? `${km(metres(from, job))} from ${from.name} · ${rupees(monthly(job, chosenMode()))}/month by ${chosenMode().label.toLowerCase()}`
+        : "Add a saved place to see distance and cost";
+    }
+
+    const isOpen = openLayer === layer.id;
+    const dot = withClass(el("span"), "dot");
+    dot.style.background = layer.color;
+    const toggle = button("", "layer-toggle", () => setLayer(isOpen ? null : layer.id));
+    toggle.append(dot, el("span", "", el("strong", layer.title), withClass(el("span", summary), "muted")), withClass(el("span"), "chevron"));
+    toggle.dataset.key = "layer-" + layer.id;
+    toggle.setAttribute("aria-expanded", isOpen);
+
+    const row = withClass(el("div", "", el("h3", "", toggle)), "layer");
+    row.id = "layer-" + layer.id;
+    if (!isOpen) return row;
+
+    const list = el("ul", "", ...spots.map(({ place, distance }) => {
+      const spot = button("", "spot", () => showSpot(job, place));
+      const minutes = Math.max(1, Math.round((distance * DETOUR) / WALK_METRES_PER_MINUTE));
+      spot.append(
+        el("span", place.name, el("small", place.type)),
+        el("span", `${Math.round(distance)} m · about ${minutes} min walk`)
+      );
+      spot.addEventListener("mouseenter", () => spotMarkers.get(place)?.openTooltip());
+      spot.addEventListener("mouseleave", () => spotMarkers.get(place)?.closeTooltip());
+      return el("li", "", spot);
+    }));
+
+    const body = withClass(el("div"), "layer-body");
+    if (isCommute) body.append(...commuteDetail(job, from), el("h4", "Stops near the workplace"));
+    body.append(list);
+    row.append(body);
+    return row;
+  }
+
+  function commuteDetail(job, from) {
+    if (!from) return [button("Choose a starting place", "secondary", () => $("places-menu").showPopover())];
+
+    const mode = chosenMode();
+    const rows = data.modes.map((option) => {
+      const radio = el("input");
+      radio.type = "radio";
+      radio.name = "commute-mode";
+      radio.checked = option.id === mode.id;
+      radio.dataset.key = "mode-" + option.id;
+      radio.addEventListener("change", () => { $("mode").value = option.id; render(); });
+      const row = el("tr", "",
+        el("td", "", el("label", "", radio, option.label)),
+        el("td", rupees(oneWay(job, option))),
+        el("td", rupees(monthly(job, option)))
+      );
+      if (option.id === mode.id) row.className = "chosen";
+      return row;
+    });
+    return [
+      el("p", `The distance is a straight line. By road or rail it is about ${km(metres(from, job) * DETOUR)}.`),
+      el("table", "", el("tr", "", el("th", "Travel by"), el("th", "One way"), el("th", "Monthly")), ...rows),
+      withClass(el("p", `Estimates from sample rates. Monthly is a return trip on ${data.workingDays} days. A mode may not run on every route.`), "note"),
+    ];
   }
 
   // ---------- Map view ----------
-  // Zoom to the selected job, or to everything in the results.
+  // Zoom to the open row's places, the selected job, or everything in the results.
   function fit() {
+    moveMap(fitNow);
+  }
+
+  function fitNow() {
     map.invalidateSize();
     // A hidden map has no size, so fit when it is next shown.
     needsFit = !map.getSize().x;
@@ -400,11 +467,26 @@ function start(data) {
 
     const from = active();
     const selected = jobMarkers.get(selectedId);
+    if (selected && openLayer && openLayer !== "transport") {
+      const spots = [...spotMarkers.keys()].map((place) => [place.lat, place.lng]);
+      map.fitBounds(L.latLngBounds([selected.getLatLng(), ...spots]), { padding: [50, 50], maxZoom: 16 });
+      return;
+    }
     const markers = selected ? [selected] : visibleJobs().map((job) => jobMarkers.get(job.id)).filter(Boolean);
     const points = markers.map((marker) => marker.getLatLng());
     if (from) points.push(L.latLng(from.lat, from.lng));
-    if (points.length > 1) map.fitBounds(L.latLngBounds(points), { padding: [40, 40], maxZoom: 14 });
+    if (points.length > 1) map.fitBounds(L.latLngBounds(points), { padding: [50, 50], maxZoom: 14 });
     else if (points.length) map.setView(points[0], 12);
+  }
+
+  // Bring one nearby place into view, keeping the job on screen too.
+  function showSpot(job, place) {
+    const openLabel = () => { toggleFacilities(); spotMarkers.get(place)?.openTooltip(); };
+    moveMap(() => {
+      map.once("moveend", openLabel);
+      map.fitBounds(L.latLngBounds([[job.lat, job.lng], [place.lat, place.lng]]), { padding: [80, 80], maxZoom: 16 });
+      openLabel();
+    });
   }
 
   function showView(view) {
@@ -416,9 +498,28 @@ function start(data) {
 
   // ---------- Actions ----------
   function select(id) {
+    if (!selectedId) listScroll = $("panel").scrollTop;
     selectedId = id;
+    if (data.jobs.find((job) => job.id === id).workplace === "Remote") openLayer = null;
     render();
-    $("details").scrollTop = 0;
+    $("panel").scrollTop = 0;
+    $("details").querySelector("h2").focus({ preventScroll: true });
+    fit();
+  }
+
+  function backToList() {
+    const id = selectedId;
+    selectedId = openLayer = null;
+    render();
+    $("panel").scrollTop = listScroll;
+    document.querySelector(`[data-key="job-${id}"]`)?.focus({ preventScroll: true });
+    fit();
+  }
+
+  function setLayer(id) {
+    openLayer = id;
+    render();
+    if (id) $("layer-" + id).scrollIntoView({ block: "nearest" });
     fit();
   }
 
@@ -467,6 +568,7 @@ function start(data) {
 
   function startPlacing(id) {
     placing = { id, point: null };
+    $("places-menu").hidePopover();
     showView("map");
     showBanner();
   }
@@ -536,7 +638,6 @@ function start(data) {
     for (const id of ["search", "workplace", "type", "posted"]) $(id).value = "";
     $("saved-only").checked = false;
     $("radius").value = 40;
-    for (const box of document.querySelectorAll('input[name="category"]')) box.checked = true;
     render();
     fit();
   }
@@ -545,6 +646,7 @@ function start(data) {
   map.on("click", (event) => choosePoint(event.latlng));
   $("add-place").addEventListener("click", () => startPlacing(null));
   $("restore-home").addEventListener("click", () => {
+    $("toast").hidden = true; // an old Undo would add Home a second time
     const index = places.findIndex((p) => p.id === "home");
     if (index < 0) places.unshift(sampleHome());
     else Object.assign(places[index], { lat: data.home.lat, lng: data.home.lng });
@@ -552,9 +654,14 @@ function start(data) {
   });
   $("search").addEventListener("input", () => { render(); fit(); });
   $("radius").addEventListener("input", () => { render(); fit(); });
-  $("from").addEventListener("change", () => setActive($("from").value));
+  $("places-menu").addEventListener("beforetoggle", () => {
+    const menu = $("places-menu");
+    const pill = $("from").getBoundingClientRect();
+    menu.style.left = Math.max(8, pill.left) + "px";
+    menu.style.top = pill.bottom + 6 + "px";
+  });
   $("filters").addEventListener("change", (event) => {
-    if (event.target.id === "radius" || event.target.id === "from") return;
+    if (event.target.id === "radius") return;
     render();
     if (["workplace", "type", "posted", "saved-only"].includes(event.target.id)) fit();
   });
@@ -563,12 +670,11 @@ function start(data) {
   for (const node of document.querySelectorAll(".view-toggle button")) node.addEventListener("click", () => showView(node.dataset.view));
   narrow.addEventListener("change", () => fit());
 
-  if (narrow.matches) $("places-card").open = false;
   render();
   fit();
 }
 
-fetch("./jobs.json")
+fetch("./jobs.json?v=4")
   .then((response) => {
     if (!response.ok) throw new Error(response.status);
     return response.json();
