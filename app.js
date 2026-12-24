@@ -2,15 +2,15 @@
 const DETOUR = 1.3;
 const WALK_METRES_PER_MINUTE = 80;
 
-// The rows a job can be explored by. All but Commute filter the nearby places on the map.
-const LAYERS = [
-  { id: "commute", title: "Commute", icon: "route" },
-  { id: "food", title: "Food and essentials", icon: "restaurant" },
+// Kinds of nearby places. Each has a chip above the map, and a colour in style.css.
+const CATEGORIES = [
+  { id: "food", title: "Food", icon: "restaurant" },
+  { id: "transport", title: "Transport", icon: "train" },
   { id: "recreation", title: "Recreation", icon: "park" },
-  { id: "transport", title: "Transport", icon: "bus" },
-  { id: "services", title: "Health and services", icon: "health" },
+  { id: "essential", title: "Essentials", icon: "bag" },
 ];
-const CATEGORIES = LAYERS.filter((layer) => layer.id !== "commute");
+
+const TABS = ["commute", "nearby", "about"];
 
 const $ = (id) => document.getElementById(id);
 const narrow = window.matchMedia("(max-width: 760px)");
@@ -75,27 +75,29 @@ function start(data) {
   const saved = new Set(Array.isArray(storedSaved) ? storedSaved : []);
 
   let selectedId = null;
-  let openLayer = null; // id of the open row in LAYERS, or null for the overview
+  let openLayer = null; // id of the open category, or null to show all of them
+  let tab = "commute"; // or "nearby" or "about". Remote jobs always show "about"
   let focusedSpot = null; // the nearby place picked in the list or on the map
-  let listScroll = 0;
+  let listScroll = 0; // the list is hidden while a job is open
   let renamingId = null;
   let placing = null; // { id: place being moved, or null for a new place; point }
   let needsFit = true; // the map has not been framed yet
 
-  const map = L.map("map").setView([data.home.lat, data.home.lng], 11);
+  const map = L.map("map", { zoomControl: false }).setView([data.home.lat, data.home.lng], 11);
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
     className: "pale", // styled light grey in style.css
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
   }).addTo(map);
 
+  L.control.zoom({ position: "topright" }).addTo(map); // the radius card is at the top left
   map.attributionControl.setPrefix(false); // leaves room for the credits that are required
 
-  const radiusCircle = L.circle(map.getCenter(), { radius: 40000, color: "#0a66c2", weight: 1, fillOpacity: 0.02, interactive: false });
+  const radiusCircle = L.circle(map.getCenter(), { radius: 40000, color: "#0a66c2", weight: 1, fillColor: "#edf3f8", fillOpacity: 0.3, interactive: false });
   // A white edge under the blue line keeps the route clear of the streets below it.
-  const routeEdge = L.polyline([], { color: "#fff", weight: 9, opacity: 0.9, interactive: false });
-  const routeLine = L.polyline([], { color: "#0a66c2", weight: 5, interactive: false, attribution: ROUTE_CREDIT });
-  const straightLine = L.polyline([], { color: "#5e6b78", weight: 2, dashArray: "4 8", interactive: false });
+  const routeEdge = L.polyline([], { color: "#fff", weight: 8, opacity: 0.9, interactive: false });
+  const routeLine = L.polyline([], { color: "#0a66c2", weight: 4, interactive: false, attribution: ROUTE_CREDIT });
+  const straightLine = L.polyline([], { color: "#404040", weight: 2, dashArray: "4 8", interactive: false });
   const placeLayer = L.layerGroup().addTo(map);
   const preview = L.layerGroup().addTo(map);
 
@@ -146,15 +148,20 @@ function start(data) {
     return CATEGORIES.find((category) => category.id === openLayer);
   }
 
-  const pin = (className, size, html = "") => L.divIcon({ className: "pin " + className, iconSize: [size, size], html });
-  const placeIcon = (place, isActive) => pin(isActive ? "place" : "place other", isActive ? 30 : 24, icon(/^home$/i.test(place.name.trim()) ? "home" : "flag"));
+  // A pill centred on its point. It has no fixed width, so the text sets the size.
+  const pin = (className, ...content) => L.divIcon({ className: "pin-anchor", iconSize: [0, 0], html: withClass(el("span", "", ...content), "pin " + className) });
+  const placeIcon = (place, isActive) => pin(isActive ? "home" : "", icon(/^home$/i.test(place.name.trim()) ? "home" : "flag"), place.name);
   const clusters = L.markerClusterGroup({
-    maxClusterRadius: 40,
+    maxClusterRadius: 56,
     showCoverageOnHover: false,
-    iconCreateFunction: (cluster) => L.divIcon({ html: String(cluster.getChildCount()), className: "cluster", iconSize: [34, 34] }),
+    iconCreateFunction: (cluster) => {
+      const badge = withClass(el("span", String(cluster.getChildCount())), "cluster");
+      badge.title = `${cluster.getChildCount()} jobs`;
+      return L.divIcon({ html: badge, className: "", iconSize: [36, 36] });
+    },
   }).addTo(map);
 
-  // Nearby places. With no row open they group loosely, as an overview. A single category
+  // Nearby places. With no category open they group loosely, as an overview. A single category
   // has few places, so it groups only where icons would touch.
   const spotClusters = L.markerClusterGroup({
     maxClusterRadius: () => (openCategory() ? 32 : 64),
@@ -169,19 +176,19 @@ function start(data) {
     const inside = new Set(cluster.getAllChildMarkers().map((marker) => marker.options.category));
     const shown = CATEGORIES.filter((category) => inside.has(category.id));
     const count = cluster.getChildCount();
-    const pill = withClass(el("span", "", ...shown.map((category) => icon(category.icon)), el("b", String(count))), "spot-cluster");
+    const pill = withClass(el("span", "", ...shown.map((category) => withClass(el("span", "", icon(category.icon)), "ink-" + category.id)), el("b", String(count))), "spot-cluster");
     pill.title = `${count} nearby places`;
-    const width = 34 + shown.length * 18;
+    const width = 36 + shown.length * 20;
     // Zoomed out, the group sits on the workplace itself. Hang it below so both can be read.
     const job = selectedJob();
     const offset = job ? map.project(cluster.getLatLng(), map.getZoom()).distanceTo(map.project([job.lat, job.lng], map.getZoom())) : Infinity;
-    return L.divIcon({ html: pill, className: "", iconSize: [width, 28], iconAnchor: [width / 2, offset < 34 ? -6 : 14] });
+    return L.divIcon({ html: pill, className: "", iconSize: [width, 28], iconAnchor: [width / 2, offset < 30 ? -8 : 14] });
   }
 
   const jobMarkers = new Map(
     data.jobs.filter((job) => job.workplace !== "Remote").map((job) => {
       const label = `${job.title}, ${job.area}`;
-      const marker = L.marker([job.lat, job.lng], { icon: pin("", 18), title: label, alt: label });
+      const marker = L.marker([job.lat, job.lng], { icon: pin("", job.area), title: label, alt: label });
       marker.on("click", () => (placing ? choosePoint(marker.getLatLng()) : select(job.id)));
       return [job.id, marker];
     })
@@ -196,7 +203,9 @@ function start(data) {
     return route?.status === "road" ? route.distance : metres(active(), job) * DETOUR;
   };
   const oneWay = (job, mode) => Math.round(mode.base + mode.perKm * (tripMetres(job) / 1000));
-  const monthly = (job, mode) => oneWay(job, mode) * 2 * data.workingDays;
+  const monthly = (job, mode) => Math.round((oneWay(job, mode) * 2 * data.workingDays) / 10) * 10;
+  const minutes = (job, mode) => Math.round((mode.baseMinutes + mode.minutesPerKm * (tripMetres(job) / 1000)) / 5) * 5;
+  const estimate = (job, mode) => `about ${minutes(job, mode)} min by ${mode.label.toLowerCase()} · about ${rupees(monthly(job, mode))} a month (estimate)`;
   const chosenMode = () => data.modes.find((mode) => mode.id === $("mode").value);
   const isRemote = (job) => job.workplace === "Remote";
 
@@ -218,7 +227,7 @@ function start(data) {
         if (!isCurrent()) return;
         render(false);
         const wasWaiting = commuteTimer !== null;
-        if (wasWaiting || (!userMoved && !openCategory() && !map.getBounds().contains(commuteBounds(job)))) fit();
+        if (wasWaiting || (!userMoved && tab !== "nearby" && !map.getBounds().contains(commuteBounds(job)))) fit();
       });
     return routes.get(key);
   }
@@ -236,8 +245,8 @@ function start(data) {
     commuteTimer = null;
     userMoved = false;
     const job = selectedJob();
+    if (!zooming) map.invalidateSize({ animate: false }); // opening a job changes the map's size
     if (!job || isRemote(job)) {
-      map.invalidateSize();
       if (needsFit) fit();
       return;
     }
@@ -279,24 +288,37 @@ function start(data) {
     if (!visible.some((job) => job.id === selectedId)) selectedId = openLayer = focusedSpot = null;
     const selected = selectedJob();
     document.body.classList.toggle("has-job", Boolean(selected));
+    document.body.classList.toggle("has-pin", Boolean(selected) && !isRemote(selected));
     $("list-view").hidden = Boolean(selected);
-    $("details").hidden = !selected;
+    $("job-view").hidden = !selected;
 
     renderFilters();
     if (withPlaces) renderPlaces();
+    const scroll = $("panel").scrollTop;
     renderList(visible);
-    renderMap(visible, selected);
     renderDetails(selected);
+    $("panel").scrollTop = scroll;
+    renderMap(visible, selected);
 
     if (focusKey) document.querySelector(`[data-key="${CSS.escape(focusKey)}"]`)?.focus({ preventScroll: true });
   }
 
   function renderFilters() {
     const from = active();
-    $("from-name").textContent = from ? from.name : "not set";
+    const radius = $("radius").value;
+    $("from").textContent = from ? `From ${from.name} (${radius} km)` : "Add a starting place";
     $("radius").disabled = !from;
-    $("radius-value").textContent = $("radius").value + " km";
+    $("radius-text").textContent = from ? `Within ${radius} km of ${from.name}` : "Add a place to use the radius";
     for (const id of ["workplace", "type", "posted"]) $(id).parentElement.classList.toggle("on", $(id).value !== "");
+
+    const isFiltered = ["search", "workplace", "type", "posted"].some((id) => $(id).value !== "") || $("saved-only").checked || radius !== "40";
+    $("reset-filters").hidden = !isFiltered;
+
+    // The radius floats on the map while browsing. On phones, or with a job open, it moves
+    // into the starting place menu. It never moves while that menu is in use.
+    const menu = $("places-menu");
+    const host = narrow.matches || selectedId ? menu : $("map-box");
+    if ($("radius-card").parentElement !== host && !menu.matches(":popover-open")) host.append($("radius-card"));
   }
 
   function renderPlaces() {
@@ -336,7 +358,7 @@ function start(data) {
     input.maxLength = 30;
     input.setAttribute("aria-label", "New name");
     const save = el("button", "Save");
-    save.className = "primary";
+    save.className = "btn primary";
     const form = el("form", "", input, save, button("Cancel", "link", () => { renamingId = null; render(); }));
     form.addEventListener("submit", (event) => {
       event.preventDefault();
@@ -353,36 +375,36 @@ function start(data) {
   function renderList(visible) {
     const from = active();
     const mode = chosenMode();
-    const status = $("status");
+    $("status").textContent = `${visible.length} result${visible.length === 1 ? "" : "s"}`;
+    $("sorted").textContent = from ? `Nearest to ${from.name} first` : "Newest first";
 
+    $("empty").hidden = visible.length > 0;
     if (!visible.length) {
       const nothingSaved = $("saved-only").checked && !saved.size;
-      status.replaceChildren(
-        nothingSaved ? "You haven't saved any jobs yet. Use the bookmark on a job to save it." : "No jobs match your search and filters. Try a wider radius or fewer filters.",
-        button(nothingSaved ? "Show all jobs" : "Reset filters", "link", resetFilters)
+      $("empty").replaceChildren(
+        el("p", nothingSaved ? "You haven't saved any jobs yet. Use the bookmark on a job to save it." : "No jobs match your search and filters. Try a wider radius or fewer filters."),
+        button(nothingSaved ? "Show all jobs" : "Reset filters", "btn", resetFilters)
       );
-    } else {
-      status.textContent = `${visible.length} of ${data.jobs.length} jobs, ` + (from ? `nearest to ${from.name} first` : "newest first. Add a saved place to see distances.");
     }
 
     $("jobs").replaceChildren(
       ...visible.map((job) => {
-        let distances = "Remote · no commute";
-        let cost = "";
+        let commute = "Remote · no commute";
         if (!isRemote(job)) {
-          distances = places.map((p) => `${p.name} ${km(metres(p, job))}`).join(" · ") + (from ? " (straight line)" : "");
-          if (from) cost = `About ${rupees(monthly(job, mode))}/month by ${mode.label.toLowerCase()}`;
+          commute = from
+            ? `${places.map((p) => `${p.name} ${km(metres(p, job))}`).join(" · ")} (straight line) · ${estimate(job, mode)}`
+            : "Add a starting place to see your commute";
         }
-        const text = el("span", "",
-          el("strong", job.title),
-          withClass(el("span", job.company), "line"),
-          withClass(el("span", `${job.area} (${job.workplace}) · ${job.type}`), "line muted"),
-          withClass(el("span", distances), "line commute"),
-          withClass(el("span", cost), "line"),
-          withClass(el("span", posted(job.postedDaysAgo)), "line small")
-        );
         const card = button("", "job", () => select(job.id));
-        card.append(withClass(el("span", job.company[0]), "logo"), text);
+        card.append(
+          withClass(el("span", job.company[0]), "logo"),
+          el("span", "",
+            el("b", job.title),
+            withClass(el("span", job.company), "line"),
+            withClass(el("span", `${isRemote(job) ? "Remote" : `${job.area} (${job.workplace})`} · ${posted(job.postedDaysAgo)}`), "line sec"),
+            withClass(el("span", commute), "line meta")
+          )
+        );
         card.dataset.key = "job-" + job.id;
         return el("li", "", card, bookmark(job, "save-" + job.id));
       })
@@ -399,12 +421,13 @@ function start(data) {
   }
 
   let drawnJobs = "";
+  let drawnPick = "";
   let drawnSpots = "";
 
   function renderMap(visible, selected) {
     const from = active();
     // The radius is for searching, so it steps aside while one job is being looked at.
-    if (from && !selected) radiusCircle.setLatLng([from.lat, from.lng]).setRadius(Number($("radius").value) * 1000).addTo(map);
+    if (from && (!selected || isRemote(selected))) radiusCircle.setLatLng([from.lat, from.lng]).setRadius(Number($("radius").value) * 1000).addTo(map);
     else radiusCircle.remove();
 
     placeLayer.clearLayers();
@@ -413,7 +436,6 @@ function start(data) {
       const marker = L.marker([place.lat, place.lng], {
         icon: placeIcon(place, isActive), title: place.name, alt: place.name, draggable: true, zIndexOffset: 1000,
       });
-      marker.bindTooltip(el("span", place.name), { permanent: true, direction: "bottom", offset: [0, 12] });
       marker.on("click", () => (placing ? choosePoint(marker.getLatLng()) : setActive(place.id)));
       marker.on("dragend", () => movePlace(place, marker.getLatLng()));
       marker.addTo(placeLayer);
@@ -425,28 +447,24 @@ function start(data) {
     renderSpots(located);
   }
 
-  // Pins are only redrawn when they change, so saving a job or changing fares doesn't disturb the map.
+  // Pins are only redrawn when their text or place changes, so saving a job doesn't disturb the map.
   function renderJobPins(visible, selected) {
-    const key = visible.map((job) => job.id).join() + "|" + selected?.id;
-    if (key === drawnJobs) return;
-    drawnJobs = key;
+    const label = (job) => (active() ? rupees(monthly(job, chosenMode())) + "/mo" : job.area);
+    const others = visible.filter((job) => job !== selected && !isRemote(job));
+    const pickKey = selected ? selected.id + label(selected) : "";
+    const jobsKey = selected?.id + "|" + others.map((job) => job.id + label(job)).join();
 
+    if (jobsKey !== drawnJobs) {
+      drawnJobs = jobsKey;
+      clusters.clearLayers();
+      clusters.addLayers(others.map((job) => jobMarkers.get(job.id).setIcon(pin("", label(job))).setZIndexOffset(0)));
+      drawnPick = "";
+    }
     // The selected pin is kept out of the clusters so it always shows.
-    clusters.clearLayers();
-    for (const marker of jobMarkers.values()) marker.remove();
-    for (const job of visible) {
-      const marker = jobMarkers.get(job.id);
-      if (!marker) continue;
-      marker.unbindTooltip();
-      if (job !== selected) {
-        marker.setIcon(pin("", 18)).setZIndexOffset(0);
-        clusters.addLayer(marker);
-        continue;
-      }
-      const drop = withClass(el("span", "", icon("briefcase")), "work-pin");
-      marker.setIcon(L.divIcon({ className: "", html: drop, iconSize: [40, 48], iconAnchor: [20, 48] })).setZIndexOffset(2000);
-      marker.bindTooltip(el("span", job.title), { permanent: true, direction: "top", offset: [0, -48], className: "job-label" });
-      marker.addTo(map);
+    if (pickKey !== drawnPick || !selected) {
+      drawnPick = pickKey;
+      for (const [id, marker] of jobMarkers) if (id !== selected?.id && !clusters.hasLayer(marker)) marker.remove();
+      if (selected) jobMarkers.get(selected.id).setIcon(pin("sel", icon("briefcase"), label(selected))).setZIndexOffset(2000).addTo(map);
     }
   }
 
@@ -465,7 +483,7 @@ function start(data) {
     else straightLine.remove();
   }
 
-  // The open row decides which places show. The picked place is kept out of the clusters.
+  // The open category decides which places show. The picked place is kept out of the clusters.
   function renderSpots(job) {
     const category = openCategory();
     const key = job ? [job.id, category?.id, job.facilities?.indexOf(focusedSpot)].join() : "";
@@ -482,12 +500,12 @@ function start(data) {
       if (category && place.category !== category.id) continue;
       const isFocused = place === focusedSpot;
       const marker = L.marker([place.lat, place.lng], {
-        icon: L.divIcon({ className: "spot-pin" + (isFocused ? " focused" : ""), html: icon(TYPE_ICONS[place.type]), iconSize: isFocused ? [36, 36] : [30, 30] }),
-        alt: `${place.name}, ${place.type}`,
+        icon: L.divIcon({ className: `dot ${place.category}${isFocused ? " focused" : ""}`, html: icon(TYPE_ICONS[place.type]), iconSize: [28, 28] }),
+        alt: place.type,
         category: place.category,
         zIndexOffset: isFocused ? 1500 : 500,
       });
-      marker.bindTooltip(el("span", `${place.name} (${place.type})`), { permanent: isFocused, direction: "top", offset: [0, isFocused ? -18 : -14] });
+      marker.bindTooltip(el("span", place.type), { permanent: isFocused, direction: "top", offset: [0, -16] });
       marker.on("click", () => (placing ? choosePoint(marker.getLatLng()) : pickSpotOnMap(place)));
       spotMarkers.set(place, marker);
       if (isFocused) marker.addTo(map);
@@ -496,91 +514,92 @@ function start(data) {
     spotClusters.addLayers(grouped);
   }
 
+  // One job in the left panel. The map on the right follows the open tab.
   function renderDetails(job) {
-    const panel = $("details");
-    if (!job) {
-      panel.replaceChildren();
-      return;
+    if (!job) return;
+    const shown = isRemote(job) ? "about" : tab;
+    $("tabs").hidden = isRemote(job);
+    for (const name of TABS) {
+      $("tab-" + name).setAttribute("aria-selected", name === shown);
+      $("tab-" + name).tabIndex = name === shown ? 0 : -1;
     }
 
     const title = el("h2", job.title);
     title.tabIndex = -1;
-    const head = withClass(el("div", "",
-      button("← All jobs", "link", backToList),
+    const back = button("← All jobs", "link", backToList);
+    back.dataset.key = "back";
+    const apply = button("Apply", "btn primary", () => toast("This is a concept, so nothing was sent."));
+    apply.dataset.key = "apply";
+    const save = button(saved.has(job.id) ? "Saved" : "Save", "btn", () => toggleSaved(job));
+    save.dataset.key = "details-save";
+    save.setAttribute("aria-pressed", saved.has(job.id));
+    $("job-head").replaceChildren(
+      back,
       withClass(el("div", "",
         withClass(el("span", job.company[0]), "logo"),
-        el("div", "", title, el("p", job.company)),
-        bookmark(job, "details-save")
-      ), "job-title")
-    ), "job-head");
+        el("div", "", title, el("p", job.company),
+          withClass(el("p", `${isRemote(job) ? "Remote" : `${job.area} (${job.workplace})`} · ${job.type}`), "sec"),
+          withClass(el("p", posted(job.postedDaysAgo)), "meta"))
+      ), "job-title"),
+      withClass(el("div", "", apply, save), "row")
+    );
 
-    const about = withClass(el("div", "",
-      withClass(el("p", `${isRemote(job) ? "" : job.area + " · "}${job.workplace} · ${job.type} · ${posted(job.postedDaysAgo)}`), "muted"),
-      el("p", job.description)
-    ), "job-about");
-
-    if (isRemote(job)) about.append(el("p", "This job is remote, so there is no map pin, distance or commute cost."));
-    panel.replaceChildren(head, about);
-    if (isRemote(job)) return;
-    const [commute, ...nearby] = LAYERS.map((layer) => layerRow(job, layer));
-    panel.append(commute, withClass(el("h3", "Around the workplace"), "group-title"), ...nearby);
+    const body = { commute: commuteTab, nearby: nearbyTab, about: aboutTab }[shown];
+    $("tab-body").setAttribute("aria-labelledby", "tab-" + shown);
+    $("tab-body").replaceChildren(...body(job, active()));
   }
 
-  // A row that answers in one line, and opens to show the detail.
-  function layerRow(job, layer) {
-    const isCommute = layer.id === "commute";
-    const from = active();
-    const spots = (job.facilities || [])
-      .filter((place) => place.category === layer.id)
+  function aboutTab(job) {
+    return [
+      el("h3", "About the job"),
+      el("p", job.description),
+      ...(isRemote(job) ? [el("p", "This job is remote, so there is no commute.")] : []),
+    ];
+  }
+
+  // Places near the job, nearest first. The chips filter this list and the map together.
+  function nearbyTab(job) {
+    if (!job.facilities?.length) return [el("p", "No places listed near this job.")];
+    const chips = withClass(el("div", "", ...CATEGORIES.map((category) => {
+      const isOpen = openLayer === category.id;
+      const chip = button("", "chip" + (isOpen ? " on" : ""), () => setLayer(isOpen ? null : category.id));
+      chip.append(withClass(el("span", "", icon(category.icon)), "ink-" + category.id), category.title);
+      chip.disabled = !job.facilities.some((place) => place.category === category.id);
+      chip.dataset.key = "layer-" + category.id;
+      chip.setAttribute("aria-pressed", isOpen);
+      return chip;
+    })), "layers");
+    chips.setAttribute("role", "group");
+    chips.setAttribute("aria-label", "Show only");
+
+    const spots = job.facilities
+      .filter((place) => !openLayer || place.category === openLayer)
       .map((place) => ({ place, distance: metres(job, place) }))
       .sort((a, b) => a.distance - b.distance);
-
-    let summary = "No places listed near this job";
-    if (isCommute) summary = commuteSummary(job, from);
-    else if (spots.length) summary = `${spots.length} place${spots.length === 1 ? "" : "s"} nearby, closest ${Math.round(spots[0].distance)} m`;
-
-    const isOpen = openLayer === layer.id;
-    const toggle = button("", "layer-toggle", () => setLayer(isOpen ? null : layer.id));
-    toggle.disabled = !isCommute && !spots.length;
-    toggle.append(icon(layer.icon), el("span", "", el("strong", layer.title), withClass(el("span", summary), "muted")), withClass(el("span"), "chevron"));
-    toggle.dataset.key = "layer-" + layer.id;
-    toggle.setAttribute("aria-expanded", isOpen);
-
-    const row = withClass(el("div", "", el("h3", "", toggle)), "layer");
-    row.id = "layer-" + layer.id;
-    if (!isOpen) return row;
-
     const list = el("ul", "", ...spots.map(({ place, distance }) => {
       const spot = button("", "spot", () => pickSpotInList(place));
       spot.dataset.key = "spot-" + job.facilities.indexOf(place);
       spot.setAttribute("aria-pressed", place === focusedSpot);
-      const minutes = Math.max(1, Math.round((distance * DETOUR) / WALK_METRES_PER_MINUTE));
+      const walk = Math.max(1, Math.round((distance * DETOUR) / WALK_METRES_PER_MINUTE));
       spot.append(
         icon(TYPE_ICONS[place.type]),
-        el("span", place.name, el("small", place.type)),
-        el("span", `${Math.round(distance)} m · about ${minutes} min walk`)
+        el("span", place.type),
+        withClass(el("span", `${Math.round(distance)} m · about ${walk} min walk`), "meta")
       );
       spot.addEventListener("mouseenter", () => spotMarkers.get(place)?.openTooltip());
       spot.addEventListener("mouseleave", () => spotMarkers.get(place)?.closeTooltip());
       return el("li", "", spot);
     }));
-
-    const body = withClass(el("div"), "layer-body");
-    body.append(...(isCommute ? commuteDetail(job, from) : [list]));
-    row.append(body);
-    return row;
+    return [chips, list];
   }
 
-  function commuteSummary(job, from) {
-    if (!from) return "Add a saved place to see distance and cost";
-    const route = routeFor(from, job);
-    if (route.status === "loading") return `Finding the road route from ${from.name}…`;
-    const distance = route.status === "road" ? `${km(route.distance)} by road` : `${km(metres(from, job))} in a straight line`;
-    return `${distance} from ${from.name} · ${rupees(monthly(job, chosenMode()))}/month by ${chosenMode().label.toLowerCase()}`;
-  }
-
-  function commuteDetail(job, from) {
-    if (!from) return [button("Choose a starting place", "secondary", () => $("places-menu").showPopover())];
+  function commuteTab(job, from) {
+    if (!from) {
+      return [
+        el("p", "Add a starting place to see distance, time and cost."),
+        button("Choose a starting place", "btn", () => $("places-menu").showPopover()),
+      ];
+    }
 
     const mode = chosenMode();
     const rows = data.modes.map((option) => {
@@ -592,23 +611,26 @@ function start(data) {
       radio.addEventListener("change", () => { $("mode").value = option.id; render(false); });
       const row = el("tr", "",
         el("td", "", el("label", "", radio, option.label)),
+        el("td", minutes(job, option) + " min"),
         el("td", rupees(oneWay(job, option))),
         el("td", rupees(monthly(job, option)))
       );
       if (option.id === mode.id) row.className = "chosen";
       return row;
     });
-    const { status } = routeFor(from, job);
-    let about = el("p", `The blue line is the driving route. In a straight line it is ${km(metres(from, job))}.`);
-    if (status === "loading") about = el("p", "Finding the road route. Costs are rough until it arrives.");
+
+    const { status, distance } = routeFor(from, job);
+    const straight = km(metres(from, job));
+    let about = el("p", `${km(distance || 0)} by road from ${from.name}. In a straight line it is ${straight}.`);
+    if (status === "loading") about = el("p", "Finding the road route. These figures are rough until it arrives.");
     if (status === "failed") {
-      about = el("p", "The road route isn't available right now, so the map shows a dashed straight line and costs are rougher. ",
+      about = el("p", `The road route isn't available right now. The dashed line is ${straight} in a straight line, so these figures are rougher. `,
         button("Try again", "link", () => { routes.delete(routeKey(from, job)); render(false); }));
     }
     return [
       about,
-      el("table", "", el("tr", "", el("th", "Travel by"), el("th", "One way"), el("th", "Monthly")), ...rows),
-      withClass(el("p", `Estimates from sample rates and the driving distance. Trains and metro follow their own lines, and a mode may not run on every route. Monthly is a return trip on ${data.workingDays} days.`), "note"),
+      el("table", "", el("tr", "", el("th", "Travel by"), el("th", "Time"), el("th", "One way"), el("th", "A month")), ...rows),
+      withClass(el("p", `Estimates based on driving distance, for ${data.workingDays} working days. Live traffic and parking are not included, and a mode may not run on every route.`), "meta"),
     ];
   }
 
@@ -637,20 +659,26 @@ function start(data) {
     const isFirstView = needsFit;
     needsFit = !size.x;
     if (needsFit) return;
-    // The extra space at the top is for the workplace pin and, on larger screens, its label.
-    const gap = narrow.matches ? 28 : Math.min(64, size.y * 0.13);
-    const view = { paddingTopLeft: [gap, gap + (narrow.matches ? 26 : 50)], paddingBottomRight: [gap, narrow.matches ? 54 : gap], maxZoom };
+    // The extra space at the bottom is for the nearby places group under the workplace pin.
+    const gap = Math.min(64, size.y * 0.12);
+    const view = { paddingTopLeft: [gap, gap], paddingBottomRight: [gap, gap + 20], maxZoom };
     if (isFirstView || reducedMotion.matches || document.hidden) map.fitBounds(bounds, { ...view, animate: false });
-    else map.flyToBounds(bounds, { ...view, duration: 0.8 });
+    else {
+      const isLongMove = Math.abs(map.getBoundsZoom(bounds) - map.getZoom()) > 2;
+      map.flyToBounds(bounds, { ...view, duration: isLongMove ? 0.6 : 0.3 });
+    }
   }
 
   // Bring the streets around the workplace into view, unless places like these can already be seen.
   function showNeighbourhood(job, category) {
+    // A commute view still waiting for its route must not replace this one.
+    clearTimeout(commuteTimer);
+    commuteTimer = null;
     const area = L.latLngBounds([[job.lat, job.lng], ...job.facilities.map((p) => [p.lat, p.lng])]);
     moveMap(() => {
       const closeEnough = map.getZoom() >= Math.min(15, map.getBoundsZoom(area));
       const view = map.getBounds();
-      const canSee = job.facilities.some((p) => p.category === category && view.contains([p.lat, p.lng]));
+      const canSee = job.facilities.some((p) => (!category || p.category === category) && view.contains([p.lat, p.lng]));
       if (!closeEnough || !canSee) glideTo(area, 16);
     });
   }
@@ -665,12 +693,12 @@ function start(data) {
     });
   }
 
-  // Picking a place on the map opens its row and marks it in the list. The map stays where it is.
+  // Picking a place on the map marks it in the list. The map stays where it is.
   function pickSpotOnMap(place) {
     focusedSpot = place;
-    openLayer = place.category;
+    tab = "nearby";
     render(false);
-    $("details").querySelector('.spot[aria-pressed="true"]').scrollIntoView({ block: "nearest" });
+    $("tab-body").querySelector('.spot[aria-pressed="true"]').scrollIntoView({ block: "nearest" });
   }
 
   function showView(view) {
@@ -685,12 +713,13 @@ function start(data) {
     if (!selectedId) listScroll = $("panel").scrollTop;
     selectedId = id;
     openLayer = focusedSpot = null;
+    tab = "commute";
     // Give a route that failed earlier another chance.
     const from = active();
     if (from && routes.get(routeKey(from, selectedJob()))?.status === "failed") routes.delete(routeKey(from, selectedJob()));
     render(false);
     $("panel").scrollTop = 0;
-    $("details").querySelector("h2").focus({ preventScroll: true });
+    $("job-head").querySelector("h2").focus({ preventScroll: true });
     showCommute();
   }
 
@@ -703,20 +732,27 @@ function start(data) {
     fit();
   }
 
+  function showTab(name) {
+    tab = name;
+    // The category chips live in the Nearby tab, so leaving it shows every place again.
+    openLayer = focusedSpot = null;
+    render(false);
+    const job = selectedJob();
+    if (name === "nearby" && job.facilities?.length) showNeighbourhood(job, null);
+    if (name === "commute" && !map.getBounds().contains(commuteBounds(job))) showCommute();
+  }
+
   function setLayer(id) {
     openLayer = id;
     focusedSpot = null;
     render(false);
-    if (id) $("layer-" + id).scrollIntoView({ block: "nearest" });
-    const job = selectedJob();
-    if (id === "commute" && !map.getBounds().contains(commuteBounds(job))) showCommute();
-    else if (openCategory()) showNeighbourhood(job, id);
+    if (id) showNeighbourhood(selectedJob(), id);
   }
 
   // After the search or saved places change. A job being explored keeps the map where it is.
   function reframe() {
     if (!selectedId) fit();
-    else if (!openCategory()) showCommute();
+    else if (tab !== "nearby") showCommute();
   }
 
   function toggleSaved(job) {
@@ -765,6 +801,9 @@ function start(data) {
   function startPlacing(id) {
     placing = { id, point: null };
     $("places-menu").hidePopover();
+    // On phones a remote job hides the map, which is needed here.
+    if (selectedJob() && isRemote(selectedJob())) selectedId = null;
+    render();
     showView("map");
     showBanner();
   }
@@ -786,7 +825,7 @@ function start(data) {
     }
     placing.point = latlng;
     preview.clearLayers();
-    L.marker(latlng, { icon: pin("place", 30, icon("flag")), alt: "New place", zIndexOffset: 2000 }).addTo(preview);
+    L.marker(latlng, { icon: pin("home", icon("flag"), "New place"), alt: "New place", zIndexOffset: 2000 }).addTo(preview);
     showBanner();
   }
 
@@ -800,7 +839,7 @@ function start(data) {
       const place = places.find((p) => p.id === placing.id);
       banner.replaceChildren(
         el("span", place ? `Click the map to move ${place.name}.` : "Click the map to drop your new place."),
-        button("Use map centre", "secondary", () => choosePoint(map.getCenter())),
+        button("Use map centre", "btn", () => choosePoint(map.getCenter())),
         cancel
       );
     } else {
@@ -813,7 +852,7 @@ function start(data) {
       const names = el("datalist", "", ...["Home", "College", "Preferred city"].map((name) => new Option(name)));
       names.id = "place-names";
       const save = el("button", "Save place");
-      save.className = "primary";
+      save.className = "btn primary";
       const form = el("form", "", input, names, " ", save);
       form.addEventListener("submit", (event) => {
         event.preventDefault();
@@ -855,27 +894,42 @@ function start(data) {
   };
   $("search").addEventListener("input", search);
   $("radius").addEventListener("input", search);
-  $("places-menu").addEventListener("beforetoggle", () => {
+  $("places-menu").addEventListener("toggle", (event) => { if (event.newState === "closed") renderFilters(); });
+  $("places-menu").addEventListener("beforetoggle", (event) => {
+    if (event.newState !== "open") return;
     const menu = $("places-menu");
     const pill = $("from").getBoundingClientRect();
-    menu.style.left = Math.max(8, pill.left) + "px";
+    menu.style.left = Math.max(8, Math.min(pill.left, innerWidth - 352)) + "px";
     menu.style.top = pill.bottom + 6 + "px";
   });
   $("filters").addEventListener("change", (event) => {
-    if (event.target.id === "radius") return;
-    if (event.target.id === "mode") render(false);
-    else search();
+    if (event.target.id !== "radius") search();
   });
+  $("mode").addEventListener("change", () => render(false));
   $("filters").addEventListener("submit", (event) => event.preventDefault());
   $("reset-filters").addEventListener("click", resetFilters);
   for (const node of document.querySelectorAll(".view-toggle button")) node.addEventListener("click", () => showView(node.dataset.view));
-  narrow.addEventListener("change", () => fit());
+  narrow.addEventListener("change", () => { render(false); fit(); });
+  for (const name of TABS) $("tab-" + name).addEventListener("click", () => showTab(name));
+  $("tabs").addEventListener("keydown", (event) => {
+    const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+    if (!step) return;
+    const next = TABS[(TABS.indexOf(tab) + step + TABS.length) % TABS.length];
+    showTab(next);
+    $("tab-" + next).focus();
+  });
+  // Lets Enter and Space work on every pin, group and place on the map.
+  $("map").addEventListener("keydown", (event) => {
+    if (!["Enter", " "].includes(event.key) || !event.target.classList.contains("leaflet-marker-icon")) return;
+    event.preventDefault();
+    event.target.click();
+  });
 
   render();
   fit();
 }
 
-fetch("./jobs.json?v=5")
+fetch("./jobs.json?v=7")
   .then((response) => {
     if (!response.ok) throw new Error(response.status);
     return response.json();

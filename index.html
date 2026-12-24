@@ -6,14 +6,11 @@
   <title>Jobs · Map view (unofficial concept)</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha256-YU3qCpj/P06tdPBJGPax0bm6Q1wltfwjsho5TR4+TYc=" crossorigin="">
-  <link rel="stylesheet" href="./style.css?v=5">
+  <link rel="stylesheet" href="./style.css?v=7">
 </head>
 <body data-view="list">
-  <header class="topbar">
-    <!-- A neutral mark, not LinkedIn's logo -->
-    <span class="mark" aria-hidden="true">
-      <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
-    </span>
+  <header class="topbar"><div class="page">
+    <img class="mark" src="./linkedin-logo.svg" alt="LinkedIn" width="34" height="34">
     <label class="searchbox">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg>
       <input type="search" id="search" placeholder="Describe the job you want" aria-label="Search jobs by title, company, area or type">
@@ -30,55 +27,74 @@
       <span class="navicon"><svg viewBox="0 0 24 24" class="solid"><path d="M4 4h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 10h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 16h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4z"/></svg></span>
       <span class="navicon"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM7 9l5 3-5 3zM15 9h3M15 12h3M15 15h3"/></svg></span>
     </div>
-  </header>
+  </div></header>
 
-  <div class="titlebar">
-    <h1>Jobs · Map view</h1>
-    <p><strong>Unofficial concept.</strong> All jobs, companies and fares are made up.</p>
-  </div>
-
+  <h1 class="sr-only">Jobs with a commute map</h1>
   <form id="filters" class="filters" aria-label="Filters">
-    <button type="button" class="pill on" id="from" popovertarget="places-menu">From <span id="from-name">Home</span> <span aria-hidden="true">&#9662;</span></button>
-    <label class="pill">Radius <input type="range" id="radius" min="5" max="60" step="5" value="40"> <output id="radius-value">40 km</output></label>
-    <label class="pill"><select id="workplace" aria-label="Workplace">
-      <option value="">Workplace</option><option>On-site</option><option>Hybrid</option><option>Remote</option>
-    </select></label>
-    <label class="pill"><select id="type" aria-label="Job type">
-      <option value="">Job type</option><option>Internship</option><option>Full-time</option>
-    </select></label>
-    <label class="pill"><select id="posted" aria-label="Date posted">
-      <option value="">Date posted</option><option value="1">Past 24 hours</option><option value="7">Past week</option><option value="30">Past month</option>
-    </select></label>
-    <label class="pill">Travel by <select id="mode"></select></label>
-    <label class="pill toggle"><input type="checkbox" id="saved-only"> Saved only</label>
-    <button type="button" class="link" id="reset-filters">Reset filters</button>
+    <div class="page">
+      <span class="chip on">Jobs</span>
+      <label class="chip"><select id="posted" aria-label="Date posted">
+        <option value="">Date posted</option><option value="1">Past 24 hours</option><option value="7">Past week</option><option value="30">Past month</option>
+      </select></label>
+      <label class="chip"><select id="workplace" aria-label="Workplace type">
+        <option value="">Workplace type</option><option>On-site</option><option>Hybrid</option><option>Remote</option>
+      </select></label>
+      <label class="chip"><select id="type" aria-label="Job type">
+        <option value="">Job type</option><option>Internship</option><option>Full-time</option>
+      </select></label>
+      <label class="chip toggle"><input type="checkbox" id="saved-only"> Saved</label>
+      <button type="button" class="link" id="reset-filters" hidden>Reset</button>
+    </div>
   </form>
 
-  <!-- Opens from the "From" pill -->
+  <div class="page results">
+    <span id="status" role="status">Loading jobs…</span>
+    <button type="button" class="link" id="from" popovertarget="places-menu">From Home (40 km)</button>
+    <span id="sorted" class="meta"></span>
+    <span class="meta concept"><strong>Unofficial student concept.</strong> Jobs, companies, fares and places are made up.</span>
+  </div>
+
+  <!-- Opens from the starting place link -->
   <div id="places-menu" class="card" popover aria-label="Saved places">
     <h2>Measure distance from</h2>
     <p id="no-places" class="muted" hidden>No saved places yet. Add one to see distances, use the radius and estimate commute cost.</p>
     <ul id="places"></ul>
     <div class="actions">
-      <button type="button" class="secondary" id="add-place">+ Add place</button>
-      <button type="button" class="link" id="restore-home">Restore sample Home</button>
+      <button type="button" class="btn" id="add-place">+ Add place</button>
+      <button type="button" class="link" id="restore-home">Restore default Home</button>
     </div>
+    <label class="field">Travel by <select id="mode"></select></label>
   </div>
 
-  <main>
-    <!-- One panel: the job list, or the job being looked at -->
-    <div class="card" id="panel">
-      <section id="list-view" aria-label="Jobs">
-        <p id="status" role="status">Loading jobs…</p>
+  <main class="page">
+    <!-- The job list, or the job being looked at -->
+    <section id="panel" aria-label="Jobs">
+      <div id="list-view">
+        <div id="empty" hidden></div>
         <ul id="jobs"></ul>
-      </section>
-      <section id="details" aria-label="Job details" hidden></section>
-    </div>
+      </div>
+      <div id="job-view" hidden>
+        <div id="job-head"></div>
+        <div id="tabs" role="tablist" aria-label="Job details">
+          <button type="button" role="tab" id="tab-commute" aria-controls="tab-body">Commute</button>
+          <button type="button" role="tab" id="tab-nearby" aria-controls="tab-body">Nearby</button>
+          <button type="button" role="tab" id="tab-about" aria-controls="tab-body">About the job</button>
+        </div>
+        <div id="tab-body" role="tabpanel"></div>
+      </div>
+    </section>
 
-    <div class="card" id="map-panel">
+    <section id="map-panel" aria-label="Map">
       <div id="banner" hidden></div>
-      <div id="map" aria-label="Map of jobs and saved places"></div>
-    </div>
+      <div id="map-box">
+        <div id="map" aria-label="Map of jobs and saved places"></div>
+        <div id="radius-card" class="card">
+          <label for="radius" id="radius-text">Within 40 km of Home</label>
+          <input type="range" id="radius" min="5" max="60" step="5" value="40">
+          <div class="meta">5 km to 60 km</div>
+        </div>
+      </div>
+    </section>
   </main>
   <nav class="view-toggle" aria-label="View">
     <button type="button" data-view="list" aria-pressed="true">List</button>
@@ -89,8 +105,8 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" integrity="sha256-Hk4dIpcqOSb0hZjgyvFOP+cEmDXUKKNE/tT542ZbNQg=" crossorigin=""></script>
-  <script src="./icons.js?v=5"></script>
-  <script src="./routing.js?v=5"></script>
-  <script src="./app.js?v=5"></script>
+  <script src="./icons.js?v=7"></script>
+  <script src="./routing.js?v=7"></script>
+  <script src="./app.js?v=7"></script>
 </body>
 </html>

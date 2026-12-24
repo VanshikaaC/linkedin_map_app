@@ -1,5 +1,5 @@
 {
-  "note": "SAMPLE DATA. Every job, company, facility and fare rate here is made up. Area names are real.",
+  "note": "SAMPLE DATA. Every job, company, facility, fare rate and travel time here is made up. Area names are real.",
   "home": {
     "label": "Sample home, Andheri West",
     "lat": 19.1197,
@@ -11,134 +11,131 @@
       "id": "train",
       "label": "Local train",
       "base": 5,
-      "perKm": 0.6
+      "perKm": 0.6,
+      "baseMinutes": 25,
+      "minutesPerKm": 1.8
     },
     {
       "id": "metro",
       "label": "Metro",
       "base": 10,
-      "perKm": 2.5
+      "perKm": 1.2,
+      "baseMinutes": 18,
+      "minutesPerKm": 2
     },
     {
       "id": "bus",
       "label": "Bus",
-      "base": 6,
-      "perKm": 1.5
+      "base": 5,
+      "perKm": 0.75,
+      "baseMinutes": 12,
+      "minutesPerKm": 5
     },
     {
       "id": "auto",
-      "label": "Auto",
+      "label": "Auto or cab",
       "base": 25,
-      "perKm": 17
+      "perKm": 16,
+      "baseMinutes": 8,
+      "minutesPerKm": 2.6
     },
     {
-      "id": "cab",
-      "label": "Cab",
-      "base": 60,
-      "perKm": 22
+      "id": "own",
+      "label": "Own vehicle",
+      "base": 0,
+      "perKm": 4.9,
+      "baseMinutes": 8,
+      "minutesPerKm": 2.6
     }
   ],
   "jobs": [
     {
       "id": 1,
       "title": "UX Designer",
-      "company": "Example Studio (sample)",
+      "company": "Northwind Studio",
       "area": "Andheri East",
       "workplace": "Hybrid",
       "type": "Full-time",
       "postedDaysAgo": 0,
-      "description": "A made-up full-time listing for a UX Designer. You would work with a small team, plan your own tasks and review progress every week.",
+      "description": "You would work with a small team, plan your own tasks and review progress every week.",
       "lat": 19.1155,
       "lng": 72.8727,
       "facilities": [
         {
           "category": "food",
           "type": "Café",
-          "name": "Sample Chai Corner",
           "lat": 19.11712,
           "lng": 72.87384
         },
         {
           "category": "food",
           "type": "Restaurant",
-          "name": "Demo Thali House",
           "lat": 19.11263,
           "lng": 72.87517
         },
         {
           "category": "transport",
           "type": "Railway station",
-          "name": "Demo Station",
           "lat": 19.11119,
           "lng": 72.86928
         },
         {
           "category": "transport",
           "type": "Auto stand",
-          "name": "Test Auto Stand",
           "lat": 19.11604,
           "lng": 72.87489
         },
         {
           "category": "recreation",
           "type": "Cinema",
-          "name": "Test Talkies",
           "lat": 19.11047,
           "lng": 72.8766
         },
         {
           "category": "recreation",
           "type": "Park",
-          "name": "Sample Garden",
           "lat": 19.11927,
           "lng": 72.86985
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Grocery store",
-          "name": "Sample Grocers",
           "lat": 19.11446,
           "lng": 72.8701
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Pharmacy",
-          "name": "Demo Pharmacy",
           "lat": 19.11153,
           "lng": 72.87448
         },
         {
           "category": "recreation",
           "type": "Sports court",
-          "name": "Test Badminton Court",
           "lat": 19.1212,
           "lng": 72.87454
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Supermarket",
-          "name": "Demo Supermarket",
           "lat": 19.11653,
           "lng": 72.86797
         },
         {
           "category": "transport",
           "type": "Metro station",
-          "name": "Sample Metro",
           "lat": 19.11851,
           "lng": 72.8778
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Clinic",
-          "name": "Sample Clinic",
           "lat": 19.11957,
           "lng": 72.87255
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "ATM",
-          "name": "Test Bank ATM",
           "lat": 19.11231,
           "lng": 72.87192
         }
@@ -147,103 +144,90 @@
     {
       "id": 2,
       "title": "Product Designer",
-      "company": "Demo Labs (sample)",
+      "company": "Bluefern Labs",
       "area": "Powai",
       "workplace": "On-site",
       "type": "Full-time",
       "postedDaysAgo": 2,
-      "description": "A made-up full-time listing for a Product Designer. You would work with a small team, plan your own tasks and review progress every week.",
+      "description": "You would work with a small team, plan your own tasks and review progress every week.",
       "lat": 19.1176,
       "lng": 72.906,
       "facilities": [
         {
           "category": "food",
           "type": "Restaurant",
-          "name": "Demo Thali House",
           "lat": 19.12047,
           "lng": 72.90353
         },
         {
           "category": "food",
           "type": "Snack stall",
-          "name": "Test Vada Pav Stand",
           "lat": 19.11679,
           "lng": 72.908
         },
         {
           "category": "transport",
           "type": "Auto stand",
-          "name": "Test Auto Stand",
           "lat": 19.11706,
           "lng": 72.90381
         },
         {
           "category": "transport",
           "type": "Bus stop",
-          "name": "Sample Bus Stop",
           "lat": 19.11634,
           "lng": 72.90686
         },
         {
           "category": "recreation",
           "type": "Park",
-          "name": "Sample Garden",
           "lat": 19.11383,
           "lng": 72.90885
         },
         {
           "category": "recreation",
           "type": "Gym",
-          "name": "Demo Fitness",
           "lat": 19.11985,
           "lng": 72.90733
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Grocery store",
-          "name": "Sample Grocers",
           "lat": 19.11882,
           "lng": 72.9031
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Pharmacy",
-          "name": "Demo Pharmacy",
           "lat": 19.11336,
           "lng": 72.904
         },
         {
           "category": "recreation",
           "type": "Sports court",
-          "name": "Test Badminton Court",
           "lat": 19.12036,
           "lng": 72.91198
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Supermarket",
-          "name": "Demo Supermarket",
           "lat": 19.11667,
           "lng": 72.91106
         },
         {
           "category": "transport",
           "type": "Metro station",
-          "name": "Sample Metro",
           "lat": 19.11566,
           "lng": 72.90004
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Clinic",
-          "name": "Sample Clinic",
           "lat": 19.12194,
           "lng": 72.90568
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "ATM",
-          "name": "Test Bank ATM",
           "lat": 19.1196,
           "lng": 72.90527
         }
@@ -252,103 +236,90 @@
     {
       "id": 3,
       "title": "Frontend Developer",
-      "company": "Placeholder Co (sample)",
+      "company": "Corallo Tech",
       "area": "Goregaon",
       "workplace": "Hybrid",
       "type": "Full-time",
       "postedDaysAgo": 5,
-      "description": "A made-up full-time listing for a Frontend Developer. You would work with a small team, plan your own tasks and review progress every week.",
+      "description": "You would work with a small team, plan your own tasks and review progress every week.",
       "lat": 19.1663,
       "lng": 72.8526,
       "facilities": [
         {
           "category": "food",
           "type": "Snack stall",
-          "name": "Test Vada Pav Stand",
           "lat": 19.16711,
           "lng": 72.8506
         },
         {
           "category": "food",
           "type": "Café",
-          "name": "Sample Chai Corner",
           "lat": 19.16792,
           "lng": 72.85374
         },
         {
           "category": "transport",
           "type": "Bus stop",
-          "name": "Sample Bus Stop",
           "lat": 19.16756,
           "lng": 72.85174
         },
         {
           "category": "transport",
           "type": "Railway station",
-          "name": "Demo Station",
           "lat": 19.16199,
           "lng": 72.84918
         },
         {
           "category": "recreation",
           "type": "Gym",
-          "name": "Demo Fitness",
           "lat": 19.16405,
           "lng": 72.85127
         },
         {
           "category": "recreation",
           "type": "Cinema",
-          "name": "Test Talkies",
           "lat": 19.16127,
           "lng": 72.8565
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Grocery store",
-          "name": "Sample Grocers",
           "lat": 19.16945,
           "lng": 72.85145
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Pharmacy",
-          "name": "Demo Pharmacy",
           "lat": 19.16468,
           "lng": 72.84762
         },
         {
           "category": "recreation",
           "type": "Sports court",
-          "name": "Test Badminton Court",
           "lat": 19.16393,
           "lng": 72.85914
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Supermarket",
-          "name": "Demo Supermarket",
           "lat": 19.16814,
           "lng": 72.85769
         },
         {
           "category": "transport",
           "type": "Metro station",
-          "name": "Sample Metro",
           "lat": 19.172,
           "lng": 72.85528
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Clinic",
-          "name": "Sample Clinic",
           "lat": 19.16429,
           "lng": 72.85522
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "ATM",
-          "name": "Test Bank ATM",
           "lat": 19.16655,
           "lng": 72.85512
         }
@@ -357,103 +328,90 @@
     {
       "id": 4,
       "title": "Data Analyst",
-      "company": "Sample Metrics (sample)",
+      "company": "Marigold Metrics",
       "area": "Bandra Kurla Complex",
       "workplace": "On-site",
       "type": "Full-time",
       "postedDaysAgo": 1,
-      "description": "A made-up full-time listing for a Data Analyst. You would work with a small team, plan your own tasks and review progress every week.",
+      "description": "You would work with a small team, plan your own tasks and review progress every week.",
       "lat": 19.0662,
       "lng": 72.8693,
       "facilities": [
         {
           "category": "food",
           "type": "Café",
-          "name": "Sample Chai Corner",
           "lat": 19.06458,
           "lng": 72.86816
         },
         {
           "category": "food",
           "type": "Restaurant",
-          "name": "Demo Thali House",
           "lat": 19.06907,
           "lng": 72.86683
         },
         {
           "category": "transport",
           "type": "Railway station",
-          "name": "Demo Station",
           "lat": 19.07051,
           "lng": 72.87272
         },
         {
           "category": "transport",
           "type": "Auto stand",
-          "name": "Test Auto Stand",
           "lat": 19.06566,
           "lng": 72.86711
         },
         {
           "category": "recreation",
           "type": "Cinema",
-          "name": "Test Talkies",
           "lat": 19.07123,
           "lng": 72.8654
         },
         {
           "category": "recreation",
           "type": "Park",
-          "name": "Sample Garden",
           "lat": 19.06243,
           "lng": 72.87215
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Grocery store",
-          "name": "Sample Grocers",
           "lat": 19.06944,
           "lng": 72.87112
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Pharmacy",
-          "name": "Demo Pharmacy",
           "lat": 19.06869,
           "lng": 72.86434
         },
         {
           "category": "recreation",
           "type": "Sports court",
-          "name": "Test Badminton Court",
           "lat": 19.06175,
           "lng": 72.8712
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Supermarket",
-          "name": "Demo Supermarket",
           "lat": 19.06696,
           "lng": 72.87498
         },
         {
           "category": "transport",
           "type": "Metro station",
-          "name": "Sample Metro",
           "lat": 19.06308,
           "lng": 72.86507
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Clinic",
-          "name": "Sample Clinic",
           "lat": 19.0649,
           "lng": 72.8727
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "ATM",
-          "name": "Test Bank ATM",
           "lat": 19.06724,
           "lng": 72.8719
         }
@@ -462,103 +420,90 @@
     {
       "id": 5,
       "title": "UI Designer",
-      "company": "Mock Media (sample)",
+      "company": "Tidepool Media",
       "area": "Lower Parel",
       "workplace": "Hybrid",
       "type": "Full-time",
       "postedDaysAgo": 9,
-      "description": "A made-up full-time listing for a UI Designer. You would work with a small team, plan your own tasks and review progress every week.",
+      "description": "You would work with a small team, plan your own tasks and review progress every week.",
       "lat": 18.9953,
       "lng": 72.8302,
       "facilities": [
         {
           "category": "food",
           "type": "Restaurant",
-          "name": "Demo Thali House",
           "lat": 18.99243,
           "lng": 72.83267
         },
         {
           "category": "food",
           "type": "Snack stall",
-          "name": "Test Vada Pav Stand",
           "lat": 18.99611,
           "lng": 72.8282
         },
         {
           "category": "transport",
           "type": "Auto stand",
-          "name": "Test Auto Stand",
           "lat": 18.99584,
           "lng": 72.83239
         },
         {
           "category": "transport",
           "type": "Bus stop",
-          "name": "Sample Bus Stop",
           "lat": 18.99656,
           "lng": 72.82934
         },
         {
           "category": "recreation",
           "type": "Park",
-          "name": "Sample Garden",
           "lat": 18.99907,
           "lng": 72.82735
         },
         {
           "category": "recreation",
           "type": "Gym",
-          "name": "Demo Fitness",
           "lat": 18.99305,
           "lng": 72.82887
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Grocery store",
-          "name": "Sample Grocers",
           "lat": 18.99633,
           "lng": 72.83428
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Pharmacy",
-          "name": "Demo Pharmacy",
           "lat": 19.00075,
           "lng": 72.82866
         },
         {
           "category": "recreation",
           "type": "Sports court",
-          "name": "Test Badminton Court",
           "lat": 18.99065,
           "lng": 72.82791
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Supermarket",
-          "name": "Demo Supermarket",
           "lat": 18.99431,
           "lng": 72.82426
         },
         {
           "category": "transport",
           "type": "Metro station",
-          "name": "Sample Metro",
           "lat": 18.99969,
           "lng": 72.83345
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Clinic",
-          "name": "Sample Clinic",
           "lat": 18.99903,
           "lng": 72.83055
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "ATM",
-          "name": "Test Bank ATM",
           "lat": 18.99771,
           "lng": 72.83199
         }
@@ -567,103 +512,90 @@
     {
       "id": 6,
       "title": "Content Designer",
-      "company": "Test Press (sample)",
+      "company": "Paperkite Press",
       "area": "Fort",
       "workplace": "On-site",
       "type": "Full-time",
       "postedDaysAgo": 14,
-      "description": "A made-up full-time listing for a Content Designer. You would work with a small team, plan your own tasks and review progress every week.",
+      "description": "You would work with a small team, plan your own tasks and review progress every week.",
       "lat": 18.9345,
       "lng": 72.8352,
       "facilities": [
         {
           "category": "food",
           "type": "Snack stall",
-          "name": "Test Vada Pav Stand",
           "lat": 18.93369,
           "lng": 72.83719
         },
         {
           "category": "food",
           "type": "Café",
-          "name": "Sample Chai Corner",
           "lat": 18.93288,
           "lng": 72.83406
         },
         {
           "category": "transport",
           "type": "Bus stop",
-          "name": "Sample Bus Stop",
           "lat": 18.93324,
           "lng": 72.83605
         },
         {
           "category": "transport",
           "type": "Railway station",
-          "name": "Demo Station",
           "lat": 18.93881,
           "lng": 72.83862
         },
         {
           "category": "recreation",
           "type": "Gym",
-          "name": "Demo Fitness",
           "lat": 18.93675,
           "lng": 72.83653
         },
         {
           "category": "recreation",
           "type": "Cinema",
-          "name": "Test Talkies",
           "lat": 18.93953,
           "lng": 72.83131
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Grocery store",
-          "name": "Sample Grocers",
           "lat": 18.93221,
           "lng": 72.83908
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Pharmacy",
-          "name": "Demo Pharmacy",
           "lat": 18.93774,
           "lng": 72.83734
         },
         {
           "category": "recreation",
           "type": "Sports court",
-          "name": "Test Badminton Court",
           "lat": 18.93281,
           "lng": 72.82971
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Supermarket",
-          "name": "Demo Supermarket",
           "lat": 18.9359,
           "lng": 72.83063
         },
         {
           "category": "transport",
           "type": "Metro station",
-          "name": "Sample Metro",
           "lat": 18.92888,
           "lng": 72.83489
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Clinic",
-          "name": "Sample Clinic",
           "lat": 18.93844,
           "lng": 72.83432
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "ATM",
-          "name": "Test Bank ATM",
           "lat": 18.93383,
           "lng": 72.83187
         }
@@ -672,103 +604,90 @@
     {
       "id": 7,
       "title": "UX Researcher",
-      "company": "Fiction Works (sample)",
+      "company": "Banyan Works",
       "area": "Thane West",
       "workplace": "Hybrid",
       "type": "Full-time",
       "postedDaysAgo": 3,
-      "description": "A made-up full-time listing for a UX Researcher. You would work with a small team, plan your own tasks and review progress every week.",
+      "description": "You would work with a small team, plan your own tasks and review progress every week.",
       "lat": 19.2183,
       "lng": 72.9781,
       "facilities": [
         {
           "category": "food",
           "type": "Café",
-          "name": "Sample Chai Corner",
           "lat": 19.21992,
           "lng": 72.97924
         },
         {
           "category": "food",
           "type": "Restaurant",
-          "name": "Demo Thali House",
           "lat": 19.21543,
           "lng": 72.98057
         },
         {
           "category": "transport",
           "type": "Railway station",
-          "name": "Demo Station",
           "lat": 19.21399,
           "lng": 72.97468
         },
         {
           "category": "transport",
           "type": "Auto stand",
-          "name": "Test Auto Stand",
           "lat": 19.21884,
           "lng": 72.98029
         },
         {
           "category": "recreation",
           "type": "Cinema",
-          "name": "Test Talkies",
           "lat": 19.21327,
           "lng": 72.982
         },
         {
           "category": "recreation",
           "type": "Park",
-          "name": "Sample Garden",
           "lat": 19.22207,
           "lng": 72.97525
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Grocery store",
-          "name": "Sample Grocers",
           "lat": 19.21584,
           "lng": 72.97861
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Pharmacy",
-          "name": "Demo Pharmacy",
           "lat": 19.21909,
           "lng": 72.98241
         },
         {
           "category": "recreation",
           "type": "Sports court",
-          "name": "Test Badminton Court",
           "lat": 19.22111,
           "lng": 72.97273
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Supermarket",
-          "name": "Demo Supermarket",
           "lat": 19.21713,
           "lng": 72.97314
         },
         {
           "category": "transport",
           "type": "Metro station",
-          "name": "Sample Metro",
           "lat": 19.22398,
           "lng": 72.97983
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Clinic",
-          "name": "Sample Clinic",
           "lat": 19.22129,
           "lng": 72.98138
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "ATM",
-          "name": "Test Bank ATM",
           "lat": 19.21979,
           "lng": 72.97658
         }
@@ -777,103 +696,90 @@
     {
       "id": 8,
       "title": "Interaction Designer",
-      "company": "Dummy Digital (sample)",
+      "company": "Indigo Lantern Digital",
       "area": "Vashi",
       "workplace": "On-site",
       "type": "Full-time",
       "postedDaysAgo": 20,
-      "description": "A made-up full-time listing for a Interaction Designer. You would work with a small team, plan your own tasks and review progress every week.",
+      "description": "You would work with a small team, plan your own tasks and review progress every week.",
       "lat": 19.0771,
       "lng": 72.9987,
       "facilities": [
         {
           "category": "food",
           "type": "Restaurant",
-          "name": "Demo Thali House",
           "lat": 19.07997,
           "lng": 72.99623
         },
         {
           "category": "food",
           "type": "Snack stall",
-          "name": "Test Vada Pav Stand",
           "lat": 19.07629,
           "lng": 73.0007
         },
         {
           "category": "transport",
           "type": "Auto stand",
-          "name": "Test Auto Stand",
           "lat": 19.07656,
           "lng": 72.99651
         },
         {
           "category": "transport",
           "type": "Bus stop",
-          "name": "Sample Bus Stop",
           "lat": 19.07584,
           "lng": 72.99956
         },
         {
           "category": "recreation",
           "type": "Park",
-          "name": "Sample Garden",
           "lat": 19.07333,
           "lng": 73.00155
         },
         {
           "category": "recreation",
           "type": "Gym",
-          "name": "Demo Fitness",
           "lat": 19.07935,
           "lng": 73.00003
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Grocery store",
-          "name": "Sample Grocers",
           "lat": 19.0748,
           "lng": 72.99693
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Pharmacy",
-          "name": "Demo Pharmacy",
           "lat": 19.07447,
           "lng": 73.00254
         },
         {
           "category": "recreation",
           "type": "Sports court",
-          "name": "Test Badminton Court",
           "lat": 19.08304,
           "lng": 72.99713
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Supermarket",
-          "name": "Demo Supermarket",
           "lat": 19.07851,
           "lng": 73.00389
         },
         {
           "category": "transport",
           "type": "Metro station",
-          "name": "Sample Metro",
           "lat": 19.07699,
           "lng": 72.99215
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Clinic",
-          "name": "Sample Clinic",
           "lat": 19.07797,
           "lng": 73.0019
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "ATM",
-          "name": "Test Bank ATM",
           "lat": 19.07935,
           "lng": 72.99802
         }
@@ -882,103 +788,90 @@
     {
       "id": 9,
       "title": "Visual Designer",
-      "company": "Specimen Creative (sample)",
+      "company": "Saffron Grid Creative",
       "area": "Belapur",
       "workplace": "On-site",
       "type": "Full-time",
       "postedDaysAgo": 27,
-      "description": "A made-up full-time listing for a Visual Designer. You would work with a small team, plan your own tasks and review progress every week.",
+      "description": "You would work with a small team, plan your own tasks and review progress every week.",
       "lat": 19.018,
       "lng": 73.039,
       "facilities": [
         {
           "category": "food",
           "type": "Snack stall",
-          "name": "Test Vada Pav Stand",
           "lat": 19.01881,
           "lng": 73.037
         },
         {
           "category": "food",
           "type": "Café",
-          "name": "Sample Chai Corner",
           "lat": 19.01962,
           "lng": 73.04014
         },
         {
           "category": "transport",
           "type": "Bus stop",
-          "name": "Sample Bus Stop",
           "lat": 19.01926,
           "lng": 73.03814
         },
         {
           "category": "transport",
           "type": "Railway station",
-          "name": "Demo Station",
           "lat": 19.01369,
           "lng": 73.03558
         },
         {
           "category": "recreation",
           "type": "Gym",
-          "name": "Demo Fitness",
           "lat": 19.01575,
           "lng": 73.03767
         },
         {
           "category": "recreation",
           "type": "Cinema",
-          "name": "Test Talkies",
           "lat": 19.01297,
           "lng": 73.0429
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Grocery store",
-          "name": "Sample Grocers",
           "lat": 19.01761,
           "lng": 73.03567
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Pharmacy",
-          "name": "Demo Pharmacy",
           "lat": 19.01322,
           "lng": 73.03962
         },
         {
           "category": "recreation",
           "type": "Sports court",
-          "name": "Test Badminton Court",
           "lat": 19.02342,
           "lng": 73.04272
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Supermarket",
-          "name": "Demo Supermarket",
           "lat": 19.01828,
           "lng": 73.04468
         },
         {
           "category": "transport",
           "type": "Metro station",
-          "name": "Sample Metro",
           "lat": 19.02302,
           "lng": 73.03872
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Clinic",
-          "name": "Sample Clinic",
           "lat": 19.01571,
           "lng": 73.04169
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "ATM",
-          "name": "Test Bank ATM",
           "lat": 19.01814,
           "lng": 73.04177
         }
@@ -987,103 +880,90 @@
     {
       "id": 10,
       "title": "Design Intern",
-      "company": "Trial Foundry (sample)",
+      "company": "Kitebird Foundry",
       "area": "Kalyan",
       "workplace": "On-site",
       "type": "Internship",
       "postedDaysAgo": 6,
-      "description": "A made-up internship listing for design intern work. You would support a small team, learn the basics and present what you made at the end.",
+      "description": "You would support a small team, learn the basics and present what you made at the end.",
       "lat": 19.2403,
       "lng": 73.1305,
       "facilities": [
         {
           "category": "food",
           "type": "Café",
-          "name": "Sample Chai Corner",
           "lat": 19.23868,
           "lng": 73.12936
         },
         {
           "category": "food",
           "type": "Restaurant",
-          "name": "Demo Thali House",
           "lat": 19.24317,
           "lng": 73.12803
         },
         {
           "category": "transport",
           "type": "Railway station",
-          "name": "Demo Station",
           "lat": 19.24461,
           "lng": 73.13393
         },
         {
           "category": "transport",
           "type": "Auto stand",
-          "name": "Test Auto Stand",
           "lat": 19.23976,
           "lng": 73.12831
         },
         {
           "category": "recreation",
           "type": "Cinema",
-          "name": "Test Talkies",
           "lat": 19.24533,
           "lng": 73.1266
         },
         {
           "category": "recreation",
           "type": "Park",
-          "name": "Sample Garden",
           "lat": 19.23653,
           "lng": 73.13335
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Grocery store",
-          "name": "Sample Grocers",
           "lat": 19.24255,
           "lng": 73.12766
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Pharmacy",
-          "name": "Demo Pharmacy",
           "lat": 19.23636,
           "lng": 73.127
         },
         {
           "category": "recreation",
           "type": "Sports court",
-          "name": "Test Badminton Court",
           "lat": 19.24148,
           "lng": 73.13758
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Supermarket",
-          "name": "Demo Supermarket",
           "lat": 19.23981,
           "lng": 73.12453
         },
         {
           "category": "transport",
           "type": "Metro station",
-          "name": "Sample Metro",
           "lat": 19.24559,
           "lng": 73.13001
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Clinic",
-          "name": "Sample Clinic",
           "lat": 19.23966,
           "lng": 73.13436
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "ATM",
-          "name": "Test Bank ATM",
           "lat": 19.24196,
           "lng": 73.13302
         }
@@ -1092,103 +972,90 @@
     {
       "id": 11,
       "title": "Product Manager",
-      "company": "Imaginary Apps (sample)",
+      "company": "Mangrove Apps",
       "area": "Virar",
       "workplace": "Hybrid",
       "type": "Full-time",
       "postedDaysAgo": 40,
-      "description": "A made-up full-time listing for a Product Manager. You would work with a small team, plan your own tasks and review progress every week.",
+      "description": "You would work with a small team, plan your own tasks and review progress every week.",
       "lat": 19.4559,
       "lng": 72.8114,
       "facilities": [
         {
           "category": "food",
           "type": "Restaurant",
-          "name": "Demo Thali House",
           "lat": 19.45303,
           "lng": 72.81388
         },
         {
           "category": "food",
           "type": "Snack stall",
-          "name": "Test Vada Pav Stand",
           "lat": 19.45671,
           "lng": 72.8094
         },
         {
           "category": "transport",
           "type": "Auto stand",
-          "name": "Test Auto Stand",
           "lat": 19.45644,
           "lng": 72.81359
         },
         {
           "category": "transport",
           "type": "Bus stop",
-          "name": "Sample Bus Stop",
           "lat": 19.45716,
           "lng": 72.81054
         },
         {
           "category": "recreation",
           "type": "Park",
-          "name": "Sample Garden",
           "lat": 19.45967,
           "lng": 72.80854
         },
         {
           "category": "recreation",
           "type": "Gym",
-          "name": "Demo Fitness",
           "lat": 19.45365,
           "lng": 72.81007
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Grocery store",
-          "name": "Sample Grocers",
           "lat": 19.45973,
           "lng": 72.81119
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Pharmacy",
-          "name": "Demo Pharmacy",
           "lat": 19.45561,
           "lng": 72.8056
         },
         {
           "category": "recreation",
           "type": "Sports court",
-          "name": "Test Badminton Court",
           "lat": 19.45291,
           "lng": 72.81561
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Supermarket",
-          "name": "Demo Supermarket",
           "lat": 19.45945,
           "lng": 72.81434
         },
         {
           "category": "transport",
           "type": "Metro station",
-          "name": "Sample Metro",
           "lat": 19.45658,
           "lng": 72.81728
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Clinic",
-          "name": "Sample Clinic",
           "lat": 19.45195,
           "lng": 72.81191
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "ATM",
-          "name": "Test Bank ATM",
           "lat": 19.45471,
           "lng": 72.80827
         }
@@ -1197,103 +1064,90 @@
     {
       "id": 12,
       "title": "Service Designer",
-      "company": "Pretend Partners (sample)",
+      "company": "Copperleaf Partners",
       "area": "Karjat",
       "workplace": "On-site",
       "type": "Full-time",
       "postedDaysAgo": 33,
-      "description": "A made-up full-time listing for a Service Designer. You would work with a small team, plan your own tasks and review progress every week.",
+      "description": "You would work with a small team, plan your own tasks and review progress every week.",
       "lat": 18.9107,
       "lng": 73.3233,
       "facilities": [
         {
           "category": "food",
           "type": "Snack stall",
-          "name": "Test Vada Pav Stand",
           "lat": 18.90989,
           "lng": 73.32529
         },
         {
           "category": "food",
           "type": "Café",
-          "name": "Sample Chai Corner",
           "lat": 18.90908,
           "lng": 73.32216
         },
         {
           "category": "transport",
           "type": "Bus stop",
-          "name": "Sample Bus Stop",
           "lat": 18.90944,
           "lng": 73.32415
         },
         {
           "category": "transport",
           "type": "Railway station",
-          "name": "Demo Station",
           "lat": 18.91501,
           "lng": 73.32672
         },
         {
           "category": "recreation",
           "type": "Gym",
-          "name": "Demo Fitness",
           "lat": 18.91295,
           "lng": 73.32463
         },
         {
           "category": "recreation",
           "type": "Cinema",
-          "name": "Test Talkies",
           "lat": 18.91573,
           "lng": 73.31941
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Grocery store",
-          "name": "Sample Grocers",
           "lat": 18.9137,
           "lng": 73.32636
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Pharmacy",
-          "name": "Demo Pharmacy",
           "lat": 18.91324,
           "lng": 73.32052
         },
         {
           "category": "recreation",
           "type": "Sports court",
-          "name": "Test Badminton Court",
           "lat": 18.90543,
           "lng": 73.32389
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Supermarket",
-          "name": "Demo Supermarket",
           "lat": 18.90995,
           "lng": 73.31831
         },
         {
           "category": "transport",
           "type": "Metro station",
-          "name": "Sample Metro",
           "lat": 18.91009,
           "lng": 73.32947
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Clinic",
-          "name": "Sample Clinic",
           "lat": 18.90739,
           "lng": 73.32613
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "ATM",
-          "name": "Test Bank ATM",
           "lat": 18.91091,
           "lng": 73.32118
         }
@@ -1302,103 +1156,90 @@
     {
       "id": 13,
       "title": "UX Design Intern",
-      "company": "Sandbox Studio (sample)",
+      "company": "Driftwood Studio",
       "area": "Andheri West",
       "workplace": "Hybrid",
       "type": "Internship",
       "postedDaysAgo": 1,
-      "description": "A made-up internship listing for ux design intern work. You would support a small team, learn the basics and present what you made at the end.",
+      "description": "You would support a small team, learn the basics and present what you made at the end.",
       "lat": 19.1364,
       "lng": 72.8296,
       "facilities": [
         {
           "category": "food",
           "type": "Café",
-          "name": "Sample Chai Corner",
           "lat": 19.13802,
           "lng": 72.83074
         },
         {
           "category": "food",
           "type": "Restaurant",
-          "name": "Demo Thali House",
           "lat": 19.13353,
           "lng": 72.83207
         },
         {
           "category": "transport",
           "type": "Railway station",
-          "name": "Demo Station",
           "lat": 19.13209,
           "lng": 72.82618
         },
         {
           "category": "transport",
           "type": "Auto stand",
-          "name": "Test Auto Stand",
           "lat": 19.13694,
           "lng": 72.83179
         },
         {
           "category": "recreation",
           "type": "Cinema",
-          "name": "Test Talkies",
           "lat": 19.13137,
           "lng": 72.8335
         },
         {
           "category": "recreation",
           "type": "Park",
-          "name": "Sample Garden",
           "lat": 19.14017,
           "lng": 72.82675
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Grocery store",
-          "name": "Sample Grocers",
           "lat": 19.13636,
           "lng": 72.83208
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Pharmacy",
-          "name": "Demo Pharmacy",
           "lat": 19.14039,
           "lng": 72.82967
         },
         {
           "category": "recreation",
           "type": "Sports court",
-          "name": "Test Badminton Court",
           "lat": 19.13215,
           "lng": 72.82569
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Supermarket",
-          "name": "Demo Supermarket",
           "lat": 19.13675,
           "lng": 72.82426
         },
         {
           "category": "transport",
           "type": "Metro station",
-          "name": "Sample Metro",
           "lat": 19.14043,
           "lng": 72.83451
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Clinic",
-          "name": "Sample Clinic",
           "lat": 19.13504,
           "lng": 72.82665
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "ATM",
-          "name": "Test Bank ATM",
           "lat": 19.13814,
           "lng": 72.828
         }
@@ -1407,103 +1248,90 @@
     {
       "id": 14,
       "title": "UI Developer",
-      "company": "Lorem Labs (sample)",
+      "company": "Quillstone Labs",
       "area": "Malad",
       "workplace": "On-site",
       "type": "Full-time",
       "postedDaysAgo": 4,
-      "description": "A made-up full-time listing for a UI Developer. You would work with a small team, plan your own tasks and review progress every week.",
+      "description": "You would work with a small team, plan your own tasks and review progress every week.",
       "lat": 19.1864,
       "lng": 72.8484,
       "facilities": [
         {
           "category": "food",
           "type": "Restaurant",
-          "name": "Demo Thali House",
           "lat": 19.18927,
           "lng": 72.84593
         },
         {
           "category": "food",
           "type": "Snack stall",
-          "name": "Test Vada Pav Stand",
           "lat": 19.18559,
           "lng": 72.8504
         },
         {
           "category": "transport",
           "type": "Auto stand",
-          "name": "Test Auto Stand",
           "lat": 19.18586,
           "lng": 72.84621
         },
         {
           "category": "transport",
           "type": "Bus stop",
-          "name": "Sample Bus Stop",
           "lat": 19.18514,
           "lng": 72.84926
         },
         {
           "category": "recreation",
           "type": "Park",
-          "name": "Sample Garden",
           "lat": 19.18263,
           "lng": 72.85125
         },
         {
           "category": "recreation",
           "type": "Gym",
-          "name": "Demo Fitness",
           "lat": 19.18865,
           "lng": 72.84973
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Grocery store",
-          "name": "Sample Grocers",
           "lat": 19.18441,
           "lng": 72.8503
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Pharmacy",
-          "name": "Demo Pharmacy",
           "lat": 19.18929,
           "lng": 72.8518
         },
         {
           "category": "recreation",
           "type": "Sports court",
-          "name": "Test Badminton Court",
           "lat": 19.18619,
           "lng": 72.84209
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Supermarket",
-          "name": "Demo Supermarket",
           "lat": 19.1813,
           "lng": 72.84675
         },
         {
           "category": "transport",
           "type": "Metro station",
-          "name": "Sample Metro",
           "lat": 19.18618,
           "lng": 72.8552
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Clinic",
-          "name": "Sample Clinic",
           "lat": 19.18354,
           "lng": 72.8465
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "ATM",
-          "name": "Test Bank ATM",
           "lat": 19.18891,
           "lng": 72.84779
         }
@@ -1512,103 +1340,90 @@
     {
       "id": 15,
       "title": "Motion Designer",
-      "company": "Mockup House (sample)",
+      "company": "Monsoon Frame House",
       "area": "Juhu",
       "workplace": "On-site",
       "type": "Full-time",
       "postedDaysAgo": 0,
-      "description": "A made-up full-time listing for a Motion Designer. You would work with a small team, plan your own tasks and review progress every week.",
+      "description": "You would work with a small team, plan your own tasks and review progress every week.",
       "lat": 19.1075,
       "lng": 72.8263,
       "facilities": [
         {
           "category": "food",
           "type": "Snack stall",
-          "name": "Test Vada Pav Stand",
           "lat": 19.10831,
           "lng": 72.8243
         },
         {
           "category": "food",
           "type": "Café",
-          "name": "Sample Chai Corner",
           "lat": 19.10912,
           "lng": 72.82744
         },
         {
           "category": "transport",
           "type": "Bus stop",
-          "name": "Sample Bus Stop",
           "lat": 19.10876,
           "lng": 72.82544
         },
         {
           "category": "transport",
           "type": "Railway station",
-          "name": "Demo Station",
           "lat": 19.10319,
           "lng": 72.82288
         },
         {
           "category": "recreation",
           "type": "Gym",
-          "name": "Demo Fitness",
           "lat": 19.10525,
           "lng": 72.82497
         },
         {
           "category": "recreation",
           "type": "Cinema",
-          "name": "Test Talkies",
           "lat": 19.10247,
           "lng": 72.8302
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Grocery store",
-          "name": "Sample Grocers",
           "lat": 19.1045,
           "lng": 72.82602
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Pharmacy",
-          "name": "Demo Pharmacy",
           "lat": 19.10709,
           "lng": 72.83121
         },
         {
           "category": "recreation",
           "type": "Sports court",
-          "name": "Test Badminton Court",
           "lat": 19.11195,
           "lng": 72.82159
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Supermarket",
-          "name": "Demo Supermarket",
           "lat": 19.11311,
           "lng": 72.8263
         },
         {
           "category": "transport",
           "type": "Metro station",
-          "name": "Sample Metro",
           "lat": 19.10614,
           "lng": 72.82092
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Clinic",
-          "name": "Sample Clinic",
           "lat": 19.10491,
           "lng": 72.82904
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "ATM",
-          "name": "Test Bank ATM",
           "lat": 19.10824,
           "lng": 72.82922
         }
@@ -1617,103 +1432,90 @@
     {
       "id": 16,
       "title": "Marketing Intern",
-      "company": "Example Collective (sample)",
+      "company": "Palmgrove Collective",
       "area": "Santacruz",
       "workplace": "On-site",
       "type": "Internship",
       "postedDaysAgo": 11,
-      "description": "A made-up internship listing for marketing intern work. You would support a small team, learn the basics and present what you made at the end.",
+      "description": "You would support a small team, learn the basics and present what you made at the end.",
       "lat": 19.0815,
       "lng": 72.8416,
       "facilities": [
         {
           "category": "food",
           "type": "Café",
-          "name": "Sample Chai Corner",
           "lat": 19.07988,
           "lng": 72.84046
         },
         {
           "category": "food",
           "type": "Restaurant",
-          "name": "Demo Thali House",
           "lat": 19.08437,
           "lng": 72.83913
         },
         {
           "category": "transport",
           "type": "Railway station",
-          "name": "Demo Station",
           "lat": 19.08581,
           "lng": 72.84502
         },
         {
           "category": "transport",
           "type": "Auto stand",
-          "name": "Test Auto Stand",
           "lat": 19.08096,
           "lng": 72.83941
         },
         {
           "category": "recreation",
           "type": "Cinema",
-          "name": "Test Talkies",
           "lat": 19.08653,
           "lng": 72.8377
         },
         {
           "category": "recreation",
           "type": "Park",
-          "name": "Sample Garden",
           "lat": 19.07773,
           "lng": 72.84445
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Grocery store",
-          "name": "Sample Grocers",
           "lat": 19.07944,
           "lng": 72.83881
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Pharmacy",
-          "name": "Demo Pharmacy",
           "lat": 19.07757,
           "lng": 72.84485
         },
         {
           "category": "recreation",
           "type": "Sports court",
-          "name": "Test Badminton Court",
           "lat": 19.08813,
           "lng": 72.84184
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Supermarket",
-          "name": "Demo Supermarket",
           "lat": 19.08166,
           "lng": 72.84631
         },
         {
           "category": "transport",
           "type": "Metro station",
-          "name": "Sample Metro",
           "lat": 19.0761,
           "lng": 72.84028
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Clinic",
-          "name": "Sample Clinic",
           "lat": 19.08543,
           "lng": 72.84145
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "ATM",
-          "name": "Test Bank ATM",
           "lat": 19.08316,
           "lng": 72.84441
         }
@@ -1722,103 +1524,90 @@
     {
       "id": 17,
       "title": "Business Analyst",
-      "company": "Dummy Ledger (sample)",
+      "company": "Ledgerleaf",
       "area": "Kurla",
       "workplace": "Hybrid",
       "type": "Full-time",
       "postedDaysAgo": 8,
-      "description": "A made-up full-time listing for a Business Analyst. You would work with a small team, plan your own tasks and review progress every week.",
+      "description": "You would work with a small team, plan your own tasks and review progress every week.",
       "lat": 19.0726,
       "lng": 72.8845,
       "facilities": [
         {
           "category": "food",
           "type": "Restaurant",
-          "name": "Demo Thali House",
           "lat": 19.06973,
           "lng": 72.88697
         },
         {
           "category": "food",
           "type": "Snack stall",
-          "name": "Test Vada Pav Stand",
           "lat": 19.07341,
           "lng": 72.8825
         },
         {
           "category": "transport",
           "type": "Auto stand",
-          "name": "Test Auto Stand",
           "lat": 19.07314,
           "lng": 72.88669
         },
         {
           "category": "transport",
           "type": "Bus stop",
-          "name": "Sample Bus Stop",
           "lat": 19.07386,
           "lng": 72.88364
         },
         {
           "category": "recreation",
           "type": "Park",
-          "name": "Sample Garden",
           "lat": 19.07637,
           "lng": 72.88165
         },
         {
           "category": "recreation",
           "type": "Gym",
-          "name": "Demo Fitness",
           "lat": 19.07035,
           "lng": 72.88317
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Grocery store",
-          "name": "Sample Grocers",
           "lat": 19.07317,
           "lng": 72.88066
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Pharmacy",
-          "name": "Demo Pharmacy",
           "lat": 19.06735,
           "lng": 72.88362
         },
         {
           "category": "recreation",
           "type": "Sports court",
-          "name": "Test Badminton Court",
           "lat": 19.07575,
           "lng": 72.88834
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Supermarket",
-          "name": "Demo Supermarket",
           "lat": 19.07725,
           "lng": 72.88546
         },
         {
           "category": "transport",
           "type": "Metro station",
-          "name": "Sample Metro",
           "lat": 19.07149,
           "lng": 72.89055
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Clinic",
-          "name": "Sample Clinic",
           "lat": 19.07024,
           "lng": 72.8808
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "ATM",
-          "name": "Test Bank ATM",
           "lat": 19.07073,
           "lng": 72.88518
         }
@@ -1827,103 +1616,90 @@
     {
       "id": 18,
       "title": "Design Researcher",
-      "company": "Test Lab (sample)",
+      "company": "Hornbill Lab",
       "area": "Dadar",
       "workplace": "Hybrid",
       "type": "Full-time",
       "postedDaysAgo": 2,
-      "description": "A made-up full-time listing for a Design Researcher. You would work with a small team, plan your own tasks and review progress every week.",
+      "description": "You would work with a small team, plan your own tasks and review progress every week.",
       "lat": 19.0178,
       "lng": 72.8478,
       "facilities": [
         {
           "category": "food",
           "type": "Snack stall",
-          "name": "Test Vada Pav Stand",
           "lat": 19.01699,
           "lng": 72.84979
         },
         {
           "category": "food",
           "type": "Café",
-          "name": "Sample Chai Corner",
           "lat": 19.01618,
           "lng": 72.84666
         },
         {
           "category": "transport",
           "type": "Bus stop",
-          "name": "Sample Bus Stop",
           "lat": 19.01654,
           "lng": 72.84865
         },
         {
           "category": "transport",
           "type": "Railway station",
-          "name": "Demo Station",
           "lat": 19.02211,
           "lng": 72.85122
         },
         {
           "category": "recreation",
           "type": "Gym",
-          "name": "Demo Fitness",
           "lat": 19.02005,
           "lng": 72.84913
         },
         {
           "category": "recreation",
           "type": "Cinema",
-          "name": "Test Talkies",
           "lat": 19.02283,
           "lng": 72.84391
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Grocery store",
-          "name": "Sample Grocers",
           "lat": 19.02112,
           "lng": 72.84543
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Pharmacy",
-          "name": "Demo Pharmacy",
           "lat": 19.01464,
           "lng": 72.84285
         },
         {
           "category": "recreation",
           "type": "Sports court",
-          "name": "Test Badminton Court",
           "lat": 19.01726,
           "lng": 72.85321
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Supermarket",
-          "name": "Demo Supermarket",
           "lat": 19.01281,
           "lng": 72.84835
         },
         {
           "category": "transport",
           "type": "Metro station",
-          "name": "Sample Metro",
           "lat": 19.01875,
           "lng": 72.84143
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Clinic",
-          "name": "Sample Clinic",
           "lat": 19.01828,
           "lng": 72.84461
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "ATM",
-          "name": "Test Bank ATM",
           "lat": 19.01991,
           "lng": 72.84695
         }
@@ -1932,103 +1708,90 @@
     {
       "id": 19,
       "title": "Graphic Design Intern",
-      "company": "Specimen Print (sample)",
+      "company": "Inkreed Print",
       "area": "Worli",
       "workplace": "On-site",
       "type": "Internship",
       "postedDaysAgo": 16,
-      "description": "A made-up internship listing for graphic design intern work. You would support a small team, learn the basics and present what you made at the end.",
+      "description": "You would support a small team, learn the basics and present what you made at the end.",
       "lat": 18.9986,
       "lng": 72.8174,
       "facilities": [
         {
           "category": "food",
           "type": "Café",
-          "name": "Sample Chai Corner",
           "lat": 19.00022,
           "lng": 72.81854
         },
         {
           "category": "food",
           "type": "Restaurant",
-          "name": "Demo Thali House",
           "lat": 18.99573,
           "lng": 72.81987
         },
         {
           "category": "transport",
           "type": "Railway station",
-          "name": "Demo Station",
           "lat": 18.99429,
           "lng": 72.81398
         },
         {
           "category": "transport",
           "type": "Auto stand",
-          "name": "Test Auto Stand",
           "lat": 18.99914,
           "lng": 72.81959
         },
         {
           "category": "recreation",
           "type": "Cinema",
-          "name": "Test Talkies",
           "lat": 18.99357,
           "lng": 72.8213
         },
         {
           "category": "recreation",
           "type": "Park",
-          "name": "Sample Garden",
           "lat": 19.00237,
           "lng": 72.81455
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Grocery store",
-          "name": "Sample Grocers",
           "lat": 19.00283,
           "lng": 72.81843
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Pharmacy",
-          "name": "Demo Pharmacy",
           "lat": 18.99946,
           "lng": 72.81346
         },
         {
           "category": "recreation",
           "type": "Sports court",
-          "name": "Test Badminton Court",
           "lat": 18.99423,
           "lng": 72.82088
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Supermarket",
-          "name": "Demo Supermarket",
           "lat": 18.99796,
           "lng": 72.82295
         },
         {
           "category": "transport",
           "type": "Metro station",
-          "name": "Sample Metro",
           "lat": 19.00253,
           "lng": 72.82272
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Clinic",
-          "name": "Sample Clinic",
           "lat": 18.99529,
           "lng": 72.81697
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "ATM",
-          "name": "Test Bank ATM",
           "lat": 18.99704,
           "lng": 72.81529
         }
@@ -2037,103 +1800,90 @@
     {
       "id": 20,
       "title": "Backend Developer",
-      "company": "Placeholder Systems (sample)",
+      "company": "Stackmoor Systems",
       "area": "Chembur",
       "workplace": "On-site",
       "type": "Full-time",
       "postedDaysAgo": 23,
-      "description": "A made-up full-time listing for a Backend Developer. You would work with a small team, plan your own tasks and review progress every week.",
+      "description": "You would work with a small team, plan your own tasks and review progress every week.",
       "lat": 19.0522,
       "lng": 72.9005,
       "facilities": [
         {
           "category": "food",
           "type": "Restaurant",
-          "name": "Demo Thali House",
           "lat": 19.05507,
           "lng": 72.89803
         },
         {
           "category": "food",
           "type": "Snack stall",
-          "name": "Test Vada Pav Stand",
           "lat": 19.05139,
           "lng": 72.9025
         },
         {
           "category": "transport",
           "type": "Auto stand",
-          "name": "Test Auto Stand",
           "lat": 19.05166,
           "lng": 72.89831
         },
         {
           "category": "transport",
           "type": "Bus stop",
-          "name": "Sample Bus Stop",
           "lat": 19.05094,
           "lng": 72.90136
         },
         {
           "category": "recreation",
           "type": "Park",
-          "name": "Sample Garden",
           "lat": 19.04843,
           "lng": 72.90335
         },
         {
           "category": "recreation",
           "type": "Gym",
-          "name": "Demo Fitness",
           "lat": 19.05445,
           "lng": 72.90183
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Grocery store",
-          "name": "Sample Grocers",
           "lat": 19.05346,
           "lng": 72.9028
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Pharmacy",
-          "name": "Demo Pharmacy",
           "lat": 19.0558,
           "lng": 72.8983
         },
         {
           "category": "recreation",
           "type": "Sports court",
-          "name": "Test Badminton Court",
           "lat": 19.04649,
           "lng": 72.89943
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Supermarket",
-          "name": "Demo Supermarket",
           "lat": 19.04862,
           "lng": 72.89599
         },
         {
           "category": "transport",
           "type": "Metro station",
-          "name": "Sample Metro",
           "lat": 19.05175,
           "lng": 72.906
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Clinic",
-          "name": "Sample Clinic",
           "lat": 19.04881,
           "lng": 72.89919
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "ATM",
-          "name": "Test Bank ATM",
           "lat": 19.05497,
           "lng": 72.89998
         }
@@ -2142,103 +1892,90 @@
     {
       "id": 21,
       "title": "QA Engineer",
-      "company": "Trial Works (sample)",
+      "company": "Brightlatch Works",
       "area": "Airoli",
       "workplace": "Hybrid",
       "type": "Full-time",
       "postedDaysAgo": 5,
-      "description": "A made-up full-time listing for a QA Engineer. You would work with a small team, plan your own tasks and review progress every week.",
+      "description": "You would work with a small team, plan your own tasks and review progress every week.",
       "lat": 19.159,
       "lng": 72.9986,
       "facilities": [
         {
           "category": "food",
           "type": "Snack stall",
-          "name": "Test Vada Pav Stand",
           "lat": 19.15981,
           "lng": 72.9966
         },
         {
           "category": "food",
           "type": "Café",
-          "name": "Sample Chai Corner",
           "lat": 19.16062,
           "lng": 72.99974
         },
         {
           "category": "transport",
           "type": "Bus stop",
-          "name": "Sample Bus Stop",
           "lat": 19.16026,
           "lng": 72.99774
         },
         {
           "category": "transport",
           "type": "Railway station",
-          "name": "Demo Station",
           "lat": 19.15469,
           "lng": 72.99518
         },
         {
           "category": "recreation",
           "type": "Gym",
-          "name": "Demo Fitness",
           "lat": 19.15675,
           "lng": 72.99727
         },
         {
           "category": "recreation",
           "type": "Cinema",
-          "name": "Test Talkies",
           "lat": 19.15397,
           "lng": 73.0025
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Grocery store",
-          "name": "Sample Grocers",
           "lat": 19.15817,
           "lng": 73.00148
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Pharmacy",
-          "name": "Demo Pharmacy",
           "lat": 19.1633,
           "lng": 72.99999
         },
         {
           "category": "recreation",
           "type": "Sports court",
-          "name": "Test Badminton Court",
           "lat": 19.15566,
           "lng": 72.99315
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Supermarket",
-          "name": "Demo Supermarket",
           "lat": 19.16293,
           "lng": 72.99648
         },
         {
           "category": "transport",
           "type": "Metro station",
-          "name": "Sample Metro",
           "lat": 19.1615,
           "lng": 73.00379
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Clinic",
-          "name": "Sample Clinic",
           "lat": 19.1552,
           "lng": 72.99946
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "ATM",
-          "name": "Test Bank ATM",
           "lat": 19.15836,
           "lng": 72.9954
         }
@@ -2247,103 +1984,90 @@
     {
       "id": 22,
       "title": "Data Science Intern",
-      "company": "Sample Insights (sample)",
+      "company": "Pebblewise Insights",
       "area": "Ghansoli",
       "workplace": "On-site",
       "type": "Internship",
       "postedDaysAgo": 35,
-      "description": "A made-up internship listing for data science intern work. You would support a small team, learn the basics and present what you made at the end.",
+      "description": "You would support a small team, learn the basics and present what you made at the end.",
       "lat": 19.1255,
       "lng": 73.005,
       "facilities": [
         {
           "category": "food",
           "type": "Café",
-          "name": "Sample Chai Corner",
           "lat": 19.12388,
           "lng": 73.00386
         },
         {
           "category": "food",
           "type": "Restaurant",
-          "name": "Demo Thali House",
           "lat": 19.12837,
           "lng": 73.00253
         },
         {
           "category": "transport",
           "type": "Railway station",
-          "name": "Demo Station",
           "lat": 19.12981,
           "lng": 73.00843
         },
         {
           "category": "transport",
           "type": "Auto stand",
-          "name": "Test Auto Stand",
           "lat": 19.12496,
           "lng": 73.00281
         },
         {
           "category": "recreation",
           "type": "Cinema",
-          "name": "Test Talkies",
           "lat": 19.13053,
           "lng": 73.0011
         },
         {
           "category": "recreation",
           "type": "Park",
-          "name": "Sample Garden",
           "lat": 19.12173,
           "lng": 73.00785
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Grocery store",
-          "name": "Sample Grocers",
           "lat": 19.12264,
           "lng": 73.00648
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Pharmacy",
-          "name": "Demo Pharmacy",
           "lat": 19.12761,
           "lng": 73.00959
         },
         {
           "category": "recreation",
           "type": "Sports court",
-          "name": "Test Badminton Court",
           "lat": 19.12706,
           "lng": 72.99836
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Supermarket",
-          "name": "Demo Supermarket",
           "lat": 19.12421,
           "lng": 73.00977
         },
         {
           "category": "transport",
           "type": "Metro station",
-          "name": "Sample Metro",
           "lat": 19.11995,
           "lng": 73.00331
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Clinic",
-          "name": "Sample Clinic",
           "lat": 19.12967,
           "lng": 73.00508
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "ATM",
-          "name": "Test Bank ATM",
           "lat": 19.12497,
           "lng": 73.00697
         }
@@ -2352,103 +2076,90 @@
     {
       "id": 23,
       "title": "Project Coordinator",
-      "company": "Demo Build (sample)",
+      "company": "Terracotta Build",
       "area": "Mulund",
       "workplace": "On-site",
       "type": "Full-time",
       "postedDaysAgo": 12,
-      "description": "A made-up full-time listing for a Project Coordinator. You would work with a small team, plan your own tasks and review progress every week.",
+      "description": "You would work with a small team, plan your own tasks and review progress every week.",
       "lat": 19.1726,
       "lng": 72.9425,
       "facilities": [
         {
           "category": "food",
           "type": "Restaurant",
-          "name": "Demo Thali House",
           "lat": 19.16973,
           "lng": 72.94498
         },
         {
           "category": "food",
           "type": "Snack stall",
-          "name": "Test Vada Pav Stand",
           "lat": 19.17341,
           "lng": 72.9405
         },
         {
           "category": "transport",
           "type": "Auto stand",
-          "name": "Test Auto Stand",
           "lat": 19.17314,
           "lng": 72.94469
         },
         {
           "category": "transport",
           "type": "Bus stop",
-          "name": "Sample Bus Stop",
           "lat": 19.17386,
           "lng": 72.94164
         },
         {
           "category": "recreation",
           "type": "Park",
-          "name": "Sample Garden",
           "lat": 19.17637,
           "lng": 72.93964
         },
         {
           "category": "recreation",
           "type": "Gym",
-          "name": "Demo Fitness",
           "lat": 19.17035,
           "lng": 72.94117
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Grocery store",
-          "name": "Sample Grocers",
           "lat": 19.16932,
           "lng": 72.94117
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Pharmacy",
-          "name": "Demo Pharmacy",
           "lat": 19.17075,
           "lng": 72.9476
         },
         {
           "category": "recreation",
           "type": "Sports court",
-          "name": "Test Badminton Court",
           "lat": 19.17855,
           "lng": 72.93901
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Supermarket",
-          "name": "Demo Supermarket",
           "lat": 19.17742,
           "lng": 72.94377
         },
         {
           "category": "transport",
           "type": "Metro station",
-          "name": "Sample Metro",
           "lat": 19.17093,
           "lng": 72.93634
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Clinic",
-          "name": "Sample Clinic",
           "lat": 19.1758,
           "lng": 72.94577
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "ATM",
-          "name": "Test Bank ATM",
           "lat": 19.17048,
           "lng": 72.94314
         }
@@ -2457,103 +2168,90 @@
     {
       "id": 24,
       "title": "Content Writer",
-      "company": "Fiction House (sample)",
+      "company": "Storyloom House",
       "area": "Borivali",
       "workplace": "Hybrid",
       "type": "Full-time",
       "postedDaysAgo": 7,
-      "description": "A made-up full-time listing for a Content Writer. You would work with a small team, plan your own tasks and review progress every week.",
+      "description": "You would work with a small team, plan your own tasks and review progress every week.",
       "lat": 19.2307,
       "lng": 72.8567,
       "facilities": [
         {
           "category": "food",
           "type": "Snack stall",
-          "name": "Test Vada Pav Stand",
           "lat": 19.22989,
           "lng": 72.85869
         },
         {
           "category": "food",
           "type": "Café",
-          "name": "Sample Chai Corner",
           "lat": 19.22908,
           "lng": 72.85556
         },
         {
           "category": "transport",
           "type": "Bus stop",
-          "name": "Sample Bus Stop",
           "lat": 19.22944,
           "lng": 72.85755
         },
         {
           "category": "transport",
           "type": "Railway station",
-          "name": "Demo Station",
           "lat": 19.23501,
           "lng": 72.86012
         },
         {
           "category": "recreation",
           "type": "Gym",
-          "name": "Demo Fitness",
           "lat": 19.23295,
           "lng": 72.85803
         },
         {
           "category": "recreation",
           "type": "Cinema",
-          "name": "Test Talkies",
           "lat": 19.23573,
           "lng": 72.85281
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Grocery store",
-          "name": "Sample Grocers",
           "lat": 19.22926,
           "lng": 72.85292
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Pharmacy",
-          "name": "Demo Pharmacy",
           "lat": 19.22561,
           "lng": 72.85888
         },
         {
           "category": "recreation",
           "type": "Sports court",
-          "name": "Test Badminton Court",
           "lat": 19.23543,
           "lng": 72.85833
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Supermarket",
-          "name": "Demo Supermarket",
           "lat": 19.23097,
           "lng": 72.86225
         },
         {
           "category": "transport",
           "type": "Metro station",
-          "name": "Sample Metro",
           "lat": 19.22506,
           "lng": 72.85365
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Clinic",
-          "name": "Sample Clinic",
           "lat": 19.2329,
           "lng": 72.85411
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "ATM",
-          "name": "Test Bank ATM",
           "lat": 19.23057,
           "lng": 72.85407
         }
@@ -2562,103 +2260,90 @@
     {
       "id": 25,
       "title": "Operations Associate",
-      "company": "Imaginary Logistics (sample)",
+      "company": "Cargowren Logistics",
       "area": "Bhiwandi",
       "workplace": "On-site",
       "type": "Full-time",
       "postedDaysAgo": 29,
-      "description": "A made-up full-time listing for a Operations Associate. You would work with a small team, plan your own tasks and review progress every week.",
+      "description": "You would work with a small team, plan your own tasks and review progress every week.",
       "lat": 19.2813,
       "lng": 73.0483,
       "facilities": [
         {
           "category": "food",
           "type": "Café",
-          "name": "Sample Chai Corner",
           "lat": 19.28292,
           "lng": 73.04944
         },
         {
           "category": "food",
           "type": "Restaurant",
-          "name": "Demo Thali House",
           "lat": 19.27843,
           "lng": 73.05077
         },
         {
           "category": "transport",
           "type": "Railway station",
-          "name": "Demo Station",
           "lat": 19.27699,
           "lng": 73.04488
         },
         {
           "category": "transport",
           "type": "Auto stand",
-          "name": "Test Auto Stand",
           "lat": 19.28184,
           "lng": 73.05049
         },
         {
           "category": "recreation",
           "type": "Cinema",
-          "name": "Test Talkies",
           "lat": 19.27627,
           "lng": 73.0522
         },
         {
           "category": "recreation",
           "type": "Park",
-          "name": "Sample Garden",
           "lat": 19.28507,
           "lng": 73.04545
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Grocery store",
-          "name": "Sample Grocers",
           "lat": 19.28307,
           "lng": 73.04429
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Pharmacy",
-          "name": "Demo Pharmacy",
           "lat": 19.27798,
           "lng": 73.04666
         },
         {
           "category": "recreation",
           "type": "Sports court",
-          "name": "Test Badminton Court",
           "lat": 19.28354,
           "lng": 73.0534
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Supermarket",
-          "name": "Demo Supermarket",
           "lat": 19.28674,
           "lng": 73.04932
         },
         {
           "category": "transport",
           "type": "Metro station",
-          "name": "Sample Metro",
           "lat": 19.2804,
           "lng": 73.0537
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Clinic",
-          "name": "Sample Clinic",
           "lat": 19.28008,
           "lng": 73.04475
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "ATM",
-          "name": "Test Bank ATM",
           "lat": 19.2839,
           "lng": 73.0473
         }
@@ -2667,103 +2352,90 @@
     {
       "id": 26,
       "title": "Industrial Design Intern",
-      "company": "Pretend Objects (sample)",
+      "company": "Clayform Objects",
       "area": "Panvel",
       "workplace": "On-site",
       "type": "Internship",
       "postedDaysAgo": 45,
-      "description": "A made-up internship listing for industrial design intern work. You would support a small team, learn the basics and present what you made at the end.",
+      "description": "You would support a small team, learn the basics and present what you made at the end.",
       "lat": 18.9894,
       "lng": 73.1175,
       "facilities": [
         {
           "category": "food",
           "type": "Restaurant",
-          "name": "Demo Thali House",
           "lat": 18.99227,
           "lng": 73.11503
         },
         {
           "category": "food",
           "type": "Snack stall",
-          "name": "Test Vada Pav Stand",
           "lat": 18.98859,
           "lng": 73.1195
         },
         {
           "category": "transport",
           "type": "Auto stand",
-          "name": "Test Auto Stand",
           "lat": 18.98886,
           "lng": 73.11531
         },
         {
           "category": "transport",
           "type": "Bus stop",
-          "name": "Sample Bus Stop",
           "lat": 18.98814,
           "lng": 73.11836
         },
         {
           "category": "recreation",
           "type": "Park",
-          "name": "Sample Garden",
           "lat": 18.98563,
           "lng": 73.12035
         },
         {
           "category": "recreation",
           "type": "Gym",
-          "name": "Demo Fitness",
           "lat": 18.99165,
           "lng": 73.11883
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Grocery store",
-          "name": "Sample Grocers",
           "lat": 18.99164,
           "lng": 73.11673
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Pharmacy",
-          "name": "Demo Pharmacy",
           "lat": 18.98816,
           "lng": 73.11348
         },
         {
           "category": "recreation",
           "type": "Sports court",
-          "name": "Test Badminton Court",
           "lat": 18.98729,
           "lng": 73.12303
         },
         {
-          "category": "food",
+          "category": "essential",
           "type": "Supermarket",
-          "name": "Demo Supermarket",
           "lat": 18.98538,
           "lng": 73.1157
         },
         {
           "category": "transport",
           "type": "Metro station",
-          "name": "Sample Metro",
           "lat": 18.99144,
           "lng": 73.12285
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "Clinic",
-          "name": "Sample Clinic",
           "lat": 18.98558,
           "lng": 73.118
         },
         {
-          "category": "services",
+          "category": "essential",
           "type": "ATM",
-          "name": "Test Bank ATM",
           "lat": 18.99054,
           "lng": 73.12049
         }
@@ -2772,42 +2444,42 @@
     {
       "id": 27,
       "title": "Design Systems Designer",
-      "company": "Mock Cloud (sample)",
+      "company": "Tamarind Cloud",
       "area": "Remote",
       "workplace": "Remote",
       "type": "Full-time",
       "postedDaysAgo": 0,
-      "description": "A made-up full-time listing for a Design Systems Designer. You would work with a small team, plan your own tasks and review progress every week."
+      "description": "You would work with a small team, plan your own tasks and review progress every week."
     },
     {
       "id": 28,
       "title": "React Developer",
-      "company": "Lorem Remote (sample)",
+      "company": "Farfield Software",
       "area": "Remote",
       "workplace": "Remote",
       "type": "Full-time",
       "postedDaysAgo": 3,
-      "description": "A made-up full-time listing for a React Developer. You would work with a small team, plan your own tasks and review progress every week."
+      "description": "You would work with a small team, plan your own tasks and review progress every week."
     },
     {
       "id": 29,
       "title": "UX Writing Intern",
-      "company": "Sample Words (sample)",
+      "company": "Wordwillow",
       "area": "Remote",
       "workplace": "Remote",
       "type": "Internship",
       "postedDaysAgo": 18,
-      "description": "A made-up internship listing for ux writing intern work. You would support a small team, learn the basics and present what you made at the end."
+      "description": "You would support a small team, learn the basics and present what you made at the end."
     },
     {
       "id": 30,
       "title": "Customer Research Associate",
-      "company": "Demo Panel (sample)",
+      "company": "Parrotfish Research",
       "area": "Remote",
       "workplace": "Remote",
       "type": "Full-time",
       "postedDaysAgo": 1,
-      "description": "A made-up full-time listing for a Customer Research Associate. You would work with a small team, plan your own tasks and review progress every week."
+      "description": "You would work with a small team, plan your own tasks and review progress every week."
     }
   ]
 }
