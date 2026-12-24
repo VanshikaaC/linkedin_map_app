@@ -73,6 +73,7 @@ input[type="range"], input[type="radio"] { accent-color: var(--blue); }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
 .icon { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .logo { flex: none; display: grid; place-items: center; width: 48px; height: 48px; font-weight: 600; color: var(--icon); background: var(--divider); border-radius: var(--radius-sm); }
+.logo svg { display: block; width: 100%; height: 100%; border-radius: inherit; outline: 1px solid var(--divider); outline-offset: -1px; }
 
 /* Buttons and chips */
 .btn { display: inline-flex; align-items: center; height: 32px; padding: 5px 15px; font: 600 16px/20px var(--font-sans); color: var(--blue); background: var(--surface); border: 1px solid var(--blue); border-radius: var(--radius-pill); }
@@ -225,6 +226,15 @@ main.page { margin-bottom: 16px; }
 #places-menu { position: fixed; inset: auto; width: 21rem; max-width: calc(100vw - 16px); margin: 0; padding: 16px; color: var(--text); border: 0; box-shadow: var(--shadow-float); }
 #places-menu h2 { font-size: 16px; line-height: 20px; font-weight: 600; }
 #places-menu p { margin-top: 8px; }
+#area-search { margin-bottom: 16px; }
+#area { width: 100%; height: 32px; margin-top: 8px; padding: 0 8px; background: var(--surface); border: 1px solid var(--border-control); border-radius: var(--radius-sm); }
+#places-menu.searching > :not(#area-search) { display: none; }
+#places-menu.searching #area-search { margin-bottom: 0; }
+#areas h3 { margin-top: 16px; font-size: 14px; line-height: 20px; font-weight: 600; }
+#areas .area { display: block; width: calc(100% + 16px); margin: 0 -8px; padding: 8px; text-align: left; color: var(--text); background: none; border: 0; border-radius: var(--radius-sm); }
+#areas .area:hover { background: var(--surface-selected); }
+#areas .link { margin-top: 12px; }
+#areas a { color: var(--blue); }
 #places li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 8px 0; border-bottom: 1px solid var(--divider); }
 #places label { flex: 1; min-width: 7rem; font-weight: 600; overflow-wrap: anywhere; }
 #places form { display: flex; flex: 1; align-items: center; gap: 8px; }

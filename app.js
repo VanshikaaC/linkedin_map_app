@@ -332,6 +332,7 @@ function start(data) {
 
   function renderPlaces() {
     const home = places.find((p) => p.id === "home");
+    if (!$("places-menu").classList.contains("searching")) $("area").value = home?.area || "";
     $("update-home").hidden = !home;
     if (home) $("update-home").textContent = `Update ${home.name}`;
     $("no-places").hidden = places.length > 0;
@@ -409,7 +410,7 @@ function start(data) {
         }
         const card = button("", "job", () => select(job.id));
         card.append(
-          withClass(el("span", job.company[0]), "logo"),
+          logo(job.company),
           el("span", "",
             el("b", job.title),
             withClass(el("span", job.company), "line"),
@@ -571,7 +572,7 @@ function start(data) {
     $("job-head").replaceChildren(
       back,
       withClass(el("div", "",
-        withClass(el("span", job.company[0]), "logo"),
+        logo(job.company),
         el("div", "", title, el("p", job.company),
           withClass(el("p", `${isRemote(job) ? "Remote" : `${job.area} (${job.workplace})`} · ${job.type}`), "sec"),
           withClass(el("p", posted(job.postedDaysAgo)), "meta"))
@@ -819,12 +820,98 @@ function start(data) {
   }
 
   function movePlace(place, latlng, follow = false) {
-    const before = { lat: place.lat, lng: place.lng };
-    Object.assign(place, { lat: latlng.lat, lng: latlng.lng });
+    const before = { lat: place.lat, lng: place.lng, area: place.area };
+    Object.assign(place, { lat: latlng.lat, lng: latlng.lng, area: undefined });
     savePlaces();
     render();
     if (follow) reframe();
     toast(`Moved ${place.name}.`, () => { Object.assign(place, before); savePlaces(); render(); if (follow) reframe(); });
+  }
+
+  // ---------- Location search ----------
+  const storedAreas = load("recent", []);
+  let recentAreas = Array.isArray(storedAreas) ? storedAreas.filter((a) => typeof a?.label === "string" && typeof a.name === "string" && Number.isFinite(a.lat) && Number.isFinite(a.lng)) : [];
+  let areaTimer;
+  let areaRequest = new AbortController();
+
+  function startAreaSearch() {
+    if ($("places-menu").classList.contains("searching")) return;
+    $("places-menu").classList.add("searching");
+    $("area").select();
+    showAreaStart();
+  }
+
+  function stopAreaSearch() {
+    clearTimeout(areaTimer);
+    areaRequest.abort();
+    $("places-menu").classList.remove("searching");
+    $("areas").hidden = true;
+    $("area").value = places.find((p) => p.id === "home")?.area || "";
+  }
+
+  // Each group is a heading and its areas. The note says what happened when there are none.
+  function showAreas(groups, note = "") {
+    const status = el("p", note);
+    status.setAttribute("role", "status");
+    $("areas").replaceChildren(
+      ...groups.filter(([, areas]) => areas.length).flatMap(([title, areas]) => [
+        el("h3", title),
+        ...areas.map((area) => button(area.label, "area", () => chooseArea(area))),
+      ]),
+      ...(note ? [status] : []),
+      button("Back", "link", stopAreaSearch),
+      withClass(el("p", "Search by ", link("Photon", "https://photon.komoot.io/"), " with OpenStreetMap data"), "meta")
+    );
+    $("areas").hidden = false;
+  }
+
+  function showAreaStart() {
+    const isRecent = (area) => recentAreas.some((recent) => recent.label === area.label);
+    showAreas([["Recent", recentAreas], ["Try searching for", SUGGESTED_AREAS.filter((area) => !isRecent(area))]]);
+  }
+
+  // Waits for a pause in typing, so one search is sent for a word and not one for each letter.
+  function typeArea() {
+    clearTimeout(areaTimer);
+    areaRequest.abort();
+    $("places-menu").classList.add("searching");
+    const text = $("area").value.trim();
+    if (text.length < 3) return showAreaStart();
+    showAreas([], "Searching…");
+    const request = (areaRequest = new AbortController());
+    areaTimer = setTimeout(async () => {
+      const slow = setTimeout(() => request.abort("slow"), 8000);
+      try {
+        const areas = await searchAreas(text, request.signal);
+        if (request !== areaRequest || request.signal.aborted) return;
+        showAreas([["Places", areas]], areas.length ? "" : "No match found. This concept covers jobs in and around Mumbai.");
+      } catch (error) {
+        if (request !== areaRequest || (request.signal.aborted && request.signal.reason !== "slow")) return;
+        console.warn(error);
+        showAreas([["Try searching for", SUGGESTED_AREAS]], "Search isn't available right now. Pick an area above, or go back and use the map.");
+      } finally {
+        clearTimeout(slow);
+      }
+    }, 350);
+  }
+
+  // Moves Home to the area and measures from there. Other saved places are not touched.
+  function chooseArea(area) {
+    let home = places.find((p) => p.id === "home");
+    const before = home && { lat: home.lat, lng: home.lng, area: home.area };
+    const activeBefore = activeId;
+    if (!home) places.unshift((home = sampleHome()));
+    Object.assign(home, { lat: area.lat, lng: area.lng, area: area.label });
+    recentAreas = [area, ...recentAreas.filter((recent) => recent.label !== area.label)].slice(0, 3);
+    store("recent", recentAreas);
+    $("places-menu").hidePopover();
+    stopAreaSearch();
+    setActive("home");
+    toast(`${home.name} is now ${area.name}.`, () => {
+      if (before) Object.assign(home, before);
+      else places.splice(places.indexOf(home), 1);
+      setActive(activeBefore);
+    });
   }
 
   // Only runs when asked. Rounded to about 100 metres, because routes send this point to the routing service.
@@ -953,12 +1040,28 @@ function start(data) {
   // ---------- Events ----------
   map.on("click", (event) => choosePoint(event.latlng));
   $("add-place").addEventListener("click", () => startPlacing(null));
+  $("area").addEventListener("click", startAreaSearch);
+  $("area").addEventListener("input", typeArea);
+  // Down and Up move through the suggestions. Enter picks the first one.
+  $("area-search").addEventListener("keydown", (event) => {
+    const stops = [$("area"), ...$("areas").querySelectorAll(".area")];
+    const at = stops.indexOf(event.target);
+    const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+    if (step && at >= 0) {
+      event.preventDefault();
+      if (at === 0 && $("areas").hidden) startAreaSearch();
+      else stops[at + step]?.focus();
+    } else if (event.key === "Enter" && at === 0) {
+      event.preventDefault();
+      if ($("areas").querySelector("h3")?.textContent === "Places") stops[1].click();
+    }
+  });
   $("update-home").addEventListener("click", () => startPlacing("home"));
   $("restore-home").addEventListener("click", () => {
     $("toast").hidden = true; // an old Undo would add Home a second time
     const index = places.findIndex((p) => p.id === "home");
     if (index < 0) places.unshift(sampleHome());
-    else Object.assign(places[index], { lat: data.home.lat, lng: data.home.lng });
+    else Object.assign(places[index], { lat: data.home.lat, lng: data.home.lng, area: undefined });
     setActive("home");
   });
   // Searching only moves the map while the list is showing.
@@ -971,6 +1074,7 @@ function start(data) {
   $("places-menu").addEventListener("toggle", () => {
     if ($("places-menu").matches(":popover-open")) return;
     if (placing) stopPlacing();
+    stopAreaSearch();
     renderFilters();
   });
   document.addEventListener("keydown", (event) => { if (event.key === "Escape" && placing) stopPlacing(); });
@@ -1008,7 +1112,7 @@ function start(data) {
   fit();
 }
 
-fetch("./jobs.json?v=10")
+fetch("./jobs.json?v=11")
   .then((response) => {
     if (!response.ok) throw new Error(response.status);
     return response.json();
