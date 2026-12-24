@@ -159,6 +159,11 @@ main.page { margin-bottom: 16px; }
 #tab-body tr.chosen { font-weight: 600; }
 #tab-body td label { display: flex; gap: 8px; cursor: pointer; }
 #tab-body td input { margin: 2px 0; }
+#tab-body h4 { margin-bottom: 0; font-size: 16px; line-height: 20px; font-weight: 600; }
+#tab-body h4 + * { margin-top: 4px; }
+#tab-body a { color: var(--blue); }
+.bullets { padding-left: 20px; list-style: disc; }
+.bullets li + li { margin-top: 4px; }
 .layers { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 -14px 0 0; }
 .layers .chip { gap: 4px; padding: 5px 8px; }
 .layers .chip.on, .layers .chip.on:not(:disabled):hover { color: var(--text); background: color-mix(in srgb, var(--ink) 10%, var(--surface)); border-color: var(--ink); }
@@ -181,6 +186,7 @@ main.page { margin-bottom: 16px; }
 .route-edge { stroke: var(--surface); }
 .route-line { stroke: var(--blue); }
 .route-straight { stroke: var(--icon); }
+.route-walk { stroke: var(--text); }
 .radius-circle { stroke: var(--blue); fill: var(--blue-tint); }
 #map :is(.leaflet-bar a, .leaflet-control-attribution, .leaflet-tooltip) { color: var(--text); background: var(--surface); border-color: var(--divider); }
 #map .leaflet-control-attribution a { color: var(--blue); }

@@ -57,7 +57,7 @@
       "workplace": "Hybrid",
       "type": "Full-time",
       "postedDaysAgo": 0,
-      "description": "You would work with a small team, plan your own tasks and review progress every week.",
+      "description": "Shape how people move through a digital product, from early research to finished screens.",
       "lat": 19.1155,
       "lng": 72.8727,
       "facilities": [
@@ -139,7 +139,19 @@
           "lat": 19.11231,
           "lng": 72.87192
         }
-      ]
+      ],
+      "duties": [
+        "Run user research to find out what a design needs to do",
+        "Turn feedback into new concepts and improve them",
+        "Work with front-end and back-end developers until the design is live",
+        "Fix problems found in testing or raised by customers"
+      ],
+      "tools": [
+        "Figma",
+        "Adobe XD",
+        "Jira"
+      ],
+      "occupation": "Web and Digital Interface Designers"
     },
     {
       "id": 2,
@@ -149,7 +161,7 @@
       "workplace": "On-site",
       "type": "Full-time",
       "postedDaysAgo": 2,
-      "description": "You would work with a small team, plan your own tasks and review progress every week.",
+      "description": "Own a feature from the first sketch to release, working closely with developers.",
       "lat": 19.1176,
       "lng": 72.906,
       "facilities": [
@@ -231,7 +243,20 @@
           "lat": 19.1196,
           "lng": 72.90527
         }
-      ]
+      ],
+      "duties": [
+        "Develop visual concepts and adjust them after stakeholder feedback",
+        "Study user feedback to improve the quality of the design",
+        "Work with web developers to complete each project",
+        "Test pages after every update"
+      ],
+      "tools": [
+        "Figma",
+        "Adobe Creative Cloud",
+        "Jira",
+        "HTML and CSS"
+      ],
+      "occupation": "Web and Digital Interface Designers"
     },
     {
       "id": 3,
@@ -241,7 +266,7 @@
       "workplace": "Hybrid",
       "type": "Full-time",
       "postedDaysAgo": 5,
-      "description": "You would work with a small team, plan your own tasks and review progress every week.",
+      "description": "Build the part of the website that people see and use.",
       "lat": 19.1663,
       "lng": 72.8526,
       "facilities": [
@@ -323,7 +348,20 @@
           "lat": 19.16655,
           "lng": 72.85512
         }
-      ]
+      ],
+      "duties": [
+        "Write the code behind web pages and web apps",
+        "Check that code is valid, well structured and works across browsers and devices",
+        "Work out technical requirements from what users need",
+        "Test the site on schedule and after each change"
+      ],
+      "tools": [
+        "JavaScript",
+        "HTML and CSS",
+        "Git",
+        "GitHub"
+      ],
+      "occupation": "Web Developers"
     },
     {
       "id": 4,
@@ -333,7 +371,7 @@
       "workplace": "On-site",
       "type": "Full-time",
       "postedDaysAgo": 1,
-      "description": "You would work with a small team, plan your own tasks and review progress every week.",
+      "description": "Turn business data into reports that help teams decide what to do next.",
       "lat": 19.0662,
       "lng": 72.8693,
       "facilities": [
@@ -415,7 +453,20 @@
           "lat": 19.06724,
           "lng": 72.8719
         }
-      ]
+      ],
+      "duties": [
+        "Create regular and custom reports for managers and clients",
+        "Maintain dashboards, databases and reporting tools",
+        "Spot industry or regional trends that affect the business",
+        "Test that reports match what people asked for"
+      ],
+      "tools": [
+        "SQL",
+        "Microsoft Excel",
+        "Power BI",
+        "Tableau"
+      ],
+      "occupation": "Business Intelligence Analysts"
     },
     {
       "id": 5,
@@ -425,7 +476,7 @@
       "workplace": "Hybrid",
       "type": "Full-time",
       "postedDaysAgo": 9,
-      "description": "You would work with a small team, plan your own tasks and review progress every week.",
+      "description": "Design clear, consistent screens for websites and apps.",
       "lat": 18.9953,
       "lng": 72.8302,
       "facilities": [
@@ -507,7 +558,20 @@
           "lat": 18.99771,
           "lng": 72.83199
         }
-      ]
+      ],
+      "duties": [
+        "Create visual concepts and refine them with stakeholders",
+        "Build and maintain pages with design and content tools",
+        "Work with developers so the finished screens match the design",
+        "Keep up with current web technology"
+      ],
+      "tools": [
+        "Figma",
+        "Adobe Illustrator",
+        "Adobe Photoshop",
+        "CSS"
+      ],
+      "occupation": "Web and Digital Interface Designers"
     },
     {
       "id": 6,
@@ -517,7 +581,7 @@
       "workplace": "On-site",
       "type": "Full-time",
       "postedDaysAgo": 14,
-      "description": "You would work with a small team, plan your own tasks and review progress every week.",
+      "description": "Plan and write the words that guide people through a product.",
       "lat": 18.9345,
       "lng": 72.8352,
       "facilities": [
@@ -599,7 +663,19 @@
           "lat": 18.93383,
           "lng": 72.83187
         }
-      ]
+      ],
+      "duties": [
+        "Organise content to a clear standard for order, style and terms",
+        "Edit and standardise text written by other people",
+        "Review published content and recommend changes",
+        "Choose images, diagrams and charts that explain the content"
+      ],
+      "tools": [
+        "Confluence",
+        "Microsoft Word",
+        "Microsoft Visio"
+      ],
+      "occupation": "Technical Writers"
     },
     {
       "id": 7,
@@ -609,7 +685,7 @@
       "workplace": "Hybrid",
       "type": "Full-time",
       "postedDaysAgo": 3,
-      "description": "You would work with a small team, plan your own tasks and review progress every week.",
+      "description": "Find out what people need and explain it so the team can act on it.",
       "lat": 19.2183,
       "lng": 72.9781,
       "facilities": [
@@ -691,7 +767,19 @@
           "lat": 19.21979,
           "lng": 72.97658
         }
-      ]
+      ],
+      "duties": [
+        "Plan surveys, questionnaires and other ways to collect data",
+        "Study people's needs, preferences and habits",
+        "Measure how satisfied customers are",
+        "Turn complex findings into clear reports and charts"
+      ],
+      "tools": [
+        "Microsoft Excel",
+        "Google Analytics",
+        "PowerPoint"
+      ],
+      "occupation": "Market Research Analysts and Marketing Specialists"
     },
     {
       "id": 8,
@@ -701,7 +789,7 @@
       "workplace": "On-site",
       "type": "Full-time",
       "postedDaysAgo": 20,
-      "description": "You would work with a small team, plan your own tasks and review progress every week.",
+      "description": "Decide how a digital product responds to every tap, click and swipe.",
       "lat": 19.0771,
       "lng": 72.9987,
       "facilities": [
@@ -783,7 +871,20 @@
           "lat": 19.07935,
           "lng": 72.99802
         }
-      ]
+      ],
+      "duties": [
+        "Research users to define what the design must do",
+        "Develop concepts and revise them after feedback",
+        "Write supporting code for web pages when needed",
+        "Find and correct problems uncovered in testing"
+      ],
+      "tools": [
+        "Figma",
+        "Adobe XD",
+        "JavaScript",
+        "CSS"
+      ],
+      "occupation": "Web and Digital Interface Designers"
     },
     {
       "id": 9,
@@ -793,7 +894,7 @@
       "workplace": "On-site",
       "type": "Full-time",
       "postedDaysAgo": 27,
-      "description": "You would work with a small team, plan your own tasks and review progress every week.",
+      "description": "Create the visual style for brands, websites and products.",
       "lat": 19.018,
       "lng": 73.039,
       "facilities": [
@@ -875,7 +976,20 @@
           "lat": 19.01814,
           "lng": 73.04177
         }
-      ]
+      ],
+      "duties": [
+        "Create concepts and layouts using design principles",
+        "Develop graphics for products, logos and websites",
+        "Meet clients to agree on a layout",
+        "Research who each project is for"
+      ],
+      "tools": [
+        "Adobe Illustrator",
+        "Adobe Photoshop",
+        "Adobe InDesign",
+        "Figma"
+      ],
+      "occupation": "Graphic Designers"
     },
     {
       "id": 10,
@@ -885,7 +999,7 @@
       "workplace": "On-site",
       "type": "Internship",
       "postedDaysAgo": 6,
-      "description": "You would support a small team, learn the basics and present what you made at the end.",
+      "description": "Learn how a design team works while helping on live projects.",
       "lat": 19.2403,
       "lng": 73.1305,
       "facilities": [
@@ -967,7 +1081,20 @@
           "lat": 19.24196,
           "lng": 73.13302
         }
-      ]
+      ],
+      "duties": [
+        "Help create layouts and early concepts",
+        "Choose the size and arrangement of images and text",
+        "Prepare digital files for printing",
+        "Review final layouts and suggest improvements"
+      ],
+      "tools": [
+        "Adobe Illustrator",
+        "Adobe Photoshop",
+        "Canva",
+        "Figma"
+      ],
+      "occupation": "Graphic Designers"
     },
     {
       "id": 11,
@@ -977,7 +1104,7 @@
       "workplace": "Hybrid",
       "type": "Full-time",
       "postedDaysAgo": 40,
-      "description": "You would work with a small team, plan your own tasks and review progress every week.",
+      "description": "Guide a product from idea to launch and keep it useful and profitable.",
       "lat": 19.4559,
       "lng": 72.8114,
       "facilities": [
@@ -1059,7 +1186,20 @@
           "lat": 19.45471,
           "lng": 72.80827
         }
-      ]
+      ],
+      "duties": [
+        "Start market research and study the findings",
+        "Work with product teams on specifications",
+        "Weigh up budgets, spending and expected returns",
+        "Set prices that suit both the business and its customers"
+      ],
+      "tools": [
+        "Jira",
+        "Microsoft Excel",
+        "SQL",
+        "PowerPoint"
+      ],
+      "occupation": "Marketing Managers"
     },
     {
       "id": 12,
@@ -1069,7 +1209,7 @@
       "workplace": "On-site",
       "type": "Full-time",
       "postedDaysAgo": 33,
-      "description": "You would work with a small team, plan your own tasks and review progress every week.",
+      "description": "Improve how a service works for its customers and the people who run it.",
       "lat": 18.9107,
       "lng": 73.3233,
       "facilities": [
@@ -1151,7 +1291,19 @@
           "lat": 18.91091,
           "lng": 73.32118
         }
-      ]
+      ],
+      "duties": [
+        "Interview staff and observe how work is done",
+        "Gather information about problems and procedures",
+        "Develop solutions and other ways of working",
+        "Write up findings and recommend changes"
+      ],
+      "tools": [
+        "Microsoft Visio",
+        "Microsoft Excel",
+        "PowerPoint"
+      ],
+      "occupation": "Management Analysts"
     },
     {
       "id": 13,
@@ -1161,7 +1313,7 @@
       "workplace": "Hybrid",
       "type": "Internship",
       "postedDaysAgo": 1,
-      "description": "You would support a small team, learn the basics and present what you made at the end.",
+      "description": "Learn UX design by helping with research, screens and testing.",
       "lat": 19.1364,
       "lng": 72.8296,
       "facilities": [
@@ -1243,7 +1395,19 @@
           "lat": 19.13814,
           "lng": 72.828
         }
-      ]
+      ],
+      "duties": [
+        "Help run user research and study the feedback",
+        "Develop visual concepts and revise them after reviews",
+        "Test pages on schedule and after each change",
+        "Work alongside front-end and back-end developers"
+      ],
+      "tools": [
+        "Figma",
+        "Adobe XD",
+        "Adobe Photoshop"
+      ],
+      "occupation": "Web and Digital Interface Designers"
     },
     {
       "id": 14,
@@ -1253,7 +1417,7 @@
       "workplace": "On-site",
       "type": "Full-time",
       "postedDaysAgo": 4,
-      "description": "You would work with a small team, plan your own tasks and review progress every week.",
+      "description": "Turn designs into working, reliable screens.",
       "lat": 19.1864,
       "lng": 72.8484,
       "facilities": [
@@ -1335,7 +1499,20 @@
           "lat": 19.18891,
           "lng": 72.84779
         }
-      ]
+      ],
+      "duties": [
+        "Build and maintain web pages with code and content tools",
+        "Check that code meets standards and works on different devices",
+        "Choose suitable languages, design tools and applications",
+        "Update the site and test each change"
+      ],
+      "tools": [
+        "JavaScript",
+        "HTML and CSS",
+        "Angular",
+        "GitHub"
+      ],
+      "occupation": "Web Developers"
     },
     {
       "id": 15,
@@ -1345,7 +1522,7 @@
       "workplace": "On-site",
       "type": "Full-time",
       "postedDaysAgo": 0,
-      "description": "You would work with a small team, plan your own tasks and review progress every week.",
+      "description": "Bring graphics and stories to life through movement.",
       "lat": 19.1075,
       "lng": 72.8263,
       "facilities": [
@@ -1427,7 +1604,20 @@
           "lat": 19.10824,
           "lng": 72.82922
         }
-      ]
+      ],
+      "duties": [
+        "Design complex graphics and animation",
+        "Create 2D and 3D images that move or explain a process",
+        "Make storyboards that map out key scenes",
+        "Use light, colour, texture and shadow to make objects feel real"
+      ],
+      "tools": [
+        "After Effects",
+        "Cinema 4D",
+        "Premiere Pro",
+        "Illustrator"
+      ],
+      "occupation": "Special Effects Artists and Animators"
     },
     {
       "id": 16,
@@ -1437,7 +1627,7 @@
       "workplace": "On-site",
       "type": "Internship",
       "postedDaysAgo": 11,
-      "description": "You would support a small team, learn the basics and present what you made at the end.",
+      "description": "Support campaigns and learn how a marketing team makes decisions.",
       "lat": 19.0815,
       "lng": 72.8416,
       "facilities": [
@@ -1519,7 +1709,20 @@
           "lat": 19.08316,
           "lng": 72.84441
         }
-      ]
+      ],
+      "duties": [
+        "Collect data on customers and their buying habits",
+        "Look at competitors' prices, sales and marketing",
+        "Help measure how well campaigns work",
+        "Track marketing and sales trends"
+      ],
+      "tools": [
+        "Google Analytics",
+        "Canva",
+        "Microsoft Excel",
+        "PowerPoint"
+      ],
+      "occupation": "Market Research Analysts and Marketing Specialists"
     },
     {
       "id": 17,
@@ -1529,7 +1732,7 @@
       "workplace": "Hybrid",
       "type": "Full-time",
       "postedDaysAgo": 8,
-      "description": "You would work with a small team, plan your own tasks and review progress every week.",
+      "description": "Study how a business works and recommend better ways to run it.",
       "lat": 19.0726,
       "lng": 72.8845,
       "facilities": [
@@ -1611,7 +1814,20 @@
           "lat": 19.07073,
           "lng": 72.88518
         }
-      ]
+      ],
+      "duties": [
+        "Gather and organise information about problems",
+        "Study the data and develop solutions",
+        "Check that new systems and procedures work well",
+        "Prepare recommendations for managers"
+      ],
+      "tools": [
+        "Microsoft Excel",
+        "SQL",
+        "Power BI",
+        "Tableau"
+      ],
+      "occupation": "Management Analysts"
     },
     {
       "id": 18,
@@ -1621,7 +1837,7 @@
       "workplace": "Hybrid",
       "type": "Full-time",
       "postedDaysAgo": 2,
-      "description": "You would work with a small team, plan your own tasks and review progress every week.",
+      "description": "Study people and markets to give design teams a strong starting point.",
       "lat": 19.0178,
       "lng": 72.8478,
       "facilities": [
@@ -1703,7 +1919,19 @@
           "lat": 19.01991,
           "lng": 72.84695
         }
-      ]
+      ],
+      "duties": [
+        "Plan ways to collect data, such as surveys and questionnaires",
+        "Research what consumers think",
+        "Follow trends and industry statistics",
+        "Present findings in clear writing and charts"
+      ],
+      "tools": [
+        "Microsoft Excel",
+        "PowerPoint",
+        "Adobe Creative Cloud"
+      ],
+      "occupation": "Market Research Analysts and Marketing Specialists"
     },
     {
       "id": 19,
@@ -1713,7 +1941,7 @@
       "workplace": "On-site",
       "type": "Internship",
       "postedDaysAgo": 16,
-      "description": "You would support a small team, learn the basics and present what you made at the end.",
+      "description": "Support a print and digital design team with everyday layouts.",
       "lat": 18.9986,
       "lng": 72.8174,
       "facilities": [
@@ -1795,7 +2023,19 @@
           "lat": 18.99704,
           "lng": 72.81529
         }
-      ]
+      ],
+      "duties": [
+        "Select type styles, sizes and image arrangements",
+        "Create new images using design software",
+        "Draw charts, graphs and illustrations",
+        "Prepare digital files for the printer"
+      ],
+      "tools": [
+        "Adobe InDesign",
+        "Adobe Illustrator",
+        "Adobe Photoshop"
+      ],
+      "occupation": "Graphic Designers"
     },
     {
       "id": 20,
@@ -1805,7 +2045,7 @@
       "workplace": "On-site",
       "type": "Full-time",
       "postedDaysAgo": 23,
-      "description": "You would work with a small team, plan your own tasks and review progress every week.",
+      "description": "Build the systems that run behind a website or app.",
       "lat": 19.0522,
       "lng": 72.9005,
       "facilities": [
@@ -1887,7 +2127,20 @@
           "lat": 19.05497,
           "lng": 72.89998
         }
-      ]
+      ],
+      "duties": [
+        "Design, develop and modify software systems",
+        "Fix errors and improve the performance of existing software",
+        "Work out whether a design fits the time and budget",
+        "Plan testing, programming and documentation"
+      ],
+      "tools": [
+        "Java",
+        "Node.js",
+        "Docker",
+        "AWS"
+      ],
+      "occupation": "Software Developers"
     },
     {
       "id": 21,
@@ -1897,7 +2150,7 @@
       "workplace": "Hybrid",
       "type": "Full-time",
       "postedDaysAgo": 5,
-      "description": "You would work with a small team, plan your own tasks and review progress every week.",
+      "description": "Find problems in software before customers do.",
       "lat": 19.159,
       "lng": 72.9986,
       "facilities": [
@@ -1979,7 +2232,20 @@
           "lat": 19.15836,
           "lng": 72.9954
         }
-      ]
+      ],
+      "duties": [
+        "Design test plans, scenarios and scripts",
+        "Record defects and report them to developers",
+        "Test changes before they are released",
+        "Track how bugs are fixed"
+      ],
+      "tools": [
+        "Jira",
+        "Postman",
+        "Playwright",
+        "Git"
+      ],
+      "occupation": "Software Quality Assurance Analysts and Testers"
     },
     {
       "id": 22,
@@ -1989,7 +2255,7 @@
       "workplace": "On-site",
       "type": "Internship",
       "postedDaysAgo": 35,
-      "description": "You would support a small team, learn the basics and present what you made at the end.",
+      "description": "Learn to turn raw data into useful predictions and charts.",
       "lat": 19.1255,
       "lng": 73.005,
       "facilities": [
@@ -2071,7 +2337,20 @@
           "lat": 19.12497,
           "lng": 73.00697
         }
-      ]
+      ],
+      "duties": [
+        "Clean and prepare raw data",
+        "Study large sets of data with statistical software",
+        "Test models to see how well they predict results",
+        "Create charts that explain the findings"
+      ],
+      "tools": [
+        "Python",
+        "pandas",
+        "scikit-learn",
+        "SQL"
+      ],
+      "occupation": "Data Scientists"
     },
     {
       "id": 23,
@@ -2081,7 +2360,7 @@
       "workplace": "On-site",
       "type": "Full-time",
       "postedDaysAgo": 12,
-      "description": "You would work with a small team, plan your own tasks and review progress every week.",
+      "description": "Keep projects, people and deadlines on track.",
       "lat": 19.1726,
       "lng": 72.9425,
       "facilities": [
@@ -2163,7 +2442,19 @@
           "lat": 19.17048,
           "lng": 72.94314
         }
-      ]
+      ],
+      "duties": [
+        "Agree on requirements and goals with stakeholders",
+        "Plan and schedule work to meet deadlines",
+        "Track milestones and ask for project updates",
+        "Work with the team to solve problems"
+      ],
+      "tools": [
+        "Microsoft Project",
+        "Microsoft Excel",
+        "PowerPoint"
+      ],
+      "occupation": "Project Management Specialists"
     },
     {
       "id": 24,
@@ -2173,7 +2464,7 @@
       "workplace": "Hybrid",
       "type": "Full-time",
       "postedDaysAgo": 7,
-      "description": "You would work with a small team, plan your own tasks and review progress every week.",
+      "description": "Research and write articles, web copy and marketing material.",
       "lat": 19.2307,
       "lng": 72.8567,
       "facilities": [
@@ -2255,7 +2546,19 @@
           "lat": 19.23057,
           "lng": 72.85407
         }
-      ]
+      ],
+      "duties": [
+        "Research facts and details from reliable sources",
+        "Write articles, newsletters and promotional material",
+        "Adjust language and tone to suit the product and format",
+        "Revise drafts after feedback from clients and editors"
+      ],
+      "tools": [
+        "Microsoft Office",
+        "Canva",
+        "Adobe Creative Cloud"
+      ],
+      "occupation": "Writers and Authors"
     },
     {
       "id": 25,
@@ -2265,7 +2568,7 @@
       "workplace": "On-site",
       "type": "Full-time",
       "postedDaysAgo": 29,
-      "description": "You would work with a small team, plan your own tasks and review progress every week.",
+      "description": "Help goods and information move smoothly from start to finish.",
       "lat": 19.2813,
       "lng": 73.0483,
       "facilities": [
@@ -2347,7 +2650,19 @@
           "lat": 19.2839,
           "lng": 73.0473
         }
-      ]
+      ],
+      "duties": [
+        "Coordinate materials, supplies and finished products",
+        "Schedule and track work across the team",
+        "Compare delivery performance with agreed targets",
+        "Work with other departments to meet customer needs"
+      ],
+      "tools": [
+        "Microsoft Excel",
+        "SAP",
+        "Outlook"
+      ],
+      "occupation": "Logisticians"
     },
     {
       "id": 26,
@@ -2357,7 +2672,7 @@
       "workplace": "On-site",
       "type": "Internship",
       "postedDaysAgo": 45,
-      "description": "You would support a small team, learn the basics and present what you made at the end.",
+      "description": "Help design everyday products that can be made well.",
       "lat": 18.9894,
       "lng": 73.1175,
       "facilities": [
@@ -2439,7 +2754,20 @@
           "lat": 18.99054,
           "lng": 73.12049
         }
-      ]
+      ],
+      "duties": [
+        "Sketch ideas and prepare detailed drawings",
+        "Refine designs using working models",
+        "Research materials, costs and ways of making products",
+        "Study competing products and design styles"
+      ],
+      "tools": [
+        "SolidWorks",
+        "Adobe Illustrator",
+        "Adobe Photoshop",
+        "Figma"
+      ],
+      "occupation": "Commercial and Industrial Designers"
     },
     {
       "id": 27,
@@ -2449,7 +2777,20 @@
       "workplace": "Remote",
       "type": "Full-time",
       "postedDaysAgo": 0,
-      "description": "You would work with a small team, plan your own tasks and review progress every week."
+      "description": "Build the shared components and rules that keep products consistent.",
+      "duties": [
+        "Develop visual concepts and update them after feedback",
+        "Work with front-end developers on shared components",
+        "Write supporting code for web pages and apps",
+        "Keep up with current web technology and practices"
+      ],
+      "tools": [
+        "Figma",
+        "React",
+        "TypeScript",
+        "CSS"
+      ],
+      "occupation": "Web and Digital Interface Designers"
     },
     {
       "id": 28,
@@ -2459,7 +2800,20 @@
       "workplace": "Remote",
       "type": "Full-time",
       "postedDaysAgo": 3,
-      "description": "You would work with a small team, plan your own tasks and review progress every week."
+      "description": "Build fast, reliable web apps with a remote team.",
+      "duties": [
+        "Write the code behind web apps",
+        "Check that code works across browsers, devices and operating systems",
+        "Work out technical requirements from what users need",
+        "Test the app after every change"
+      ],
+      "tools": [
+        "JavaScript",
+        "GraphQL",
+        "Node.js",
+        "Git"
+      ],
+      "occupation": "Web Developers"
     },
     {
       "id": 29,
@@ -2469,7 +2823,19 @@
       "workplace": "Remote",
       "type": "Internship",
       "postedDaysAgo": 18,
-      "description": "You would support a small team, learn the basics and present what you made at the end."
+      "description": "Learn to write the short, clear text people see inside a product.",
+      "duties": [
+        "Write to a set standard for clarity, style and terms",
+        "Edit and standardise text written by others",
+        "Suggest changes to published content",
+        "Keep records of work and revisions"
+      ],
+      "tools": [
+        "Confluence",
+        "Microsoft Word",
+        "Microsoft Excel"
+      ],
+      "occupation": "Technical Writers"
     },
     {
       "id": 30,
@@ -2479,7 +2845,20 @@
       "workplace": "Remote",
       "type": "Full-time",
       "postedDaysAgo": 1,
-      "description": "You would work with a small team, plan your own tasks and review progress every week."
+      "description": "Listen to customers and help teams understand what they need.",
+      "duties": [
+        "Collect data on customers' needs and preferences",
+        "Measure customer satisfaction",
+        "Choose and test ways of collecting data",
+        "Explain complex findings in plain writing and charts"
+      ],
+      "tools": [
+        "Microsoft Excel",
+        "Google Analytics",
+        "Salesforce",
+        "PowerPoint"
+      ],
+      "occupation": "Market Research Analysts and Marketing Specialists"
     }
   ]
 }

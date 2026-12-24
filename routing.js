@@ -2,12 +2,12 @@
 // are sent to its server, and it allows one request a second for light use.
 // To support another way of travelling, add its profile here, for example:
 //   cycling: "https://routing.openstreetmap.de/routed-bike/route/v1/driving/"
-//   walking: "https://routing.openstreetmap.de/routed-foot/route/v1/driving/"
 const ROUTERS = {
   driving: "https://routing.openstreetmap.de/routed-car/route/v1/driving/",
+  walking: "https://routing.openstreetmap.de/routed-foot/route/v1/driving/",
 };
 const ROUTE_CREDIT = 'Route: <a href="https://routing.openstreetmap.de/about.html">OSRM / FOSSGIS</a> (<a href="https://www.openstreetmap.org/fixthemap">fix the map</a>)';
-const MAX_SNAP_METRES = 1000; // further than this from a road, a route would be misleading
+const MAX_SNAP_METRES = { driving: 1000, walking: 100 }; // further than this from a road or path, a route would be misleading
 
 let nextRequestAt = 0;
 
@@ -30,7 +30,7 @@ async function fetchRoute(from, to, isWanted, profile = "driving") {
     const body = await response.json();
     const best = body.routes?.[0];
     if (body.code !== "Ok" || !best) throw new Error("No route found");
-    if (body.waypoints.some((point) => point.distance > MAX_SNAP_METRES)) throw new Error("Too far from a road");
+    if (body.waypoints.some((point) => point.distance > MAX_SNAP_METRES[profile])) throw new Error("Too far from a road");
     return { points: best.geometry.coordinates.map(([lng, lat]) => [lat, lng]), distance: best.distance };
   } finally {
     clearTimeout(timer);

@@ -32,6 +32,7 @@ function button(text, className, onClick) {
   return node;
 }
 
+const link = (text, href) => Object.assign(el("a", text), { href, target: "_blank", rel: "noopener" });
 const withClass = (node, className) => Object.assign(node, { className });
 const km = (metres) => (metres / 1000).toFixed(1) + " km";
 const rupees = (amount) => "₹" + Math.round(amount).toLocaleString("en-IN");
@@ -98,6 +99,9 @@ function start(data) {
   const routeEdge = L.polyline([], { color: "#fff", weight: 8, opacity: 0.9, className: "route-edge", interactive: false });
   const routeLine = L.polyline([], { color: "#0a66c2", weight: 4, className: "route-line", interactive: false, attribution: ROUTE_CREDIT });
   const straightLine = L.polyline([], { color: "#404040", weight: 2, className: "route-straight", dashArray: "4 8", interactive: false });
+  // From the workplace to a nearby place: dotted along real paths, or thin dashes if there is no route.
+  const walkLine = L.polyline([], { color: "#191919", weight: 5, className: "route-walk", dashArray: "0.1 9", interactive: false, attribution: ROUTE_CREDIT });
+  const walkStraight = L.polyline([], { color: "#404040", weight: 2, className: "route-straight", dashArray: "4 8", interactive: false });
   const placeLayer = L.layerGroup().addTo(map);
   const preview = L.layerGroup().addTo(map);
 
@@ -450,6 +454,7 @@ function start(data) {
     renderJobPins(visible, located);
     renderRoute(from, located);
     renderSpots(located);
+    renderWalk(located);
   }
 
   // Pins are only redrawn when their text or place changes, so saving a job doesn't disturb the map.
@@ -486,6 +491,28 @@ function start(data) {
     }
     if (route && !isRoad) straightLine.setLatLngs([[from.lat, from.lng], [job.lat, job.lng]]).addTo(map);
     else straightLine.remove();
+  }
+
+  // The walk from the workplace to the picked place. The commute line is not affected.
+  function renderWalk(job) {
+    walkLine.remove();
+    walkStraight.remove();
+    const place = focusedSpot;
+    if (!job || !place) return;
+
+    const key = `walk>${job.id}>${job.facilities.indexOf(place)}`;
+    const walk = routes.get(key);
+    const ends = [[job.lat, job.lng], [place.lat, place.lng]];
+    if (walk?.status === "road") walkLine.setLatLngs([ends[0], ...walk.points, ends[1]]).addTo(map);
+    if (walk?.status === "failed") walkStraight.setLatLngs(ends).addTo(map);
+    if (walk) return;
+
+    routes.set(key, { status: "loading" });
+    const isCurrent = () => selectedId === job.id && focusedSpot === place;
+    fetchRoute(job, place, isCurrent, "walking")
+      .then((route) => (route ? routes.set(key, { status: "road", ...route }) : routes.delete(key)))
+      .catch((error) => { console.warn(error); routes.set(key, { status: "failed" }); })
+      .then(() => { if (isCurrent()) renderWalk(job); });
   }
 
   // The open category decides which places show. The picked place is kept out of the clusters.
@@ -559,6 +586,16 @@ function start(data) {
       el("h3", "About the job"),
       el("p", job.description),
       ...(isRemote(job) ? [el("p", "This job is remote, so there is no commute.")] : []),
+      el("h4", "What you'd do"),
+      withClass(el("ul", "", ...job.duties.map((duty) => el("li", duty))), "bullets"),
+      el("h4", "Tools you'd use"),
+      el("p", job.tools.join(" · ")),
+      // The licence asks for this credit, so keep it with the text.
+      withClass(el("p", `Duties and tools adapted from "${job.occupation}" in the `,
+        link("O*NET 31.1 Database", "https://www.onetcenter.org/database.html"),
+        " by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), used under ",
+        link("CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"),
+        ". O*NET® is a trademark of USDOL/ETA. The wording has been shortened, and USDOL/ETA has not approved, endorsed or tested these changes."), "meta"),
     ];
   }
 
@@ -934,7 +971,7 @@ function start(data) {
   fit();
 }
 
-fetch("./jobs.json?v=8")
+fetch("./jobs.json?v=9")
   .then((response) => {
     if (!response.ok) throw new Error(response.status);
     return response.json();
