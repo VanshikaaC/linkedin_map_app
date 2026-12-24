@@ -93,11 +93,11 @@ function start(data) {
   L.control.zoom({ position: "topright" }).addTo(map); // the radius card is at the top left
   map.attributionControl.setPrefix(false); // leaves room for the credits that are required
 
-  const radiusCircle = L.circle(map.getCenter(), { radius: 40000, color: "#0a66c2", weight: 1, fillColor: "#edf3f8", fillOpacity: 0.3, interactive: false });
+  const radiusCircle = L.circle(map.getCenter(), { radius: 40000, color: "#0a66c2", weight: 1, fillOpacity: 0.3, className: "radius-circle", interactive: false });
   // A white edge under the blue line keeps the route clear of the streets below it.
-  const routeEdge = L.polyline([], { color: "#fff", weight: 8, opacity: 0.9, interactive: false });
-  const routeLine = L.polyline([], { color: "#0a66c2", weight: 4, interactive: false, attribution: ROUTE_CREDIT });
-  const straightLine = L.polyline([], { color: "#404040", weight: 2, dashArray: "4 8", interactive: false });
+  const routeEdge = L.polyline([], { color: "#fff", weight: 8, opacity: 0.9, className: "route-edge", interactive: false });
+  const routeLine = L.polyline([], { color: "#0a66c2", weight: 4, className: "route-line", interactive: false, attribution: ROUTE_CREDIT });
+  const straightLine = L.polyline([], { color: "#404040", weight: 2, className: "route-straight", dashArray: "4 8", interactive: false });
   const placeLayer = L.layerGroup().addTo(map);
   const preview = L.layerGroup().addTo(map);
 
@@ -176,13 +176,18 @@ function start(data) {
     const inside = new Set(cluster.getAllChildMarkers().map((marker) => marker.options.category));
     const shown = CATEGORIES.filter((category) => inside.has(category.id));
     const count = cluster.getChildCount();
-    const pill = withClass(el("span", "", ...shown.map((category) => withClass(el("span", "", icon(category.icon)), "ink-" + category.id)), el("b", String(count))), "spot-cluster");
+    const pill = withClass(el("span", "", ...shown.map((category) => withClass(el("span", "", icon(category.icon)), "ink " + category.id)), el("b", String(count))), "spot-cluster");
     pill.title = `${count} nearby places`;
     const width = 36 + shown.length * 20;
-    // Zoomed out, the group sits on the workplace itself. Hang it below so both can be read.
+    // The workplace pin sits just above its point. Hang a group it would cover below that point.
     const job = selectedJob();
-    const offset = job ? map.project(cluster.getLatLng(), map.getZoom()).distanceTo(map.project([job.lat, job.lng], map.getZoom())) : Infinity;
-    return L.divIcon({ html: pill, className: "", iconSize: [width, 28], iconAnchor: [width / 2, offset < 30 ? -8 : 14] });
+    let top = 14;
+    if (job) {
+      const from = map.project([job.lat, job.lng], map.getZoom());
+      const gap = map.project(cluster.getLatLng(), map.getZoom()).subtract(from);
+      if (Math.abs(gap.x) < 95 && gap.y > -52 && gap.y < 22) top = gap.y - 8;
+    }
+    return L.divIcon({ html: pill, className: "", iconSize: [width, 28], iconAnchor: [width / 2, top] });
   }
 
   const jobMarkers = new Map(
@@ -562,8 +567,8 @@ function start(data) {
     if (!job.facilities?.length) return [el("p", "No places listed near this job.")];
     const chips = withClass(el("div", "", ...CATEGORIES.map((category) => {
       const isOpen = openLayer === category.id;
-      const chip = button("", "chip" + (isOpen ? " on" : ""), () => setLayer(isOpen ? null : category.id));
-      chip.append(withClass(el("span", "", icon(category.icon)), "ink-" + category.id), category.title);
+      const chip = button("", `chip ${category.id}${isOpen ? " on" : ""}`, () => setLayer(isOpen ? null : category.id));
+      chip.append(withClass(el("span", "", icon(category.icon)), "ink"), category.title);
       chip.disabled = !job.facilities.some((place) => place.category === category.id);
       chip.dataset.key = "layer-" + category.id;
       chip.setAttribute("aria-pressed", isOpen);
@@ -577,12 +582,12 @@ function start(data) {
       .map((place) => ({ place, distance: metres(job, place) }))
       .sort((a, b) => a.distance - b.distance);
     const list = el("ul", "", ...spots.map(({ place, distance }) => {
-      const spot = button("", "spot", () => pickSpotInList(place));
+      const spot = button("", "spot " + place.category, () => pickSpotInList(place));
       spot.dataset.key = "spot-" + job.facilities.indexOf(place);
       spot.setAttribute("aria-pressed", place === focusedSpot);
       const walk = Math.max(1, Math.round((distance * DETOUR) / WALK_METRES_PER_MINUTE));
       spot.append(
-        icon(TYPE_ICONS[place.type]),
+        withClass(el("span", "", icon(TYPE_ICONS[place.type])), "dot"), // the same marker as on the map
         el("span", place.type),
         withClass(el("span", `${Math.round(distance)} m · about ${walk} min walk`), "meta")
       );
@@ -929,7 +934,7 @@ function start(data) {
   fit();
 }
 
-fetch("./jobs.json?v=7")
+fetch("./jobs.json?v=8")
   .then((response) => {
     if (!response.ok) throw new Error(response.status);
     return response.json();
