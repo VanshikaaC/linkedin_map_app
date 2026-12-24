@@ -191,7 +191,9 @@ main.page { margin-bottom: 16px; }
 #map :is(.leaflet-bar a, .leaflet-control-attribution, .leaflet-tooltip) { color: var(--text); background: var(--surface); border-color: var(--divider); }
 #map .leaflet-control-attribution a { color: var(--blue); }
 #map .leaflet-tooltip-top::before { border-top-color: var(--surface); }
-#banner { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 24px; background: var(--blue-tint); border-top: 1px solid var(--divider); }
+#places-menu.placing > :not(#banner) { display: none; }
+#banner { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+#banner > span { flex-basis: 100%; font-weight: 600; }
 #banner input { height: 32px; padding: 0 8px; border: 1px solid var(--border-control); border-radius: var(--radius-sm); }
 
 /* Pins. Leaflet gives focus to the outer element, so the ring is drawn on what is inside. */
@@ -264,7 +266,7 @@ main.page { margin-bottom: 16px; }
   .has-pin main { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 45% minmax(0, 1fr); }
   .has-pin #map-panel { order: -1; }
   .has-job .filters, .has-job .view-toggle, .has-job #status, .has-job #from { display: none; }
-  #job-head, #tab-body, #tabs, #banner { padding-left: 16px; padding-right: 16px; }
+  #job-head, #tab-body, #tabs { padding-left: 16px; padding-right: 16px; }
   .view-toggle { display: flex; flex: none; gap: 8px; justify-content: center; padding: 8px; background: var(--surface); border-top: 1px solid var(--divider); }
   .view-toggle button { min-width: 7rem; height: 32px; font-weight: 600; color: var(--blue); background: var(--surface); border: 1px solid var(--blue); border-radius: var(--radius-pill); }
   .view-toggle button[aria-pressed="true"] { color: var(--on-color); background: var(--blue); }

@@ -6,7 +6,7 @@
   <title>Jobs · Map view (unofficial concept)</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha256-YU3qCpj/P06tdPBJGPax0bm6Q1wltfwjsho5TR4+TYc=" crossorigin="">
-  <link rel="stylesheet" href="./style.css?v=9">
+  <link rel="stylesheet" href="./style.css?v=10">
 </head>
 <body data-view="list">
   <header class="topbar"><div class="page">
@@ -56,10 +56,13 @@
 
   <!-- Opens from the starting place link -->
   <div id="places-menu" class="card" popover aria-label="Saved places">
+    <!-- Steps for updating Home, or for adding or moving a place. They replace the rest of the menu -->
+    <div id="banner" hidden></div>
     <h2>Measure distance from</h2>
     <p id="no-places" class="muted" hidden>No saved places yet. Add one to see distances, use the radius and estimate commute cost.</p>
     <ul id="places"></ul>
     <div class="actions">
+      <button type="button" class="btn" id="update-home">Update Home</button>
       <button type="button" class="btn" id="add-place">+ Add place</button>
       <button type="button" class="link" id="restore-home">Restore default Home</button>
     </div>
@@ -85,7 +88,6 @@
     </section>
 
     <section id="map-panel" aria-label="Map">
-      <div id="banner" hidden></div>
       <div id="map-box">
         <div id="map" aria-label="Map of jobs and saved places"></div>
         <div id="radius-card" class="card">
@@ -105,8 +107,8 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" integrity="sha256-Hk4dIpcqOSb0hZjgyvFOP+cEmDXUKKNE/tT542ZbNQg=" crossorigin=""></script>
-  <script src="./icons.js?v=9"></script>
-  <script src="./routing.js?v=9"></script>
-  <script src="./app.js?v=9"></script>
+  <script src="./icons.js?v=10"></script>
+  <script src="./routing.js?v=10"></script>
+  <script src="./app.js?v=10"></script>
 </body>
 </html>

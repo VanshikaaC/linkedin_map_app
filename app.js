@@ -331,6 +331,9 @@ function start(data) {
   }
 
   function renderPlaces() {
+    const home = places.find((p) => p.id === "home");
+    $("update-home").hidden = !home;
+    if (home) $("update-home").textContent = `Update ${home.name}`;
     $("no-places").hidden = places.length > 0;
     $("restore-home").hidden = places.some((p) => p.id === "home" && p.lat === data.home.lat && p.lng === data.home.lng);
     $("places").replaceChildren(
@@ -815,12 +818,34 @@ function start(data) {
     reframe();
   }
 
-  function movePlace(place, latlng) {
+  function movePlace(place, latlng, follow = false) {
     const before = { lat: place.lat, lng: place.lng };
     Object.assign(place, { lat: latlng.lat, lng: latlng.lng });
     savePlaces();
     render();
-    toast(`Moved ${place.name}.`, () => { Object.assign(place, before); savePlaces(); render(); });
+    if (follow) reframe();
+    toast(`Moved ${place.name}.`, () => { Object.assign(place, before); savePlaces(); render(); if (follow) reframe(); });
+  }
+
+  // Only runs when asked. Rounded to about 100 metres, because routes send this point to the routing service.
+  function useMyLocation(event) {
+    const request = placing;
+    const trigger = event.currentTarget;
+    const failed = () => {
+      if (placing !== request) return;
+      trigger.disabled = false;
+      trigger.textContent = "Use my location";
+      toast("Couldn't get your location. Click the map instead.");
+    };
+    if (!navigator.geolocation) return failed();
+    trigger.disabled = true;
+    trigger.textContent = "Finding you…";
+    navigator.geolocation.getCurrentPosition(({ coords }) => {
+      const place = places.find((p) => p.id === request.id);
+      if (placing !== request || !place) return;
+      stopPlacing();
+      movePlace(place, { lat: Number(coords.latitude.toFixed(3)), lng: Number(coords.longitude.toFixed(3)) }, true);
+    }, failed, { timeout: 10000, maximumAge: 60000 });
   }
 
   function deletePlace(place) {
@@ -847,6 +872,10 @@ function start(data) {
     if (selectedJob() && isRemote(selectedJob())) selectedId = null;
     render();
     showView("map");
+    // Stays open while the map is clicked or dragged.
+    $("places-menu").popover = "manual";
+    $("places-menu").classList.add("placing");
+    $("places-menu").showPopover();
     showBanner();
   }
 
@@ -854,7 +883,9 @@ function start(data) {
     placing = null;
     preview.clearLayers();
     $("banner").hidden = true;
-    map.invalidateSize();
+    $("places-menu").hidePopover();
+    $("places-menu").classList.remove("placing");
+    $("places-menu").popover = "auto";
   }
 
   function choosePoint(latlng) {
@@ -871,7 +902,7 @@ function start(data) {
     showBanner();
   }
 
-  // The bar above the map that guides adding or moving a place.
+  // The steps inside the menu that guide adding or moving a place.
   function showBanner() {
     const banner = $("banner");
     banner.hidden = false;
@@ -881,6 +912,7 @@ function start(data) {
       const place = places.find((p) => p.id === placing.id);
       banner.replaceChildren(
         el("span", place ? `Click the map to move ${place.name}.` : "Click the map to drop your new place."),
+        ...(place?.id === "home" ? [button("Use my location", "btn", useMyLocation)] : []),
         button("Use map centre", "btn", () => choosePoint(map.getCenter())),
         cancel
       );
@@ -908,7 +940,6 @@ function start(data) {
       banner.replaceChildren(form, cancel);
       input.focus();
     }
-    map.invalidateSize();
   }
 
   function resetFilters() {
@@ -922,6 +953,7 @@ function start(data) {
   // ---------- Events ----------
   map.on("click", (event) => choosePoint(event.latlng));
   $("add-place").addEventListener("click", () => startPlacing(null));
+  $("update-home").addEventListener("click", () => startPlacing("home"));
   $("restore-home").addEventListener("click", () => {
     $("toast").hidden = true; // an old Undo would add Home a second time
     const index = places.findIndex((p) => p.id === "home");
@@ -936,7 +968,12 @@ function start(data) {
   };
   $("search").addEventListener("input", search);
   $("radius").addEventListener("input", search);
-  $("places-menu").addEventListener("toggle", (event) => { if (event.newState === "closed") renderFilters(); });
+  $("places-menu").addEventListener("toggle", () => {
+    if ($("places-menu").matches(":popover-open")) return;
+    if (placing) stopPlacing();
+    renderFilters();
+  });
+  document.addEventListener("keydown", (event) => { if (event.key === "Escape" && placing) stopPlacing(); });
   $("places-menu").addEventListener("beforetoggle", (event) => {
     if (event.newState !== "open") return;
     const menu = $("places-menu");
@@ -971,7 +1008,7 @@ function start(data) {
   fit();
 }
 
-fetch("./jobs.json?v=9")
+fetch("./jobs.json?v=10")
   .then((response) => {
     if (!response.ok) throw new Error(response.status);
     return response.json();
